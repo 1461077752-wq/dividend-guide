@@ -123,7 +123,7 @@ const isSchdGuide = translation.id.startsWith('schd-dividend');
     <p>本文仅用于教育参考，不构成个性化投资建议。数据日期、计算口径和主要来源沿用对应英文研究页面。</p>
     <p>事实核验日期：{reviewDate}</p>
     {englishArticle.data.methodology && <p>方法：{englishArticle.data.methodology}</p>}
-    {englishArticle.data.sources.length > 0 && <ul>{englishArticle.data.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>{source.accessed ? `（访问日期：${source.accessed.toISOString().split('T')[0]}）` : ''}</li>)}</ul>}
+    {englishArticle.data.sources.length > 0 && <ul>{englishArticle.data.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>)}</ul>}
   </aside>
   <section class="related-articles" aria-labelledby="related-heading">
     <h2 id="related-heading">相关文章</h2>

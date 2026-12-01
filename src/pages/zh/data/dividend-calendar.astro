@@ -147,8 +147,7 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
                 : <span class="muted">尚未公布</span>}
             </td>
             <td>
-              <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.issuer}</a><br>
-              <span class="muted">访问日 {row.sourceAccessedAt}</span>
+              <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.issuer}</a>
             </td>
             <td><button type="button" class="row-copy" data-copy-row={row.ticker}>复制</button></td>
           </tr>
@@ -200,7 +199,7 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
         <li><strong>12 个月收益率：</strong> {row.trailing12MonthYieldPct == null ? '发行商未公布' : pct(row.trailing12MonthYieldPct)} &nbsp;·&nbsp; <strong>30 日 SEC 收益率：</strong> {row.secYield30DayPct == null ? '未公布' : pct(row.secYield30DayPct)} &nbsp;·&nbsp; <strong>费率：</strong> {pct(row.expenseRatioPct)}</li>
         <li><strong>估计 ROC：</strong> {row.rocPct == null ? '不适用' : pct(row.rocPct)} {row.rocBasis && <> &nbsp;·&nbsp; <span class="muted">{row.rocBasis}</span></>}</li>
         {row.nextExDate && <li><strong>下次预定除息日：</strong> {row.nextExDate} &nbsp;·&nbsp; <strong>发放日：</strong> {dateOr(row.nextPayDate)} &nbsp;·&nbsp; 金额尚未宣告</li>}
-        <li><strong>官方来源：</strong> <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.officialSourceName}</a>（访问日 {row.sourceAccessedAt}）</li>
+        <li><strong>官方来源：</strong> <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.officialSourceName}</a></li>
         <li><strong>交叉核对：</strong> <a href={row.crossCheckUrl} target="_blank" rel="noopener">StockAnalysis 派息历史</a></li>
         {row.articleLinks.length > 0 && (
           <li><strong>延伸研究：</strong> {row.articleLinks.map((link, index) => <>{index > 0 && ' · '}<a href={link.href}>{row.ticker} {link.label}</a></>)}</li>
@@ -230,13 +229,13 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
   <p>ULTY 的高派发率主要来自基金将大部分派息分类为资本返还（ROC），同时 NAV 长期缓慢下降。BITO 的 75.49% 12 个月收益率主要由比特币期货头寸已实现的资本利得构成——BITO 并不产生可重复的收入，且当月的派息为 0。请把这些数字当成背景说明，而非目标收益。</p>
 
   <h3>本页多久更新一次？</h3>
-  <p>页面顶部的「最近一次核对」日期即每一个数字重新与发行商页面核对的日期，每行还标注了该来源的访问日。每只 ETF 的派息频率（每周或每月）决定了除息日和发放日前进的节奏。本页不自动刷新；每次更新前都有人工核对，所有变更都会记录在上方的更新记录中。</p>
+  <p>页面顶部的「最近一次核对」日期即每一个数字重新与发行商页面核对的日期。每只 ETF 的派息频率（每周或每月）决定了除息日和发放日前进的节奏。本页不自动刷新；每次更新前都有人工核对，所有变更都会记录在上方的更新记录中。</p>
 
   <h3>资本返还的估计来自哪里？</h3>
   <p>每次派息前，基金会在 19a-1 公告中披露 ROC 的初步估计。该估计并非定稿，最终数额以年终税务表单（1099-DIV）为准。</p>
 
   <h3>我能否引用本页或复用这些数据？</h3>
-  <p>可以。请链接到规范地址 <code>https://www.dividend01.com/zh/data/dividend-calendar/</code>，并注明「最近一次核对」日期作为访问日。JSON 与 CSV 下载文件在注明出处与 <code>dataAsOf</code> 日期后可免费使用。如发现数据出入，可使用页脚的联系方式反馈。</p>
+  <p>可以。请链接到规范地址 <code>https://www.dividend01.com/zh/data/dividend-calendar/</code>，并注明「最近一次核对」日期。JSON 与 CSV 下载文件在注明出处与 <code>dataAsOf</code> 日期后可免费使用。如发现数据出入，可使用页脚的联系方式反馈。</p>
 
   <h2>方法、来源与局限</h2>
   <p>{schedule.methodology}</p>

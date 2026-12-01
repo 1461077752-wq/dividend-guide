@@ -54,7 +54,7 @@ Schwab's official record lists these recent SCHD dates and per-share distributio
 | 2025-12-10 | 2025-12-10 | 2025-12-15 | $0.2782 |
 | 2025-09-24 | 2025-09-24 | 2025-09-29 | $0.2604 |
 
-Source: [Schwab Asset Management's SCHD distribution table](https://www.schwabassetmanagement.com/products/schd), accessed August 28, 2026. Dates and amounts can change when Schwab declares a new distribution.
+Source: [Schwab Asset Management's SCHD distribution table](https://www.schwabassetmanagement.com/products/schd). Dates and amounts can change when Schwab declares a new distribution.
 
 ### Why the September amount may not look like the others
 

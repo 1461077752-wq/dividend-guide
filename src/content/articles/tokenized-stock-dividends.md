@@ -14,7 +14,7 @@ author: "Henry Zhou"
 dataAsOf: "2026-12-01"
 searchIntent: "informational"
 experienceType: "illustrative"
-methodology: "Platform rules are taken from OKX Help and Binance's bStocks FAQ and Academy notes, accessed 2026-12-01. The only arithmetic example is the one OKX publishes. Tax treatment is described at the rule level and is not a personal tax result."
+methodology: "Platform rules are taken from OKX Help and Binance's bStocks FAQ and Academy notes. The only arithmetic example is the one OKX publishes. Tax treatment is described at the rule level and is not a personal tax result."
 sources:
   - name: "OKX Help: Unified Tokenized Stocks"
     url: "https://www.okx.com/en-us/help/unified-tokenized-stocks"

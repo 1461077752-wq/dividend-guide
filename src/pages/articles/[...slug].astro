@@ -152,7 +152,7 @@ const hubLabels = {
     <p>{article.data.review}. This article is for educational purposes and is not personalized financial advice.</p>
     {article.data.reviewDate && <p>Fact-check date: {article.data.reviewDate.toISOString().split('T')[0]}</p>}
     {article.data.methodology && <p>Methodology: {article.data.methodology}</p>}
-    {article.data.sources.length > 0 ? <ul>{article.data.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>{source.accessed ? ` (accessed ${source.accessed.toISOString().split('T')[0]})` : ''}</li>)}</ul> : <p>Primary data sources and the applicable calculation basis are documented in the article text where figures are used.</p>}
+    {article.data.sources.length > 0 ? <ul>{article.data.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>)}</ul> : <p>Primary data sources and the applicable calculation basis are documented in the article text where figures are used.</p>}
   </aside>
   <section class="related-articles" aria-labelledby="related-heading">
     <h2 id="related-heading">Related articles</h2>

@@ -28,7 +28,7 @@ description: "查看 SCHD 最新股息日期，理解除息日、登记日和支
 | 2025-12-10 | 2025-12-10 | 2025-12-15 | $0.2782 |
 | 2025-09-24 | 2025-09-24 | 2025-09-29 | $0.2604 |
 
-来源：[Schwab Asset Management SCHD 分配页面](https://www.schwabassetmanagement.com/products/schd)，访问日期：2026 年 8 月 28 日。新的分配宣布后，日期和金额可能变化。
+来源：[Schwab Asset Management SCHD 分配页面](https://www.schwabassetmanagement.com/products/schd)。新的分配宣布后，日期和金额可能变化。
 
 ### 为什么每个季度的金额不一样
 

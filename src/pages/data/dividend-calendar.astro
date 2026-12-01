@@ -176,8 +176,7 @@ const datasetSchema = {
                 : <span class="muted">not yet published</span>}
             </td>
             <td>
-              <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.issuer}</a><br>
-              <span class="muted">accessed {row.sourceAccessedAt}</span>
+              <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.issuer}</a>
             </td>
             <td><button type="button" class="row-copy" data-copy-row={row.ticker}>Copy</button></td>
           </tr>
@@ -229,7 +228,7 @@ const datasetSchema = {
         <li><strong>12-month yield:</strong> {row.trailing12MonthYieldPct == null ? 'not published by the issuer' : pct(row.trailing12MonthYieldPct)} &nbsp;·&nbsp; <strong>30-day SEC yield:</strong> {row.secYield30DayPct == null ? 'not published' : pct(row.secYield30DayPct)} &nbsp;·&nbsp; <strong>Expense ratio:</strong> {pct(row.expenseRatioPct)}</li>
         <li><strong>Estimated ROC:</strong> {row.rocPct == null ? 'not applicable' : pct(row.rocPct)} {row.rocBasis && <> &nbsp;·&nbsp; <span class="muted">{row.rocBasis}</span></>}</li>
         {row.nextExDate && <li><strong>Next scheduled ex-date:</strong> {row.nextExDate} &nbsp;·&nbsp; <strong>pay date:</strong> {dateOr(row.nextPayDate)} &nbsp;·&nbsp; amount not yet declared</li>}
-        <li><strong>Official source:</strong> <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.officialSourceName}</a> (accessed {row.sourceAccessedAt})</li>
+        <li><strong>Official source:</strong> <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.officialSourceName}</a></li>
         <li><strong>Cross-check:</strong> <a href={row.crossCheckUrl} target="_blank" rel="noopener">distribution history on StockAnalysis</a></li>
         {row.articleLinks.length > 0 && (
           <li><strong>Research:</strong> {row.articleLinks.map((link, index) => <>{index > 0 && ' · '}<a href={link.href}>{row.ticker} {link.label}</a></>)}</li>
@@ -259,13 +258,13 @@ const datasetSchema = {
   <p>For ULTY the headline rate mainly reflects weekly cash distributions that the issuer has classified largely as return of capital, while the fund's NAV grinds down over time. For BITO the 75.49% 12-month yield is dominated by realized capital gains from Bitcoin futures positions — BITO does not generate recurring income, and the current month's distribution is zero. Use these as context, not as a target income number.</p>
 
   <h3>How often is this page updated?</h3>
-  <p>The "Last verified" date at the top is the calendar date every figure was re-checked against the issuer's own page, and each row carries the date its source was accessed. Distribution frequency (weekly or monthly) determines how often the ex-date and pay-date columns advance. We do not auto-refresh; a researcher re-verifies figures before each update, and every change is recorded in the update log above.</p>
+  <p>The "Last verified" date at the top is the calendar date every figure was re-checked against the issuer's own page. Distribution frequency (weekly or monthly) determines how often the ex-date and pay-date columns advance. We do not auto-refresh; a researcher re-verifies figures before each update, and every change is recorded in the update log above.</p>
 
   <h3>Where does the estimate of return of capital come from?</h3>
   <p>Each fund publishes a 19a-1 notice before its distribution describing how much of the upcoming payout is expected to come from ROC. This estimate is preliminary; the final figure appears on year-end tax statements (Form 1099-DIV).</p>
 
   <h3>Can I link to this page or reuse the data?</h3>
-  <p>Yes. Please link to the canonical URL <code>https://www.dividend01.com/data/dividend-calendar/</code> and include the "last verified" date as the access date. The JSON and CSV downloads are free to reuse with attribution and the <code>dataAsOf</code> date. If you spot a discrepancy, the contact link in the footer is the right place to send it.</p>
+  <p>Yes. Please link to the canonical URL <code>https://www.dividend01.com/data/dividend-calendar/</code> and include the "last verified" date. The JSON and CSV downloads are free to reuse with attribution and the <code>dataAsOf</code> date. If you spot a discrepancy, the contact link in the footer is the right place to send it.</p>
 
   <h2>Methodology, Sources, and Limits</h2>
   <p>{schedule.methodology}</p>
