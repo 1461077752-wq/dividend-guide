@@ -80,11 +80,6 @@ const datasetSchema = {
   <slot slot="title">ETF Dividend Calendar</slot>
   <slot slot="subtitle">Last verified: <time datetime={dataAsOf}>{verifiedLabel}</time>{nextCheckLabel && <> · next check due <time datetime={schedule.nextVerificationDue}>{nextCheckLabel}</time></>} · Every figure below is taken from the issuing fund's own distribution page.</slot>
 
-  <div class="page-intro">
-    <p><strong>About this calendar.</strong> A research-friendly distribution calendar for seven income ETFs. Each row shows the most recent ex-date, record date and pay date, the per-share amount, the annualized distribution, the distribution rate, the issuer's published 12-month rolling yield and 30-day SEC yield where they exist, the expense ratio, and the estimated return of capital (ROC). Three yield measures are reported as three separate columns because they answer three different questions — they are never merged into one number.</p>
-    <p><strong>Not a recommendation.</strong> A high distribution rate is not the same as a high or sustainable return. Several funds here pay a large share as return of capital, which reduces the NAV that supports future income. Read the fund's prospectus and most recent 19a-1 notice before relying on any payout rate.</p>
-  </div>
-
   <div class="calendar-downloads">
     <a class="btn" href="/data/dividend-calendar.json" download="dividend-calendar.json">Download JSON</a>
     <a class="btn btn-outline" href="/data/dividend-calendar.csv" download="dividend-calendar.csv">Download CSV</a>
@@ -370,13 +365,13 @@ const datasetSchema = {
     padding: 9px 11px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--surface);
     color: var(--text);
     font-size: .95rem;
   }
   .row-copy {
     border: 1px solid var(--border);
-    background: #fff;
+    background: var(--surface);
     color: var(--text-muted);
     border-radius: 6px;
     padding: 4px 10px;

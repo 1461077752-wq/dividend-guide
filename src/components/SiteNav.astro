@@ -1,0 +1,91 @@
+---
+import BrandMark from './BrandMark.astro';
+
+export interface Props {
+  locale: 'en' | 'zh';
+  currentPath: string;
+  languageHref: string;
+}
+
+const { locale, currentPath, languageHref } = Astro.props;
+const localizedPath = (path: string) => (locale === 'zh' ? (path === '/' ? '/zh/' : `/zh${path}`) : path);
+const homePath = localizedPath('/');
+
+const navItems = [
+  { href: localizedPath('/'), label: locale === 'zh' ? '指南' : 'Guide', isHome: true },
+  { href: localizedPath('/articles/'), label: locale === 'zh' ? '文章' : 'Articles', isHome: false },
+  { href: localizedPath('/stocks/'), label: locale === 'zh' ? '股票' : 'Stocks', isHome: false },
+  { href: localizedPath('/calculator/'), label: locale === 'zh' ? '计算器' : 'Calculator', isHome: false },
+  { href: localizedPath('/strategy/'), label: locale === 'zh' ? '策略' : 'Strategy', isHome: false },
+];
+
+const isActive = (href: string, isHome: boolean) => {
+  if (isHome) return currentPath === homePath || currentPath === homePath.replace(/\/$/, '');
+  return currentPath === href || currentPath.startsWith(href);
+};
+---
+<nav class="site-nav" aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}>
+  <div class="container site-nav-inner">
+    <a href={homePath} class="nav-brand">
+      <BrandMark size={30} />
+      <span>{locale === 'zh' ? '股息指南' : 'Dividend Guide'}</span>
+    </a>
+
+    <div class="nav-links">
+      {navItems.map(item => (
+        <a href={item.href} class:list={[{ active: isActive(item.href, item.isHome) }]}>
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="nav-actions">
+      <a class="nav-language" href={languageHref} aria-label={locale === 'zh' ? 'Switch to English' : '切换到中文'}>
+        {locale === 'zh' ? 'English' : '中文'}
+      </a>
+      <button
+        type="button"
+        class="nav-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={locale === 'zh' ? '展开导航菜单' : 'Toggle navigation menu'}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="nav-drawer" hidden>
+    {navItems.map(item => (
+      <a href={item.href} class:list={[{ active: isActive(item.href, item.isHome) }]}>
+        <span>{item.label}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+</nav>
+
+<script is:inline>
+  (() => {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    const syncScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 16);
+    syncScroll();
+    window.addEventListener('scroll', syncScroll, { passive: true });
+
+    const toggle = nav.querySelector('.nav-menu-toggle');
+    const drawer = nav.querySelector('#mobile-nav-drawer');
+    if (toggle && drawer) {
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        drawer.hidden = isOpen;
+        drawer.classList.toggle('is-open', !isOpen);
+      });
+    }
+  })();
+</script>

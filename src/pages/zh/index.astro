@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import etfSchedule from '../../data/etf-distribution-schedule.json';
 ---
 <BaseLayout
   title="股息投资研究指南：股票、收益率与计算器"
@@ -7,79 +8,264 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   canonical="https://www.dividend01.com/zh/"
   schemaType="WebPage"
   pubDate="2026-07-27"
-  modDate="2026-08-07"
+  modDate={etfSchedule.verifiedOn}
   locale="zh"
+  showHeroCta={true}
 >
-  <slot slot="title">不追热点的股息投资研究。</slot>
+  <slot slot="title">穿透名义股息率，还原真实现金流</slot>
   <slot slot="subtitle">来源透明、方法可复核，并为长期收入投资者说明真实风险。</slot>
 
-  <div class="home-trust-strip" aria-label="研究原则">
-    <span><strong>01</strong> 来源优先</span>
-    <span><strong>02</strong> 方法透明</span>
-    <span><strong>03</strong> 收入不等于回报</span>
-  </div>
+  <section class="services-section" aria-labelledby="services-title">
+    <div class="services-head">
+      <h2 id="services-title">股息投资研究工具与数据</h2>
+      <p>按投资阶段与研究目标，直接进入对应的筛选清单、派息日历或测算工具。</p>
+    </div>
+    <div class="services-grid">
+      <a href="/zh/stocks/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>01 · 股票数据</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>股息股票清单</h3>
+          <p>筛选股息贵族、高股息与成长股，查看最新股价、TTM 股息率与派息率。</p>
+        </div>
+      </a>
+      <a href="/zh/data/dividend-calendar/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>02 · ETF 日历</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>ETF 股息日历</h3>
+          <p>追踪收入型 ETF 除息与发放日，分列派发率、SEC 收益率与资本返还（ROC）。</p>
+        </div>
+      </a>
+      <a href="/zh/calculator/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>03 · 测算工具</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>股息计算器</h3>
+          <p>输入持仓股数、股价与每股派息，快速测算股息率与年度现金流。</p>
+        </div>
+      </a>
+      <a href="/zh/strategy/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>04 · 策略研究</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>策略与专题研究</h3>
+          <p>对比 DRIP 复利、股息增长与期权策略，查阅单只 ETF 历史分配报告。</p>
+        </div>
+      </a>
+    </div>
+  </section>
 
   <section class="research-workspace" aria-labelledby="workspace-title">
     <div class="workspace-head">
       <div>
-        <span class="section-kicker">研究工作台</span>
+        <span class="section-kicker">研究索引</span>
         <h2 id="workspace-title">追踪高股息率背后的真实数据。</h2>
       </div>
-      <a href="/zh/articles/" class="workspace-link">浏览研究 <span aria-hidden="true">→</span></a>
+      <a href="/zh/articles/" class="workspace-link">浏览全部研究 →</a>
     </div>
-    <div class="workspace-grid">
-      <div class="workspace-sidebar">
-        <span class="workspace-label">主题</span>
-        <a class="workspace-topic active" href="/zh/articles/schd-dividend-history/">SCHD <small>ETF 历史</small></a>
-        <a class="workspace-topic" href="/zh/articles/cony-dividend-history/">CONY <small>每周 ETF</small></a>
-        <a class="workspace-topic" href="/zh/articles/qdte-dividend-history/">QDTE <small>0DTE ETF</small></a>
-        <a class="workspace-topic" href="/zh/articles/jepq-dividend-history/">JEPQ <small>收入型 ETF</small></a>
-        <a class="workspace-topic" href="/zh/topics/dividend-stock-screening/">股票筛选 <small>方法</small></a>
+    <div class="workspace-grid" id="zh-research-workspace">
+      <div class="workspace-sidebar" role="tablist" aria-label="核心专题">
+        <span class="workspace-label">核心专题</span>
+        <button type="button" class="workspace-topic active" role="tab" aria-selected="true" data-study="schd">SCHD <small>ETF 历史</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="cony">CONY <small>每周 ETF</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="qdte">QDTE <small>0DTE ETF</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="jepq">JEPQ <small>收入型 ETF</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="screening">股票筛选 <small>方法</small></button>
       </div>
-      <div class="workspace-data">
-        <div class="workspace-data-head"><span class="workspace-label">当前研究</span><span class="workspace-status"><i></i> 已核查</span></div>
-        <h3>SCHD 分配历史</h3>
-        <div class="workspace-metrics">
-          <span><b>$1.05</b><small>2025 年度分配</small></span>
-          <span><b>2011–2026</b><small>追踪历史</small></span>
-          <span><b>官方</b><small>来源类型</small></span>
+      <div class="workspace-data" role="tabpanel">
+        <div class="workspace-data-head">
+          <span class="workspace-label">代表研究</span>
         </div>
-        <div class="workspace-bars" aria-label="年度分配趋势示意"><i style="height:34%"></i><i style="height:45%"></i><i style="height:52%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:78%"></i><i style="height:88%"></i></div>
+        <h3 data-study-title>SCHD 分配历史</h3>
+        <div class="workspace-metrics">
+          <span><b data-study-m1-val>$1.05</b><small data-study-m1-label>2025 年度分配</small></span>
+          <span><b data-study-m2-val>2011–2026</b><small data-study-m2-label>追踪历史区间</small></span>
+          <span><b data-study-m3-val>官方披露</b><small data-study-m3-label>数据源类型</small></span>
+        </div>
+        <p class="workspace-note" data-study-note>严格区分当前分配率、过去 12 个月收益率（TTM）与 30 天 SEC 收益率；涉及拆股调整的每股数据均会明确标注。</p>
       </div>
       <div class="workspace-source">
-        <span class="workspace-label">来源状态</span>
-        <strong>Schwab Asset Management</strong>
-        <p>年度总额汇总已披露的分配数据；如适用，会标注拆分调整后的数值。</p>
-        <a href="/zh/articles/schd-dividend-history/">阅读方法说明 <span aria-hidden="true">↗</span></a>
+        <span class="workspace-label">主要来源</span>
+        <strong data-study-source>Schwab Asset Management</strong>
+        <p data-study-source-desc>年度总额汇总已披露的分配数据，不将未公告或零分配周期外推为年化预测。</p>
+        <a data-study-link href="/zh/articles/schd-dividend-history/">阅读研究详情 ↗</a>
       </div>
     </div>
   </section>
 
-  <section class="stats-bar" aria-label="关键数据">
+  <script is:inline>
+    (() => {
+      const root = document.getElementById('zh-research-workspace');
+      if (!root) return;
+      const studies = {
+        schd: {
+          title: 'SCHD 分配历史',
+          metrics: [
+            ['$1.05', '2025 年度分配'],
+            ['2011–2026', '追踪历史区间'],
+            ['官方披露', '数据源类型']
+          ],
+          note: '严格区分当前分配率、过去 12 个月收益率（TTM）与 30 天 SEC 收益率；涉及拆股调整的每股数据均会明确标注。',
+          source: 'Schwab Asset Management',
+          sourceDesc: '年度总额汇总已披露的分配数据，不将未公告或零分配周期外推为年化预测。',
+          href: '/zh/articles/schd-dividend-history/'
+        },
+        cony: {
+          title: 'CONY 派息历史与资本返还',
+          metrics: [
+            ['每周派息', '当前派息频率'],
+            ['含反向拆股', '历史口径说明'],
+            ['SEC & 发行商', '数据源类型']
+          ],
+          note: '追踪其切换至每周派息后的现金分配记录、反向拆股调整背景，以及高名义收益率背后的资本返还（ROC）风险。',
+          source: 'YieldMax ETFs & SEC 招股书',
+          sourceDesc: '基金基础信息源自 YieldMax 官方披露与 SEC 备案文件，将分配率与总回报分开核算。',
+          href: '/zh/articles/cony-dividend-history/'
+        },
+        qdte: {
+          title: 'QDTE 每周 0DTE 派息解析',
+          metrics: [
+            ['每周 0DTE', '期权策略机制'],
+            ['含 ROC 风险', '分配构成提示'],
+            ['SEC & 发行商', '数据源类型']
+          ],
+          note: '拆解零日到期（0DTE）备兑看涨策略的收益来源、每周分配记录及净值侵蚀对总回报的实际影响。',
+          source: 'Roundhill Investments & SEC 备案',
+          sourceDesc: '基金结构与风险披露源自 Roundhill 官方说明书及 SEC 文件，仅汇总已公布每周派息。',
+          href: '/zh/articles/qdte-dividend-history/'
+        },
+        jepq: {
+          title: 'JEPQ 月度派息与历史总额',
+          metrics: [
+            ['$6.12', '2025 年度分配'],
+            ['2022–2026', '追踪历史区间'],
+            ['11.87%', '12 个月滚动收益率']
+          ],
+          note: '自 2022 年 5 月成立以来的月度现金分配记录，结合纳斯达克波动率分析期权权利金驱动下的月度派息区间。',
+          source: 'J.P. Morgan Asset Management',
+          sourceDesc: '月度总额汇总基金发行商披露的已完成分配数据，不包含任何前瞻性预测估算。',
+          href: '/zh/articles/jepq-dividend-history/'
+        },
+        screening: {
+          title: '股息股票筛选检查清单',
+          metrics: [
+            ['≥ 2.0%', '参考起息门槛'],
+            ['< 60%', '可持续派息率上限'],
+            ['5+ 年', '连续增派验证期']
+          ],
+          note: '避免落入“高股息陷阱”的系统化筛选框架：从自由现金流覆盖率、负债水平和连续派息记录交叉验证。',
+          source: 'S&P Global & SEC 财报披露',
+          sourceDesc: '基于公开财务报表与股息贵族历史记录建立的定量初筛标准，用于辅助独立研究。',
+          href: '/zh/topics/dividend-stock-screening/'
+        }
+      };
+
+      const buttons = root.querySelectorAll('[data-study]');
+      const titleEl = root.querySelector('[data-study-title]');
+      const m1Val = root.querySelector('[data-study-m1-val]');
+      const m1Label = root.querySelector('[data-study-m1-label]');
+      const m2Val = root.querySelector('[data-study-m2-val]');
+      const m2Label = root.querySelector('[data-study-m2-label]');
+      const m3Val = root.querySelector('[data-study-m3-val]');
+      const m3Label = root.querySelector('[data-study-m3-label]');
+      const noteEl = root.querySelector('[data-study-note]');
+      const sourceEl = root.querySelector('[data-study-source]');
+      const sourceDescEl = root.querySelector('[data-study-source-desc]');
+      const linkEl = root.querySelector('[data-study-link]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = studies[btn.getAttribute('data-study')];
+          if (!item) return;
+          buttons.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          titleEl.textContent = item.title;
+          m1Val.textContent = item.metrics[0][0];
+          m1Label.textContent = item.metrics[0][1];
+          m2Val.textContent = item.metrics[1][0];
+          m2Label.textContent = item.metrics[1][1];
+          m3Val.textContent = item.metrics[2][0];
+          m3Label.textContent = item.metrics[2][1];
+          noteEl.textContent = item.note;
+          sourceEl.textContent = item.source;
+          sourceDescEl.textContent = item.sourceDesc;
+          linkEl.setAttribute('href', item.href);
+        });
+      });
+    })();
+  </script>
+
+  <section class="stats-bar" aria-label="市场基准数据">
     <div class="stat-card"><div class="stat-value">约 2.8%</div><div class="stat-label">标普 500 平均收益率（2026）</div></div>
     <div class="stat-card"><div class="stat-value">60%</div><div class="stat-label">标普 500 成分股支付股息</div></div>
     <div class="stat-card"><div class="stat-value">约 $1.8T</div><div class="stat-label">全球股息总额（2025）</div></div>
-    <div class="stat-card"><div class="stat-value">25+ 年</div><div class="stat-label">股息贵族</div></div>
+    <div class="stat-card"><div class="stat-value">25+ 年</div><div class="stat-label">股息贵族连续增派门槛</div></div>
   </section>
 
-  <h2>什么是股息投资？</h2>
-  <p>股息投资是一种购买股票的策略，这些公司会定期将部分利润分配给股东。与成长型投资不同，股息投资更关注从持仓中获得稳定的现金收入。</p>
-  <blockquote>过去 100 年里，股息约贡献了标普 500 总回报的 40%。将股息再投资，才是复利真正发挥作用的地方。</blockquote>
-
-  <h2>股息投资指南</h2>
-  <div class="card-grid">
-    <a href="/articles/what-are-dividends/" class="card"><div class="card-icon"><span aria-hidden="true">i</span></div><h3>什么是股息？</h3><p>了解股息如何运作、谁会支付股息，以及它为什么重要。</p></a>
-    <a href="/zh/stocks/" class="card"><div class="card-icon"><span aria-hidden="true">▥</span></div><h3>最佳股息股票</h3><p>浏览股息贵族、高股息股票和月度派息股票。</p></a>
-    <a href="/zh/calculator/" class="card"><div class="card-icon"><span aria-hidden="true">▣</span></div><h3>股息计算器</h3><p>计算收益率、派息率、股息再投资增长和年度收入。</p></a>
-    <a href="/zh/strategy/" class="card"><div class="card-icon"><span aria-hidden="true">⌁</span></div><h3>股息投资策略</h3><p>比较股息再投资、股息增长、高股息和收入型策略。</p></a>
-  </div>
+  <section class="editorial-concept" aria-labelledby="what-is-title">
+    <div class="concept-copy">
+      <h2 id="what-is-title">什么是股息投资？</h2>
+      <p>股息投资是一种购买股票的策略，这些公司会定期将部分利润分配给股东。与单纯依赖股价上涨的成长型投资不同，股息投资更关注从持仓中获得持续、可预期的现金收入。</p>
+      <div class="concept-points">
+        <div class="concept-point">
+          <strong>现金流优先</strong>
+          <span>无需卖出股份即可获得季度或月度现金分配，直接补充组合现金流。</span>
+        </div>
+        <div class="concept-point">
+          <strong>复利与再投资</strong>
+          <span>通过股息再投资（DRIP）持续买入更多份额，放大长期股息与总回报。</span>
+        </div>
+      </div>
+    </div>
+    <aside class="concept-callout" aria-label="长期历史回报占比">
+      <div>
+        <div class="concept-stat">~40%</div>
+        <p>过去 100 年里，股息约贡献了标普 500 总回报的 40%。将股息再投资，才是复利真正发挥作用的地方。</p>
+      </div>
+      <footer>S&amp;P 500 长期历史总回报拆解 · 股息再投资效应</footer>
+    </aside>
+  </section>
 
   <h2>风险</h2>
   <div class="tip-box"><strong>提示：</strong>10% 的收益率可能意味着公司正面临压力。追逐高收益前，请先检查派息率和现金流。</div>
 
   <h2>常见问题</h2>
   <details class="faq-item" open><summary>股息是免费收入吗？</summary><div class="faq-answer">不是。公司支付 1 美元股息后，股价通常会在除息日下跌约 1 美元。</div></details>
-  <details class="faq-item"><summary>靠股息生活需要投资多少钱？</summary><div class="faq-answer">按 4% 收益率计算，每年获得 4 万美元收入约需要 100 万美元本金。</div></details>
+  <details class="faq-item"><summary>靠股息生活需要投资多少钱？</summary><div class="faq-answer">按 4% 收益率计算，每年获得 4 万美元收入约需要 100 万美元本金。你可以使用<a href="/zh/calculator/">股息计算器</a>测算自己的目标本金，或参考<a href="/zh/articles/dividend-calculator-guide/">股息计算器使用指南</a>。</div></details>
+  <details class="faq-item"><summary>什么是合格股息与非合格股息？</summary><div class="faq-answer"><strong>合格股息</strong>（通常需满足美股持有超过 60 天的条件）适用较低的长期资本利得税率（0%–20%）；<strong>非合格股息</strong>（如多数 REITs 或部分境外分红）通常按普通所得税率征税。</div></details>
 
-  <div class="cta-box"><strong>准备开始建立被动收入了吗？</strong><p>探索精选资源，迈出实现财务自由的第一步。</p><div class="btn-group"><a href="/zh/stocks/" class="btn">浏览股票</a><a href="/zh/calculator/" class="btn">试用计算器</a><a href="/zh/strategy/" class="btn btn-outline">了解投资策略</a></div></div>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "股息是免费收入吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "不是。公司支付 1 美元股息后，股价通常会在除息日下跌约 1 美元。" }
+      },
+      {
+        "@type": "Question",
+        "name": "靠股息生活需要投资多少钱？",
+        "acceptedAnswer": { "@type": "Answer", "text": "按 4% 收益率计算，每年获得 4 万美元收入约需要 100 万美元本金。" }
+      },
+      {
+        "@type": "Question",
+        "name": "什么是合格股息与非合格股息？",
+        "acceptedAnswer": { "@type": "Answer", "text": "合格股息（通常需满足美股持有超过 60 天的条件）适用较低的长期资本利得税率（0%–20%）；非合格股息（如多数 REITs 或部分境外分红）通常按普通所得税率征税。" }
+      }
+    ]
+  })}></script>
+
+  <div class="cta-box">
+    <div>
+      <strong>准备开始建立被动收入了吗？</strong>
+      <p>查看最新股票数据、测算股息再投资复利，或对比不同投资策略。</p>
+    </div>
+    <div class="btn-group">
+      <a href="/zh/stocks/" class="btn">浏览股票</a>
+      <a href="/zh/calculator/" class="btn btn-outline">试用计算器</a>
+      <a href="/zh/strategy/" class="btn btn-outline">了解投资策略</a>
+    </div>
+  </div>
 </BaseLayout>

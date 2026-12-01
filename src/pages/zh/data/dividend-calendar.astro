@@ -51,11 +51,6 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
   <slot slot="title">ETF 股息日历</slot>
   <slot slot="subtitle">最近一次核对：<time datetime={dataAsOf}>{verifiedLabel}</time>{nextCheckLabel && <> · 下次核对时间 <time datetime={schedule.nextVerificationDue}>{nextCheckLabel}</time></>} · 表中每个数字都来自基金发行商自己的派息页面。</slot>
 
-  <div class="page-intro">
-    <p><strong>关于本页。</strong>这是七只收益型 ETF 的派息日历。每行展示最近一次的除息日、股权登记日与发放日、每股金额、按频率年化后的金额、派发率，以及发行商公布的 12 个月滚动收益率和 30 日 SEC 收益率（如公布）、费率与估计资本返还（ROC）。三种收益率分列三栏，因为它们回答的是三个不同问题——本页不会把它们合并成一个数字。</p>
-    <p><strong>非投资建议。</strong>高派发率不等同于高回报或可持续回报。本页列出的多只基金，大部分派息被分类为资本返还，长期会侵蚀用于支撑未来派息的 NAV。在依据任何派发率做决策前，请阅读基金招募说明书与最近的 19a-1 公告。</p>
-  </div>
-
   <div class="calendar-downloads">
     <a class="btn" href="/zh/data/dividend-calendar.json" download="dividend-calendar.json">下载 JSON</a>
     <a class="btn btn-outline" href="/zh/data/dividend-calendar.csv" download="dividend-calendar.csv">下载 CSV</a>
@@ -355,13 +350,13 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
     padding: 9px 11px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--surface);
     color: var(--text);
     font-size: .95rem;
   }
   .row-copy {
     border: 1px solid var(--border);
-    background: #fff;
+    background: var(--surface);
     color: var(--text-muted);
     border-radius: 6px;
     padding: 4px 10px;

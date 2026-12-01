@@ -1,49 +1,334 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import etfSchedule from '../data/etf-distribution-schedule.json';
 ---
-<BaseLayout title="Dividend Investing Guide: Stocks, Yield & Calculator" description="Complete dividend investing guide for 2026. Learn to pick stocks, use our free dividend calculator, and build reliable passive income. Start today." canonical="https://www.dividend01.com/" schemaType="WebPage" pubDate="2026-07-27" modDate="2026-08-07">
+<BaseLayout
+  title="Dividend Investing Guide: Stocks, Yield & Calculator"
+  description="Complete dividend investing guide for 2026. Learn to pick stocks, use our free dividend calculator, and build reliable passive income. Start today."
+  canonical="https://www.dividend01.com/"
+  schemaType="WebPage"
+  pubDate="2026-07-27"
+  modDate={etfSchedule.verifiedOn}
+  showHeroCta={true}
+>
   <slot slot="title">Dividend research without the hype.</slot>
   <slot slot="subtitle">Transparent sources, repeatable methods, and clear risk context for long-term income investors.</slot>
-  <div class="home-trust-strip" aria-label="Research principles">
-    <span><strong>01</strong> <span data-i18n="home.sourceFirst">Source-first</span></span>
-    <span><strong>02</strong> <span data-i18n="home.methodDisclosed">Method disclosed</span></span>
-    <span><strong>03</strong> <span data-i18n="home.incomeNotReturn">Income is not return</span></span>
-  </div>
-  <section class="research-workspace" aria-labelledby="workspace-title">
-    <div class="workspace-head"><div><span class="section-kicker" data-i18n="home.researchWorkspace">Research workspace</span><h2 id="workspace-title" data-i18n="home.workspaceTitle">Track the numbers behind the headline yield.</h2></div><a href="/articles/" class="workspace-link" data-i18n="home.browseResearch">Browse research <span aria-hidden="true">→</span></a></div>
-    <div class="workspace-grid">
-      <div class="workspace-sidebar"><span class="workspace-label" data-i18n="home.topics">Topics</span><a class="workspace-topic active" href="/articles/schd-dividend-history/">SCHD <small data-i18n="home.etfHistory">ETF history</small></a><a class="workspace-topic" href="/articles/cony-dividend-history/">CONY <small>Weekly ETF</small></a><a class="workspace-topic" href="/articles/qdte-dividend-history/">QDTE <small>0DTE ETF</small></a><a class="workspace-topic" href="/articles/jepq-dividend-history/">JEPQ <small data-i18n="home.incomeEtf">Income ETF</small></a><a class="workspace-topic" href="/topics/dividend-stock-screening/"><span data-i18n="home.stockScreening">Stock screening</span> <small data-i18n="home.method">Method</small></a></div>
-      <div class="workspace-data"><div class="workspace-data-head"><span class="workspace-label" data-i18n="home.selectedResearch">Selected research</span><span class="workspace-status"><i></i> <span data-i18n="home.reviewed">Reviewed</span></span></div><h3 data-i18n="home.schdHistory">SCHD distribution history</h3><div class="workspace-metrics"><span><b>$1.05</b><small data-i18n="home.annualDistribution">2025 annual distribution</small></span><span><b>2011–2026</b><small data-i18n="home.historyTracked">History tracked</small></span><span><b data-i18n="home.official">Official</b><small data-i18n="home.sourceType">Source type</small></span></div><div class="workspace-bars" aria-label="Illustrative annual distribution trend"><i style="height:34%"></i><i style="height:45%"></i><i style="height:52%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:78%"></i><i style="height:88%"></i></div></div>
-      <div class="workspace-source"><span class="workspace-label" data-i18n="home.sourceStatus">Source status</span><strong>Schwab Asset Management</strong><p data-i18n="home.sourceDescription">Annual totals sum reported distributions. Split-adjusted values are labeled where applicable.</p><a href="/articles/schd-dividend-history/" data-i18n="home.readMethodology">Read methodology <span aria-hidden="true">↗</span></a></div>
+
+  <section class="services-section" aria-labelledby="services-title">
+    <div class="services-head">
+      <h2 id="services-title">Dividend Investing Tools &amp; Research</h2>
+      <p>Jump directly to the stock screen, ETF distribution calendar, calculator, or strategy comparison.</p>
+    </div>
+    <div class="services-grid">
+      <a href="/stocks/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>01 · Stock Data</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>Dividend Stock Lists</h3>
+          <p>Screen Aristocrats, high-yield, and growth stocks with refreshed prices and payout ratios.</p>
+        </div>
+      </a>
+      <a href="/data/dividend-calendar/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>02 · ETF Calendar</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>ETF Dividend Calendar</h3>
+          <p>Track ex-dates, payout rates, 30-day SEC yields, and estimated return of capital (ROC).</p>
+        </div>
+      </a>
+      <a href="/calculator/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>03 · Calculator</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>Dividend Calculator</h3>
+          <p>Compute dividend yield, project 20-year DRIP compounding, and estimate required capital.</p>
+        </div>
+      </a>
+      <a href="/strategy/" class="service-card">
+        <div>
+          <div class="service-card-head"><span>04 · Strategies</span><span class="service-card-arrow" aria-hidden="true">→</span></div>
+          <h3>Strategies &amp; Research</h3>
+          <p>Compare DRIP, dividend growth, and covered-call ETF approaches alongside fund histories.</p>
+        </div>
+      </a>
     </div>
   </section>
+
+  <section class="research-workspace" aria-labelledby="workspace-title">
+    <div class="workspace-head">
+      <div>
+        <span class="section-kicker">Research Index</span>
+        <h2 id="workspace-title">Track the numbers behind the headline yield.</h2>
+      </div>
+      <a href="/articles/" class="workspace-link">Browse all research →</a>
+    </div>
+    <div class="workspace-grid" id="en-research-workspace">
+      <div class="workspace-sidebar" role="tablist" aria-label="Primary Studies">
+        <span class="workspace-label">Primary Studies</span>
+        <button type="button" class="workspace-topic active" role="tab" aria-selected="true" data-study="schd">SCHD <small>ETF history</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="cony">CONY <small>Weekly ETF</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="qdte">QDTE <small>0DTE ETF</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="jepq">JEPQ <small>Income ETF</small></button>
+        <button type="button" class="workspace-topic" role="tab" aria-selected="false" data-study="screening">Stock screening <small>Method</small></button>
+      </div>
+      <div class="workspace-data" role="tabpanel">
+        <div class="workspace-data-head">
+          <span class="workspace-label">Featured Study</span>
+        </div>
+        <h3 data-study-title>SCHD distribution history</h3>
+        <div class="workspace-metrics">
+          <span><b data-study-m1-val>$1.05</b><small data-study-m1-label>2025 annual distribution</small></span>
+          <span><b data-study-m2-val>2011–2026</b><small data-study-m2-label>History tracked</small></span>
+          <span><b data-study-m3-val>Official</b><small data-study-m3-label>Issuer source type</small></span>
+        </div>
+        <p class="workspace-note" data-study-note>Distribution rate, trailing 12-month yield, and 30-day SEC yield are kept separate. Split-adjusted per-share totals are documented explicitly.</p>
+      </div>
+      <div class="workspace-source">
+        <span class="workspace-label">Primary Source</span>
+        <strong data-study-source>Schwab Asset Management</strong>
+        <p data-study-source-desc>Annual totals sum reported distributions from fund distribution schedules without extrapolating undeclared payouts.</p>
+        <a data-study-link href="/articles/schd-dividend-history/">Read study ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const root = document.getElementById('en-research-workspace');
+      if (!root) return;
+      const studies = {
+        schd: {
+          title: 'SCHD distribution history',
+          metrics: [
+            ['$1.05', '2025 annual distribution'],
+            ['2011–2026', 'History tracked'],
+            ['Official', 'Issuer source type']
+          ],
+          note: 'Distribution rate, trailing 12-month yield, and 30-day SEC yield are kept separate. Split-adjusted per-share totals are documented explicitly.',
+          source: 'Schwab Asset Management',
+          sourceDesc: 'Annual totals sum reported distributions from fund distribution schedules without extrapolating undeclared payouts.',
+          href: '/articles/schd-dividend-history/'
+        },
+        cony: {
+          title: 'CONY weekly payouts & ROC',
+          metrics: [
+            ['Weekly', 'Distribution cadence'],
+            ['Split-adjusted', 'Historical basis'],
+            ['SEC & Issuer', 'Source type']
+          ],
+          note: 'Documents CONY’s shift to weekly distributions, reverse-split context, and return-of-capital risk behind headline yields.',
+          source: 'YieldMax ETFs & SEC Filings',
+          sourceDesc: 'Fund facts come from YieldMax and SEC prospectuses; distribution rate is kept separate from total return.',
+          href: '/articles/cony-dividend-history/'
+        },
+        qdte: {
+          title: 'QDTE weekly 0DTE distributions',
+          metrics: [
+            ['Weekly 0DTE', 'Strategy structure'],
+            ['ROC risk', 'Payout composition'],
+            ['SEC & Issuer', 'Source type']
+          ],
+          note: 'Examines 0DTE covered-call mechanics, weekly distribution totals, and NAV erosion impact on total return.',
+          source: 'Roundhill Investments & SEC Filings',
+          sourceDesc: 'Structure and risk disclosures come from Roundhill fact sheets and SEC filings without forward yield projections.',
+          href: '/articles/qdte-dividend-history/'
+        },
+        jepq: {
+          title: 'JEPQ monthly payout history',
+          metrics: [
+            ['$6.12', '2025 annual distribution'],
+            ['2022–2026', 'History tracked'],
+            ['11.87%', '12-month rolling yield']
+          ],
+          note: 'Complete monthly distribution record since its May 2022 launch, tracking Nasdaq option-premium income across market cycles.',
+          source: 'J.P. Morgan Asset Management',
+          sourceDesc: 'Monthly totals sum distributions reported by the fund issuer; no forward estimates are included.',
+          href: '/articles/jepq-dividend-history/'
+        },
+        screening: {
+          title: 'Dividend stock screening checklist',
+          metrics: [
+            ['≥ 2.0%', 'Baseline yield screen'],
+            ['< 60%', 'Payout ratio ceiling'],
+            ['5+ yrs', 'Growth streak floor']
+          ],
+          note: 'A repeatable checklist to filter out yield traps using free cash flow coverage, balance sheet health, and payout history.',
+          source: 'S&P Global & SEC Filings',
+          sourceDesc: 'Screening thresholds cross-checked against company filings and historical dividend continuity records.',
+          href: '/topics/dividend-stock-screening/'
+        }
+      };
+
+      const buttons = root.querySelectorAll('[data-study]');
+      const titleEl = root.querySelector('[data-study-title]');
+      const m1Val = root.querySelector('[data-study-m1-val]');
+      const m1Label = root.querySelector('[data-study-m1-label]');
+      const m2Val = root.querySelector('[data-study-m2-val]');
+      const m2Label = root.querySelector('[data-study-m2-label]');
+      const m3Val = root.querySelector('[data-study-m3-val]');
+      const m3Label = root.querySelector('[data-study-m3-label]');
+      const noteEl = root.querySelector('[data-study-note]');
+      const sourceEl = root.querySelector('[data-study-source]');
+      const sourceDescEl = root.querySelector('[data-study-source-desc]');
+      const linkEl = root.querySelector('[data-study-link]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = studies[btn.getAttribute('data-study')];
+          if (!item) return;
+          buttons.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          titleEl.textContent = item.title;
+          m1Val.textContent = item.metrics[0][0];
+          m1Label.textContent = item.metrics[0][1];
+          m2Val.textContent = item.metrics[1][0];
+          m2Label.textContent = item.metrics[1][1];
+          m3Val.textContent = item.metrics[2][0];
+          m3Label.textContent = item.metrics[2][1];
+          noteEl.textContent = item.note;
+          sourceEl.textContent = item.source;
+          sourceDescEl.textContent = item.sourceDesc;
+          linkEl.setAttribute('href', item.href);
+        });
+      });
+    })();
+  </script>
+
   <p class="home-sources">Sources: <a href="https://www.spglobal.com/spdji/en/research-insights/index-literacy/the-sp-500-dividend-aristocrats/" target="_blank" rel="noopener">S&amp;P Dow Jones Indices</a>, <a href="https://www.janushenderson.com/en-us/advisor/article/global-dividends-reach-record-high/" target="_blank" rel="noopener">Janus Henderson Global Dividend Index</a></p>
-  <section class="stats-bar"><div class="stat-card"><div class="stat-value">~2.8%</div><div class="stat-label">S&amp;P 500 Avg Yield (2026)</div></div><div class="stat-card"><div class="stat-value">60%</div><div class="stat-label">S&amp;P 500 Companies Pay Dividends</div></div><div class="stat-card"><div class="stat-value">~$1.8T</div><div class="stat-label">Global Dividend Payouts (2025)</div></div><div class="stat-card"><div class="stat-value">25+ yrs</div><div class="stat-label">Dividend Aristocrats</div></div></section>
-  <h2 data-i18n="home.whatIs">What Is Dividend Investing?</h2>
-  <p data-i18n="home.whatIsText">Dividend investing is a strategy where you buy shares of companies that regularly distribute a portion of their profits to shareholders. Unlike growth investing, dividend investing focuses on generating consistent cash income from your holdings.</p>
-  <blockquote data-i18n="home.quote">Over the last 100 years, dividends contributed roughly 40% of the S&P 500's total return. Reinvesting those dividends is where the real magic happens.</blockquote>
-  <h2 data-i18n="home.inGuide">In This Dividend Guide</h2>
-  <div class="card-grid">
-    <a href="#what-are-dividends" class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>What Are Dividends?</h3><p>Understand the basics &mdash; how dividends work, who pays them, and why they matter.</p></a>
-    <a href="/stocks/" class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Best Dividend Stocks</h3><p>Curated lists of top dividend stocks across sectors &mdash; Aristocrats, high yield, monthly payers.</p></a>
-    <a href="/calculator/" class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg></div><h3>Dividend Calculator</h3><p>Free tool: calculate dividend yield, payout, DRIP growth, and annual income projections.</p></a>
-    <a href="/strategy/" class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Dividend Strategies</h3><p>Compare DRIP, dividend growth, high yield, and income-focused approaches side by side.</p></a>
+
+  <section class="stats-bar" aria-label="Market dividend benchmarks">
+    <div class="stat-card"><div class="stat-value">~2.8%</div><div class="stat-label">S&amp;P 500 Avg Yield (2026)</div></div>
+    <div class="stat-card"><div class="stat-value">60%</div><div class="stat-label">S&amp;P 500 Companies Pay Dividends</div></div>
+    <div class="stat-card"><div class="stat-value">~$1.8T</div><div class="stat-label">Global Dividend Payouts (2025)</div></div>
+    <div class="stat-card"><div class="stat-value">25+ yrs</div><div class="stat-label">Dividend Aristocrats</div></div>
+  </section>
+
+  <section class="editorial-concept" aria-labelledby="what-is-title">
+    <div class="concept-copy">
+      <h2 id="what-is-title">What Is Dividend Investing?</h2>
+      <p>Dividend investing is a strategy where you buy shares of companies that regularly distribute a portion of their profits to shareholders. Unlike growth investing, dividend investing focuses on generating consistent cash income from your holdings.</p>
+      <div class="concept-points">
+        <div class="concept-point">
+          <strong>Cash Flow Without Selling</strong>
+          <span>Receive recurring quarterly or monthly distributions without liquidating shares.</span>
+        </div>
+        <div class="concept-point">
+          <strong>DRIP Compounding</strong>
+          <span>Reinvest cash payouts into additional shares to accelerate long-term income growth.</span>
+        </div>
+      </div>
+    </div>
+    <aside class="concept-callout" aria-label="Historical dividend contribution">
+      <div>
+        <div class="concept-stat">~40%</div>
+        <p>Over the last 100 years, dividends contributed roughly 40% of the S&amp;P 500's total return. Reinvesting those dividends is where the real magic happens.</p>
+      </div>
+      <footer>S&amp;P 500 Long-Term Total Return Attribution · Reinvested Dividends</footer>
+    </aside>
+  </section>
+
+  <h2 id="what-are-dividends">What Are Dividends?</h2>
+  <p>A dividend is a cash payment a company makes to its shareholders, usually every quarter.</p>
+
+  <h3>Key Metrics</h3>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>What It Tells You</th>
+          <th>Formula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Dividend Yield</strong></td><td>Annual dividend as % of stock price</td><td><code>Annual Dividend ÷ Share Price</code></td></tr>
+        <tr><td><strong>Payout Ratio</strong></td><td>% of earnings paid as dividends</td><td><code>Dividends ÷ Net Income</code></td></tr>
+        <tr><td><strong>DPS Growth</strong></td><td>YoY dividend growth</td><td><code>(DPS1 − DPS0) ÷ DPS0</code></td></tr>
+        <tr><td><strong>Ex-Dividend Date</strong></td><td>Must own stock before this date</td><td>Set by exchange</td></tr>
+        <tr><td><strong>Payout Frequency</strong></td><td>How often dividends are paid</td><td>Quarterly / Monthly / Annual</td></tr>
+      </tbody>
+    </table>
   </div>
-  <h2 id="what-are-dividends" data-i18n="home.dividends">What Are Dividends?</h2>
-  <p data-i18n="home.dividendsText">A dividend is a cash payment a company makes to its shareholders, usually every quarter.</p>
-  <h3 data-i18n="home.metrics">Key Metrics</h3>
-  <div class="table-wrapper"><table class="data-table"><thead><tr><th>Metric</th><th>What It Tells You</th><th>Formula</th></tr></thead><tbody><tr><td><strong>Dividend Yield</strong></td><td>Annual dividend as % of stock price</td><td>Annual Dividend &divide; Share Price</td></tr><tr><td><strong>Payout Ratio</strong></td><td>% of earnings paid as dividends</td><td>Dividends &divide; Net Income</td></tr><tr><td><strong>DPS Growth</strong></td><td>YoY dividend growth</td><td>(DPS1 &minus; DPS0) &divide; DPS0</td></tr><tr><td><strong>Ex-Dividend Date</strong></td><td>Must own stock before this date</td><td>Set by exchange</td></tr><tr><td><strong>Payout Frequency</strong></td><td>How often dividends are paid</td><td>Quarterly / Monthly / Annual</td></tr></tbody></table></div>
-  <h2 data-i18n="home.howToStart">How to Start</h2>
-  <div class="timeline"><div class="timeline-item"><div class="timeline-marker">1</div><div class="timeline-body"><h3>Open a brokerage account</h3><p>Choose a low-cost broker (Fidelity, Schwab, Vanguard) with commission-free trades and DRIP support.</p></div></div><div class="timeline-item"><div class="timeline-marker">2</div><div class="timeline-body"><h3>Decide on a strategy</h3><p>High yield or dividend growth? Read our <a href="/strategy/">Strategy page</a>.</p></div></div><div class="timeline-item"><div class="timeline-marker">3</div><div class="timeline-body"><h3>Research dividend stocks</h3><p>Yield &ge; 2%, payout ratio &lt; 60%, 5+ years growth. Start with our <a href="/stocks/">stock list</a>.</p></div></div><div class="timeline-item"><div class="timeline-marker">4</div><div class="timeline-body"><h3>Enable DRIP and DCA</h3><p>Turn on automatic dividend reinvestment. Invest a fixed amount monthly.</p></div></div><div class="timeline-item"><div class="timeline-marker">5</div><div class="timeline-body"><h3>Monitor and rebalance</h3><p>Review your portfolio annually. Cut declining stocks. Reinvest into new opportunities.</p></div></div></div>
-  <h2 data-i18n="home.types">Types of Dividend Stocks</h2>
-  <div class="card-grid"><div class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h3>Dividend Aristocrats</h3><p>S&P 500 companies that increased dividends for <strong>25+ consecutive years</strong>.</p></div><div class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><h3>Dividend Growth</h3><p>Companies growing dividends <strong>10%+ annually</strong>. Lower current yield, rapid compounding.</p></div><div class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><h3>High Yield</h3><p>Yields of <strong>4-8%+</strong> &mdash; REITs, MLPs, BDCs. Watch for dividend sustainability.</p></div><div class="card"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><h3>Monthly Payers</h3><p>Stocks paying <strong>every month</strong>. Great for cash-flow investors.</p></div></div>
-  <h2 data-i18n="home.risks">Risks</h2>
+
+  <h2>How to Start</h2>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-marker">1</div><div class="timeline-body"><h3>Open a brokerage account</h3><p>Choose a low-cost broker (Fidelity, Schwab, Vanguard) with commission-free trades and DRIP support.</p></div></div>
+    <div class="timeline-item"><div class="timeline-marker">2</div><div class="timeline-body"><h3>Decide on a strategy</h3><p>High yield or dividend growth? Read our <a href="/strategy/">Strategy page</a>.</p></div></div>
+    <div class="timeline-item"><div class="timeline-marker">3</div><div class="timeline-body"><h3>Research dividend stocks</h3><p>Yield &ge; 2%, payout ratio &lt; 60%, 5+ years growth. Start with our <a href="/stocks/">stock list</a>.</p></div></div>
+    <div class="timeline-item"><div class="timeline-marker">4</div><div class="timeline-body"><h3>Enable DRIP and DCA</h3><p>Turn on automatic dividend reinvestment. Invest a fixed amount monthly.</p></div></div>
+    <div class="timeline-item"><div class="timeline-marker">5</div><div class="timeline-body"><h3>Monitor and rebalance</h3><p>Review your portfolio annually. Cut declining stocks. Reinvest into new opportunities.</p></div></div>
+  </div>
+
+  <h2>Types of Dividend Stocks</h2>
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-kicker">Category A</span>
+      <h3>Dividend Aristocrats</h3>
+      <p>S&amp;P 500 companies that increased dividends for <strong>25+ consecutive years</strong>.</p>
+    </div>
+    <div class="card">
+      <span class="card-kicker">Category B</span>
+      <h3>Dividend Growth</h3>
+      <p>Companies growing dividends <strong>10%+ annually</strong>. Lower current yield, rapid compounding.</p>
+    </div>
+    <div class="card">
+      <span class="card-kicker">Category C</span>
+      <h3>High Yield</h3>
+      <p>Yields of <strong>4-8%+</strong> — REITs, MLPs, BDCs. Watch for dividend sustainability.</p>
+    </div>
+    <div class="card">
+      <span class="card-kicker">Category D</span>
+      <h3>Monthly Payers</h3>
+      <p>Stocks paying <strong>every month</strong>. Great for cash-flow investors.</p>
+    </div>
+  </div>
+
+  <h2>Risks</h2>
   <div class="tip-box"><strong>Warning:</strong> A 10% yield might signal a company in distress. Always check payout ratio before chasing yield.</div>
-  <ul><li><strong>Dividend cuts</strong> &mdash; Companies can reduce or eliminate dividends during downturns.</li><li><strong>Interest rate sensitivity</strong> &mdash; Rising bond yields compete with dividend stocks.</li><li><strong>Sector concentration</strong> &mdash; Dividend payers cluster in utilities, financials, energy.</li><li><strong>Tax drag</strong> &mdash; Taxable accounts create annual tax liability even if you reinvest.</li></ul>
-  <h2 data-i18n="home.faq">FAQ</h2>
+  <ul>
+    <li><strong>Dividend cuts</strong> — Companies can reduce or eliminate dividends during downturns.</li>
+    <li><strong>Interest rate sensitivity</strong> — Rising bond yields compete with dividend stocks.</li>
+    <li><strong>Sector concentration</strong> — Dividend payers cluster in utilities, financials, energy.</li>
+    <li><strong>Tax drag</strong> — Taxable accounts create annual tax liability even if you reinvest.</li>
+  </ul>
+
+  <h2>FAQ</h2>
   <details class="faq-item" open><summary>Are dividends free money?</summary><div class="faq-answer">No. When a company pays a $1 dividend, the stock price typically drops by ~$1 on the ex-dividend date.</div></details>
   <details class="faq-item"><summary>How much to invest to live off dividends?</summary><div class="faq-answer">At 4% yield, you need ~$1M for $40K/year. Use our <a href="/calculator/">calculator</a> to run your numbers.</div></details>
   <details class="faq-item"><summary>Qualified vs non-qualified?</summary><div class="faq-answer"><strong>Qualified</strong> (US stocks held &gt;60 days): taxed at 0-20%. <strong>Non-qualified</strong> (REITs, foreign): taxed as ordinary income.</div></details>
 
-  <div class="cta-box"><strong>Ready to start building passive income?</strong><p>Explore our curated resources and take the first step toward financial freedom.</p><div class="btn-group"><a href="/stocks/" class="btn">Browse Stocks</a><a href="/calculator/" class="btn">Try Calculator</a><a href="/strategy/" class="btn btn-outline">Learn Strategies</a></div></div>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are dividends free money?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. When a company pays a $1 dividend, the stock price typically drops by ~$1 on the ex-dividend date." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much to invest to live off dividends?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At 4% yield, you need ~$1M for $40K/year." }
+      },
+      {
+        "@type": "Question",
+        "name": "Qualified vs non-qualified?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Qualified (US stocks held >60 days): taxed at 0-20%. Non-qualified (REITs, foreign): taxed as ordinary income." }
+      }
+    ]
+  })}></script>
+
+  <div class="cta-box">
+    <div>
+      <strong>Ready to start building passive income?</strong>
+      <p>Inspect refreshed stock metrics, model DRIP compounding, or compare portfolio strategies.</p>
+    </div>
+    <div class="btn-group">
+      <a href="/stocks/" class="btn">Browse Stocks</a>
+      <a href="/calculator/" class="btn btn-outline">Try Calculator</a>
+      <a href="/strategy/" class="btn btn-outline">Learn Strategies</a>
+    </div>
+  </div>
 </BaseLayout>

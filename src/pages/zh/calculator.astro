@@ -1,28 +1,120 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="股息计算器 - 股息投资指南" description="计算股息收益率和预期年度收入。" canonical="https://www.dividend01.com/zh/calculator/" locale="zh">
+<BaseLayout
+  title="股息计算器：收益率、DRIP 复利与被动收入测算 - 股息投资指南"
+  description="免费股息计算器：输入股价、持仓股数与每股股息，计算股息收益率与年度现金流，模拟 20 年 DRIP 复利增长及目标收入所需本金。"
+  canonical="https://www.dividend01.com/zh/calculator/"
+  locale="zh"
+>
   <slot slot="title">股息计算器</slot>
-  <slot slot="subtitle">输入价格、持股数量和每股年度股息，快速估算现金收入。</slot>
-  <section class="calculator-panel">
-    <div class="calc-field"><label for="zh-price">股票价格（美元）</label><input id="zh-price" type="number" value="100" min="0" step="0.01"></div>
-    <div class="calc-field"><label for="zh-dividend">每股年度股息（美元）</label><input id="zh-dividend" type="number" value="4" min="0" step="0.01"></div>
-    <div class="calc-field"><label for="zh-shares">持有股数</label><input id="zh-shares" type="number" value="100" min="0" step="1"></div>
-    <button class="btn" id="zh-calculate" type="button">计算</button>
-    <div class="calc-error" id="zh-calc-error" role="alert" hidden></div>
-    <div class="calc-result" aria-live="polite"><strong id="zh-yield">4.00%</strong><span>预估股息收益率</span><strong id="zh-income">$400.00</strong><span>预估年度收入</span></div>
+  <slot slot="subtitle">测算股息收益率、年度/月度现金收入，模拟 DRIP 股息再投资复利增长，并反推目标收入所需本金。</slot>
+
+  <section class="calc-section">
+    <h2>1. 股息收益率与年度收入</h2>
+    <div class="calc-row">
+      <div class="calc-field"><label for="zh-sp">股票价格（美元）</label><input type="number" id="zh-sp" value="100" min="0.01" step="0.01"></div>
+      <div class="calc-field"><label for="zh-ad">每股年度股息（美元）</label><input type="number" id="zh-ad" value="4" min="0" step="0.01"></div>
+      <div class="calc-field"><label for="zh-sh">持有股数</label><input type="number" id="zh-sh" value="100" min="1" step="1"></div>
+    </div>
+    <button class="btn" id="zh-by" type="button">计算收益率与收入</button>
+    <div class="calc-error" id="zh-ye-error" role="alert" hidden></div>
+    <div class="calc-result" id="zh-yr" aria-live="polite" style="display:none"></div>
   </section>
-  <div class="tip-box"><strong>提示：</strong>这是教育用途的估算工具，不包含税费、价格变化或股息调整。</div>
+
+  <section class="calc-section">
+    <h2>2. DRIP 股息再投资复合增长预测</h2>
+    <p class="muted" style="margin-bottom:16px;">测算持续将股息自动再投资（DRIP）在未来数年的复利积累效果。</p>
+    <div class="calc-row">
+      <div class="calc-field"><label for="zh-di">初始本金（美元）</label><input type="number" id="zh-di" value="10000" min="1" step="1"></div>
+      <div class="calc-field"><label for="zh-dy">初始股息率（%）</label><input type="number" id="zh-dy" value="4" min="0.1" step="0.1"></div>
+      <div class="calc-field"><label for="zh-dg">年度股息增长率（%）</label><input type="number" id="zh-dg" value="6" min="0" step="0.1"></div>
+      <div class="calc-field"><label for="zh-ye">预测年限（年）</label><input type="number" id="zh-ye" value="20" min="1" max="40" step="1"></div>
+    </div>
+    <button class="btn" id="zh-bd" type="button">预测复利增长</button>
+    <div class="calc-error" id="zh-dr-error" role="alert" hidden></div>
+    <div class="calc-result" id="zh-dr" aria-live="polite" style="display:none"></div>
+  </section>
+
+  <section class="calc-section">
+    <h2>3. 收入目标反推所需本金</h2>
+    <p class="muted" style="margin-bottom:16px;">输入目标年度股息收入与预期组合收益率，估算所需的投资本金。</p>
+    <div class="calc-row">
+      <div class="calc-field"><label for="zh-gi">目标年度收入（美元）</label><input type="number" id="zh-gi" value="50000" min="1" step="1"></div>
+      <div class="calc-field"><label for="zh-gy">预期组合股息率（%）</label><input type="number" id="zh-gy" value="4" min="0.1" step="0.1"></div>
+    </div>
+    <button class="btn" id="zh-bg" type="button">计算所需本金</button>
+    <div class="calc-error" id="zh-gr-error" role="alert" hidden></div>
+    <div class="calc-result" id="zh-gr" aria-live="polite" style="display:none"></div>
+  </section>
+
+  <div class="tip-box">
+    <strong>计算口径与延伸阅读：</strong>股息率 = 每股年度股息 ÷ 当前股价；所需本金 = 目标年收入 ÷ 预期收益率。本工具仅供教育估算，未计入税费、股价波动与派息调整。若想了解参数选取与测算示例，请阅读<a href="/zh/articles/dividend-calculator-guide/">股息计算器使用指南</a>，或前往<a href="/zh/stocks/">最佳股息股票</a>与<a href="/zh/data/dividend-calendar/">ETF 股息日历</a>核对真实标的收益率。
+  </div>
+
   <script is:inline>
-    const price = document.querySelector('#zh-price');
-    const dividend = document.querySelector('#zh-dividend');
-    const shares = document.querySelector('#zh-shares');
-    const calculate = () => { const p = Number(price.value) || 0; const d = Number(dividend.value) || 0; const s = Number(shares.value) || 0; document.querySelector('#zh-yield').textContent = p ? `${(d / p * 100).toFixed(2)}%` : '—'; document.querySelector('#zh-income').textContent = `$${(d * s).toFixed(2)}`; };
-    document.querySelector('#zh-calculate').addEventListener('click', () => {
-      const p = Number(price.value) || 0;
-      const error = document.querySelector('#zh-calc-error');
-      if (p <= 0 || Number(shares.value) <= 0) { error.textContent = '请输入大于 0 的股票价格和持有股数。'; error.hidden = false; return; }
-      error.textContent = ''; error.hidden = true; calculate();
-    });
+    (() => {
+      const fc = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const showError = (id, message) => {
+        const el = document.getElementById(id);
+        el.textContent = message;
+        el.hidden = !message;
+      };
+
+      document.getElementById('zh-by').addEventListener('click', () => {
+        const p = Number(document.getElementById('zh-sp').value) || 0;
+        const d = Number(document.getElementById('zh-ad').value) || 0;
+        const s = Number(document.getElementById('zh-sh').value) || 0;
+        const res = document.getElementById('zh-yr');
+        if (p <= 0 || s <= 0) {
+          res.style.display = 'none';
+          showError('zh-ye-error', '请输入大于 0 的股票价格和持有股数。');
+          return;
+        }
+        showError('zh-ye-error', '');
+        const y = (d / p) * 100;
+        const a = d * s;
+        res.style.display = 'block';
+        res.innerHTML = `<strong>股息收益率：</strong>${y.toFixed(2)}% &nbsp;|&nbsp; <strong>年度收入：</strong>${fc(a)} &nbsp;|&nbsp; <strong>季度：</strong>${fc(a / 4)} &nbsp;|&nbsp; <strong>月度：</strong>${fc(a / 12)}`;
+      });
+
+      document.getElementById('zh-bd').addEventListener('click', () => {
+        const i = Number(document.getElementById('zh-di').value) || 0;
+        const y = Number(document.getElementById('zh-dy').value) || 0;
+        const g = Number(document.getElementById('zh-dg').value) || 0;
+        const Y = Number(document.getElementById('zh-ye').value) || 0;
+        const res = document.getElementById('zh-dr');
+        if (i <= 0 || Y <= 0) {
+          res.style.display = 'none';
+          showError('zh-dr-error', '请输入大于 0 的初始本金和预测年限。');
+          return;
+        }
+        showError('zh-dr-error', '');
+        let v = i, td = 0, cy = y / 100;
+        for (let j = 1; j <= Y; j++) {
+          const dv = v * cy;
+          td += dv;
+          v += dv;
+          cy *= (1 + g / 100);
+        }
+        res.style.display = 'block';
+        res.innerHTML = `经过 <strong>${Y} 年</strong>：总资产约 <strong>${fc(v)}</strong>（初始：${fc(i)}）。累计股息：<strong>${fc(td)}</strong>，第 ${Y} 年预计年股息：<strong>${fc(v * cy)}</strong>。`;
+      });
+
+      document.getElementById('zh-bg').addEventListener('click', () => {
+        const i = Number(document.getElementById('zh-gi').value) || 0;
+        const y = Number(document.getElementById('zh-gy').value) || 0;
+        const res = document.getElementById('zh-gr');
+        if (i <= 0 || y <= 0) {
+          res.style.display = 'none';
+          showError('zh-gr-error', '请输入大于 0 的目标收入和预期收益率。');
+          return;
+        }
+        showError('zh-gr-error', '');
+        const c = i / (y / 100);
+        res.style.display = 'block';
+        res.innerHTML = `要实现每年 <strong>${fc(i)}</strong> 的股息收入，按 <strong>${y.toFixed(1)}%</strong> 收益率计算，约需投入本金 <strong>${fc(c)}</strong>。`;
+      });
+    })();
   </script>
 </BaseLayout>

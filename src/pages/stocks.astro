@@ -12,18 +12,43 @@ const groups = [
 ];
 const money = (value) => value == null ? '—' : `$${value.toFixed(2)}`;
 const yieldLabel = (record) => record.price && record.annualDividend ? `${(record.annualDividend / record.price * 100).toFixed(2)}%` : '—';
+
+// Every ticker links to the page that actually covers it. Where no dedicated page
+// exists, the link points at the screening checklist rather than at something
+// unrelated, and the label under the ticker says where it goes.
+const researchLinks: Record<string, { href: string; label: string }> = {
+  O: { href: '/articles/monthly-dividend-stocks/', label: 'monthly income analysis' },
+  VZ: { href: '/articles/high-dividend-stocks/', label: 'high-yield analysis' },
+  MO: { href: '/articles/high-dividend-stocks/', label: 'high-yield analysis' },
+  ABBV: { href: '/articles/high-dividend-stocks/', label: 'high-yield analysis' },
+  JNJ: { href: '/articles/dividend-stocks/', label: 'dividend stock research' },
+  PG: { href: '/articles/dividend-stocks/', label: 'dividend stock research' },
+  KO: { href: '/articles/dividend-stocks/', label: 'dividend stock research' },
+  PEP: { href: '/articles/dividend-stocks/', label: 'dividend stock research' }
+};
+const fallbackResearch = { href: '/topics/dividend-stock-screening/', label: 'screening checklist' };
+const researchFor = (symbol) => researchLinks[symbol] || fallbackResearch;
 ---
 <BaseLayout title="Best Dividend Stocks 2026: Aristocrats &amp; High Yield" description="Curated list of dividend stocks with refreshed market prices, trailing annual dividend rates, payout ratios, and dividend growth context." canonical="https://www.dividend01.com/stocks/" schemaType="WebPage" pubDate="2026-07-27" modDate="2026-08-18">
   <slot slot="title">Best Dividend Stocks</slot>
   <slot slot="subtitle">A research list with refreshed market prices and trailing 12-month dividend rates. It is not a buy or sell recommendation.</slot>
-  <div class="page-intro"><p><strong>Market data refreshed:</strong> {refreshedLabel} ET · Source: <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a>. Prices may be delayed; dividend and payout figures are research estimates and should be verified with the issuer.</p></div>
   {groups.map((group) => <>
     <h2>{group.title}</h2>
     <p>{group.description}</p>
-    <div class="table-wrapper"><table class="data-table"><thead><tr><th>Ticker</th><th>Company</th><th>Sector</th><th>Price</th><th>TTM Yield</th><th>Payout Ratio</th><th>Growth / Frequency</th></tr></thead><tbody>
-      {records.filter((record) => record.category === group.key).map((record) => <tr><td><strong>{record.symbol}</strong></td><td>{record.company}</td><td>{record.sector}</td><td>{money(record.price)}</td><td class="positive">{yieldLabel(record)}</td><td>{record.payoutRatio}%</td><td>{record.secondary}</td></tr>)}
+    <div class="table-wrapper"><table class="data-table"><thead><tr><th>Ticker</th><th>Company</th><th>Sector</th><th class="num">Price</th><th class="num">TTM Yield</th><th class="num">Payout Ratio</th><th>Growth / Frequency</th></tr></thead><tbody>
+      {records.filter((record) => record.category === group.key).map((record) => { const research = researchFor(record.symbol); return <tr><td><strong><a href={research.href}>{record.symbol}</a></strong><br><span class="muted">{research.label}</span></td><td>{record.company}</td><td>{record.sector}</td><td class="num">{money(record.price)}</td><td class="num positive">{yieldLabel(record)}</td><td class="num">{record.payoutRatio}%</td><td>{record.secondary}</td></tr>; })}
     </tbody></table></div>
   </>)}
-  <p class="home-sources">TTM yield = trailing 12-month cash distributions ÷ latest market price. This calculation does not forecast future distributions.</p>
+  <p class="home-sources">TTM yield = trailing 12-month cash distributions ÷ latest market price. This calculation does not forecast future distributions. Each ticker links to the research page that covers it; where we have no dedicated page, it links to the <a href="/topics/dividend-stock-screening/">dividend screening checklist</a>.</p>
+
+  <h2>Related research</h2>
+  <ul>
+    <li><a href="/data/dividend-calendar/">ETF Dividend Calendar</a> — verified ex-dates, pay dates and per-share amounts for seven income ETFs, downloadable as JSON or CSV.</li>
+    <li><a href="/topics/dividend-etf-history/">Dividend ETF History</a> — distribution records and the mechanics behind each income engine.</li>
+    <li><a href="/articles/monthly-dividend-stocks/">Monthly Dividend Stocks</a> — how monthly payers work and how to screen for income quality.</li>
+    <li><a href="/calculator/">Dividend Calculator</a> — turn a yield into a cash figure for your own position size.</li>
+  </ul>
+
   <div class="tip-box"><strong>Research reminder:</strong> Don't pick stocks by yield alone. A sustainable payout ratio, consistent dividend growth history, and strong free cash flow matter more.</div>
+  <p class="home-sources">Market data refreshed: {refreshedLabel} ET · Source: <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a>. Prices may be delayed; dividend and payout figures are research estimates and should be verified with the issuer.</p>
 </BaseLayout>

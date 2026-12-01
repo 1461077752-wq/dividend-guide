@@ -12,18 +12,40 @@ const groups = [
 ];
 const money = (value) => value == null ? '—' : `$${value.toFixed(2)}`;
 const yieldLabel = (record) => record.price && record.annualDividend ? `${(record.annualDividend / record.price * 100).toFixed(2)}%` : '—';
+
+const researchLinks = {
+  O: { href: '/zh/articles/monthly-dividend-stocks/', label: '月度收入分析' },
+  VZ: { href: '/zh/articles/high-dividend-stocks/', label: '高股息分析' },
+  MO: { href: '/zh/articles/high-dividend-stocks/', label: '高股息分析' },
+  ABBV: { href: '/zh/articles/high-dividend-stocks/', label: '高股息分析' },
+  JNJ: { href: '/zh/articles/dividend-stocks/', label: '股息股票研究' },
+  PG: { href: '/zh/articles/dividend-stocks/', label: '股息股票研究' },
+  KO: { href: '/zh/articles/dividend-stocks/', label: '股息股票研究' },
+  PEP: { href: '/zh/articles/dividend-stocks/', label: '股息股票研究' }
+};
+const fallbackResearch = { href: '/zh/topics/dividend-stock-screening/', label: '筛选清单' };
+const researchFor = (symbol) => researchLinks[symbol] || fallbackResearch;
 ---
 <BaseLayout title="最佳股息股票 - 股息投资指南" description="按最新市场价格、过去 12 个月股息率、派息率和股息增长记录了解精选股票。" canonical="https://www.dividend01.com/zh/stocks/" locale="zh" modDate="2026-08-18">
   <slot slot="title">最佳股息股票</slot>
   <slot slot="subtitle">用最新价格、过去 12 个月股息率、派息率和股息增长记录，建立自己的研究清单。</slot>
-  <div class="page-intro"><p><strong>行情更新时间：</strong>{refreshedLabel}（北京时间） · 数据源：<a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a>。价格可能存在延迟；股息和派息率仅用于研究，请以发行方披露为准。</p></div>
   {groups.map((group) => <>
     <h2>{group.title}</h2>
     <p>{group.description}</p>
-    <div class="table-wrapper"><table class="data-table"><thead><tr><th>代码</th><th>公司</th><th>行业</th><th>最新价</th><th>近 12 个月股息率</th><th>派息率</th><th>增长 / 频率</th></tr></thead><tbody>
-      {records.filter((record) => record.category === group.key).map((record) => <tr><td><strong>{record.symbol}</strong></td><td>{record.company}</td><td>{record.sector}</td><td>{money(record.price)}</td><td class="positive">{yieldLabel(record)}</td><td>{record.payoutRatio}%</td><td>{record.secondary}</td></tr>)}
+    <div class="table-wrapper"><table class="data-table"><thead><tr><th>代码</th><th>公司</th><th>行业</th><th class="num">最新价</th><th class="num">近 12 个月股息率</th><th class="num">派息率</th><th>增长 / 频率</th></tr></thead><tbody>
+      {records.filter((record) => record.category === group.key).map((record) => { const research = researchFor(record.symbol); return <tr><td><strong><a href={research.href}>{record.symbol}</a></strong><br><span class="muted">{research.label}</span></td><td>{record.company}</td><td>{record.sector}</td><td class="num">{money(record.price)}</td><td class="num positive">{yieldLabel(record)}</td><td class="num">{record.payoutRatio}%</td><td>{record.secondary}</td></tr>; })}
     </tbody></table></div>
   </>)}
-  <p class="home-sources">近 12 个月股息率 = 过去 365 天现金分配 ÷ 最新市场价格，不代表未来分配预测。</p>
+  <p class="home-sources">近 12 个月股息率 = 过去 365 天现金分配 ÷ 最新市场价格，不代表未来分配预测。每个代码都链接到对应的研究页面；如果没有专门页面，则链接到<a href="/zh/topics/dividend-stock-screening/">股息筛选清单</a>。</p>
+
+  <h2>相关研究</h2>
+  <ul>
+    <li><a href="/zh/data/dividend-calendar/">ETF 股息日历</a>——七只收益型 ETF 的除息日、发放日与每股金额，支持 JSON 与 CSV 下载。</li>
+    <li><a href="/zh/topics/dividend-etf-history/">ETF 股息历史</a>——派息记录与各类收益机制的原理。</li>
+    <li><a href="/zh/articles/monthly-dividend-stocks/">月度派息股票</a>——月度派息如何运作，以及如何筛选收入质量。</li>
+    <li><a href="/zh/calculator/">股息计算器</a>——把收益率换算成你自己持仓的现金金额。</li>
+  </ul>
+
   <div class="tip-box"><strong>研究提醒：</strong>不要只根据收益率选股。可持续的派息率、稳定的股息增长记录和强劲的自由现金流更重要。</div>
+  <p class="home-sources">行情更新时间：{refreshedLabel}（北京时间） · 数据源：<a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a>。价格可能存在延迟；股息和派息率仅用于研究，请以发行方披露为准。</p>
 </BaseLayout>
