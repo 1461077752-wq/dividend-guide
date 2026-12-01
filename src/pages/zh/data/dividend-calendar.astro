@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import schedule from '../../../data/etf-distribution-schedule.json';
+import { buildCalendar } from '../../../lib/dividend-calendar.mjs';
 
 const englishUrl = 'https://www.dividend01.com/data/dividend-calendar/';
 const chineseUrl = 'https://www.dividend01.com/zh/data/dividend-calendar/';
@@ -10,83 +11,153 @@ const alternates = [
   { hreflang: 'x-default' as const, href: englishUrl }
 ];
 
-const refreshedDate = schedule.refreshedAt;
-const refreshedLabel = new Date(refreshedDate).toLocaleDateString('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
-const records = schedule.records;
+const calendar = buildCalendar(schedule, { locale: 'zh' });
+const dataAsOf = schedule.dataAsOf;
+const verifiedLabel = new Date(dataAsOf).toLocaleDateString('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
+const nextCheckLabel = schedule.nextVerificationDue
+  ? new Date(schedule.nextVerificationDue).toLocaleDateString('zh-CN', { dateStyle: 'long', timeZone: 'UTC' })
+  : null;
+const records = calendar.records;
 
-const money = (v) => v == null || v === 0 ? (v === 0 ? '$0.00' : '—') : `$${v.toFixed(2)}`;
-const pct = (v) => v == null ? '—' : `${v.toFixed(1)}%`;
-const isHighRoc = (r) => (r.rocPct ?? 0) >= 50;
+const money = (v, digits = 2) => (v == null ? '—' : `$${v.toFixed(digits)}`);
+const amountLabel = (row) =>
+  row.distributionDeclared ? `$${row.lastDistributionAmount.toFixed(4).replace(/0$/, '')}` : '$0.00';
+const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`);
+const dateOr = (v) => v ?? '—';
+const isHighRoc = (row) => (row.rocPct ?? 0) >= 50;
 
 const aggregateStats = {
   total: records.length,
-  weekly: records.filter(r => r.frequency.toLowerCase() === 'weekly').length,
-  monthly: records.filter(r => r.frequency.toLowerCase().includes('monthly')).length,
+  weekly: records.filter((row) => row.frequency.toLowerCase() === 'weekly').length,
+  monthly: records.filter((row) => row.frequency.toLowerCase().includes('monthly')).length,
   highRoc: records.filter(isHighRoc).length,
-  avgExpense: (records.reduce((s, r) => s + (r.expenseRatioPct || 0), 0) / records.length).toFixed(2)
+  avgExpense: (records.reduce((sum, row) => sum + (row.expenseRatioPct || 0), 0) / records.length).toFixed(2),
+  withheld: records.filter((row) => row.distributionRatePct == null).length
 };
+
+const jsonUrl = 'https://www.dividend01.com/data/dividend-calendar.json';
+const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
 ---
 <BaseLayout
   title="ETF 股息日历与派发时间表 2026"
-  description="2026 年七只热门收益型 ETF（ULTY、QQQI、SPYI、JEPI、JEPQ、MSTY、BITO）的派息日历：除息日、发放日、每股派息、派发率与估计资本返还（ROC）。"
+  description="2026 年七只热门收益型 ETF（ULTY、QQQI、SPYI、JEPI、JEPQ、MSTY、BITO）的派息日历：除息日、发放日、每股派息、年化金额、派发率、12 个月滚动收益率、30 日 SEC 收益率与估计资本返还（ROC）。"
   canonical={chineseUrl}
   schemaType="WebPage"
   pubDate="2026-08-27"
-  modDate={refreshedDate}
+  modDate={dataAsOf}
   locale="zh"
   alternates={alternates}
 >
   <slot slot="title">ETF 股息日历</slot>
-  <slot slot="subtitle">最近一次核对：<time datetime={refreshedDate}>{refreshedLabel}</time> · 数据来源：基金发行商，并在 StockAnalysis、Dividend.com 与收益率追踪平台交叉核对。</slot>
+  <slot slot="subtitle">最近一次核对：<time datetime={dataAsOf}>{verifiedLabel}</time>{nextCheckLabel && <> · 下次核对时间 <time datetime={schedule.nextVerificationDue}>{nextCheckLabel}</time></>} · 表中每个数字都来自基金发行商自己的派息页面。</slot>
 
   <div class="page-intro">
-    <p><strong>关于本页。</strong>面向七只热门收益型 ETF 的派息日历。每行展示最近一次的除息日、股权登记日、发放日、每股派息金额、派发率、30 日 SEC 收益率（如有公布）、费率，以及基金最新 19a-1 通知中估计的资本返还占比（ROC）。所有数据均来自基金自身的派息公告，并至少通过一个独立追踪平台交叉核对。</p>
+    <p><strong>关于本页。</strong>这是七只收益型 ETF 的派息日历。每行展示最近一次的除息日、股权登记日与发放日、每股金额、按频率年化后的金额、派发率，以及发行商公布的 12 个月滚动收益率和 30 日 SEC 收益率（如公布）、费率与估计资本返还（ROC）。三种收益率分列三栏，因为它们回答的是三个不同问题——本页不会把它们合并成一个数字。</p>
     <p><strong>非投资建议。</strong>高派发率不等同于高回报或可持续回报。本页列出的多只基金，大部分派息被分类为资本返还，长期会侵蚀用于支撑未来派息的 NAV。在依据任何派发率做决策前，请阅读基金招募说明书与最近的 19a-1 公告。</p>
   </div>
 
+  <div class="calendar-downloads">
+    <a class="btn" href="/zh/data/dividend-calendar.json" download="dividend-calendar.json">下载 JSON</a>
+    <a class="btn btn-outline" href="/zh/data/dividend-calendar.csv" download="dividend-calendar.csv">下载 CSV</a>
+    <a class="btn btn-outline" href="/zh/editorial-standards/">查看核验方法</a>
+  </div>
+  <p class="muted">两个下载文件与本页面表格由同一份数据文件生成，因此页面、JSON 与 CSV 三者始终一致。共 {records.length} 条记录 · 数据截止 {dataAsOf} · 注明出处与数据日期后可免费使用。</p>
+
   <h2>日历一览</h2>
+
+  <div class="calendar-toolbar">
+    <div class="calendar-field">
+      <label for="cal-search">搜索代码或基金名称</label>
+      <input id="cal-search" type="search" placeholder="例如 JEPQ" autocomplete="off">
+    </div>
+    <div class="calendar-field">
+      <label for="cal-frequency">派息频率</label>
+      <select id="cal-frequency">
+        <option value="all">全部</option>
+        <option value="weekly">每周</option>
+        <option value="monthly">每月</option>
+      </select>
+    </div>
+    <div class="calendar-field">
+      <label for="cal-sort">排序方式</label>
+      <select id="cal-sort">
+        <option value="ticker">代码（A–Z）</option>
+        <option value="rate-desc">派发率（高 → 低）</option>
+        <option value="rate-asc">派发率（低 → 高）</option>
+        <option value="sec-desc">30 日 SEC 收益率（高 → 低）</option>
+        <option value="sec-asc">30 日 SEC 收益率（低 → 高）</option>
+        <option value="roc-desc">估计 ROC（高 → 低）</option>
+        <option value="ex-desc">最近除息日（由新到旧）</option>
+      </select>
+    </div>
+  </div>
+
   <div class="table-wrapper" data-table="etf-distribution-schedule">
-    <table class="data-table">
+    <table class="data-table" id="calendar-table">
       <thead>
         <tr>
-          <th>代码</th>
-          <th>频率</th>
-          <th>除息日</th>
-          <th>发放日</th>
-          <th>每股</th>
-          <th>派发率</th>
-          <th>30 日 SEC 收益率</th>
-          <th>费率</th>
-          <th>估计 ROC</th>
-          <th>来源</th>
+          <th scope="col">代码</th>
+          <th scope="col">频率</th>
+          <th scope="col">除息日</th>
+          <th scope="col">发放日</th>
+          <th scope="col">每股</th>
+          <th scope="col">年化金额</th>
+          <th scope="col">派发率</th>
+          <th scope="col">12 个月收益率</th>
+          <th scope="col">30 日 SEC 收益率</th>
+          <th scope="col">费率</th>
+          <th scope="col">估计 ROC</th>
+          <th scope="col">下次除息日</th>
+          <th scope="col">来源</th>
+          <th scope="col">复制</th>
         </tr>
       </thead>
-      <tbody>
-        {records.map((r) => (
-          <tr class={isHighRoc(r) ? 'roc-warning' : ''}>
+      <tbody id="calendar-body">
+        {records.map((row) => (
+          <tr
+            class={isHighRoc(row) ? 'roc-warning' : ''}
+            data-ticker={row.ticker}
+            data-name={`${row.ticker} ${row.name} ${row.issuer}`.toLowerCase()}
+            data-frequency={row.frequency.toLowerCase()}
+            data-rate={row.distributionRatePct ?? ''}
+            data-sec={row.secYield30DayPct ?? ''}
+            data-roc={row.rocPct ?? ''}
+            data-ex={row.lastExDate ?? ''}
+          >
             <td>
-              <strong>{r.ticker}</strong><br>
-              <span class="muted">{r.name}</span>
+              <strong>{row.ticker}</strong><br>
+              <span class="muted">{row.name}</span>
             </td>
-            <td>{r.frequency}</td>
-            <td>{r.lastExDate}</td>
-            <td>{r.lastPayDate}</td>
-            <td>{money(r.lastAmountUsd)}</td>
-            <td>{pct(r.distributionRatePct)}</td>
-            <td>{r.secYield30DayPct != null ? pct(r.secYield30DayPct) : '—'}</td>
-            <td>{pct(r.expenseRatioPct)}</td>
-            <td class={isHighRoc(r) ? 'negative' : ''}>{pct(r.rocPct)}</td>
+            <td>{row.frequency}</td>
+            <td><time datetime={row.lastExDate ?? ''}>{dateOr(row.lastExDate)}</time></td>
+            <td><time datetime={row.lastPayDate ?? ''}>{dateOr(row.lastPayDate)}</time></td>
             <td>
-              <a href={r.officialSourceUrl} target="_blank" rel="noopener">{r.issuer}</a><br>
-              <span class="muted">访问日 {r.accessedDate}</span>
+              {amountLabel(row)}
+              {!row.distributionDeclared && <span class="muted"><br>本期未宣告派息</span>}
             </td>
+            <td>{row.annualizedDistributionPerShare == null ? '—' : money(row.annualizedDistributionPerShare, 2)}</td>
+            <td>{pct(row.distributionRatePct)}</td>
+            <td>{pct(row.trailing12MonthYieldPct)}</td>
+            <td>{pct(row.secYield30DayPct)}</td>
+            <td>{pct(row.expenseRatioPct)}</td>
+            <td class={isHighRoc(row) ? 'negative' : ''}>{pct(row.rocPct)}</td>
+            <td>
+              {row.nextExDate
+                ? <><time datetime={row.nextExDate}>{row.nextExDate}</time>{row.nextPayDate && <span class="muted"><br>{row.nextPayDate} 发放</span>}</>
+                : <span class="muted">尚未公布</span>}
+            </td>
+            <td>
+              <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.issuer}</a><br>
+              <span class="muted">访问日 {row.sourceAccessedAt}</span>
+            </td>
+            <td><button type="button" class="row-copy" data-copy-row={row.ticker}>复制</button></td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-
-  <p class="muted"><em>每一行的来源链接指向基金自身的派息页面。表中金额为该除息日对应的最近一次派息；未来派息不获保证。</em></p>
+  <p class="muted" id="calendar-empty" hidden>没有符合该筛选条件的基金。</p>
+  <p class="muted"><em>每一行的来源链接指向基金自身的派息页面。表中金额为该除息日对应的最近一次已完成派息；未来派息不获保证，在宣告前一律留空。</em></p>
 
   <h2>如何阅读这些字段</h2>
   <div class="table-wrapper">
@@ -94,10 +165,12 @@ const aggregateStats = {
       <thead><tr><th>字段</th><th>含义</th><th>常见误读</th></tr></thead>
       <tbody>
         <tr><td><strong>除息日</strong></td><td>在这一天（或之后）买入，将不会获得即将到来的派息。</td><td>不是派息的宣告日，也不是发放日。</td></tr>
-        <tr><td><strong>股权登记日</strong></td><td>基金设定的股东名册登记日，通常在除息日次日。</td><td>不是买入截止日。</td></tr>
-        <tr><td><strong>发放日</strong></td><td>现金实际进入登记在册股东账户的日期。</td><td>并非派息可用的最早时点。</td></tr>
-        <tr><td><strong>派发率</strong></td><td>最近一次每股派息年化后除以当前市价。</td><td>不是未来派息的预测或保证。</td></tr>
-        <tr><td><strong>30 日 SEC 收益率</strong></td><td>SEC 定义的标准化净投资收益指标，由基金公布。</td><td>与派发率并非同一指标。</td></tr>
+        <tr><td><strong>股权登记日</strong></td><td>基金设定的股东名册登记日，展示在下方每只基金的明细中，通常在除息日次日。</td><td>不是买入截止日。</td></tr>
+        <tr><td><strong>发放日</strong></td><td>现金实际进入登记在册股东账户的日期，永远不早于除息日。</td><td>并非派息可在券商账户中动用的最早时点。</td></tr>
+        <tr><td><strong>年化金额</strong></td><td>最近一次每股派息乘以每年的派息次数，是对单次派息的纯算术换算。</td><td>不是预测。某一个月偏高不代表会重复。</td></tr>
+        <tr><td><strong>派发率</strong></td><td>年化金额 ÷ 参考 NAV，每行都记录了 NAV 数值与日期，误差约 ±0.5 个百分点。</td><td>不是未来派息的预测或保证。</td></tr>
+        <tr><td><strong>12 个月收益率</strong></td><td>发行商公布的过去 12 个月滚动收益率，属于回看指标。</td><td>不等同于派发率，也不是前瞻估算。</td></tr>
+        <tr><td><strong>30 日 SEC 收益率</strong></td><td>SEC 定义的标准化净投资收益指标，由基金公布。</td><td>与派发率并非同一指标，且备兑看涨型基金的期权权利金不计入其中。</td></tr>
         <tr><td><strong>估计 ROC</strong></td><td>基金最近一次 19a-1 公告中估计的资本返还占比。最终分类以年终税务表单为准。</td><td>不是最终税务分类。</td></tr>
         <tr><td><strong>费率</strong></td><td>基金年度费用，从净资产中扣除。</td><td>不包含经纪佣金或基金层面的交易成本。</td></tr>
       </tbody>
@@ -108,62 +181,193 @@ const aggregateStats = {
   <ul>
     <li>共追踪 <strong>{aggregateStats.total}</strong> 只 ETF，其中 <strong>{aggregateStats.weekly}</strong> 只每周派息，<strong>{aggregateStats.monthly}</strong> 只每月派息</li>
     <li>其中 <strong>{aggregateStats.highRoc}</strong> 只基金的最新派息中 ROC 占比 ≥ 50%（资本返还，会逐步侵蚀 NAV）</li>
+    <li>有 <strong>{aggregateStats.withheld}</strong> 只基金我们刻意不给出派发率——MSTY 因为没有记录到经过核验的参考 NAV，BITO 因为本期未宣告派息</li>
     <li>平均费率：<strong>{aggregateStats.avgExpense}%</strong></li>
   </ul>
+  <div class="tip-box">
+    <strong>为什么有两行没有派发率。</strong>派发率只能由「已经发生的派息」除以「已经记录的价格」得出。只要其中一个输入缺失，我们就显示破折号，而不是一个看起来很权威的数字。这正是本表格的意义所在。
+  </div>
 
   <h2>逐 ETF 说明</h2>
-  {records.map((r) => (
+  {records.map((row) => (
     <details class="etf-detail">
-      <summary><strong>{r.ticker}</strong> &nbsp;·&nbsp; {r.name} &nbsp;·&nbsp; {r.frequency}</summary>
-      <p>{r.note}</p>
+      <summary><strong>{row.ticker}</strong> &nbsp;·&nbsp; {row.name} &nbsp;·&nbsp; {row.frequency}</summary>
+      <p>{row.note}</p>
       <ul>
-        <li><strong>最近除息日：</strong> {r.lastExDate} &nbsp;·&nbsp; <strong>发放日：</strong> {r.lastPayDate} &nbsp;·&nbsp; <strong>每股：</strong> {money(r.lastAmountUsd)}</li>
-        <li><strong>派发率：</strong> {pct(r.distributionRatePct)} &nbsp;·&nbsp; <strong>30 日 SEC 收益率：</strong> {r.secYield30DayPct != null ? pct(r.secYield30DayPct) : '未公布'} &nbsp;·&nbsp; <strong>费率：</strong> {pct(r.expenseRatioPct)} &nbsp;·&nbsp; <strong>估计 ROC：</strong> {pct(r.rocPct)}</li>
-        <li><strong>官方来源：</strong> <a href={r.officialSourceUrl} target="_blank" rel="noopener">{r.officialSourceName}</a>（访问日 {r.accessedDate}）</li>
-        <li><strong>交叉核对：</strong> <a href={r.crossCheckUrl} target="_blank" rel="noopener">StockAnalysis 派息历史</a></li>
-        <li><strong>延伸阅读：</strong> <a href={`/zh/articles/${r.articleSlug}/`}>{r.ticker} 股息研究</a> 与 <a href="/zh/topics/dividend-etf-history/">ETF 股息历史专题</a></li>
+        <li><strong>最近除息日：</strong> {dateOr(row.lastExDate)} &nbsp;·&nbsp; <strong>股权登记日：</strong> {dateOr(row.lastRecordDate)} &nbsp;·&nbsp; <strong>发放日：</strong> {dateOr(row.lastPayDate)}</li>
+        <li><strong>每股：</strong> {amountLabel(row)}{!row.distributionDeclared && '（本期未宣告派息）'} &nbsp;·&nbsp; <strong>年化金额：</strong> {row.annualizedDistributionPerShare == null ? '不做年化' : money(row.annualizedDistributionPerShare, 2)}</li>
+        <li><strong>派发率：</strong> {pct(row.distributionRatePct)} &nbsp;·&nbsp; <em>计算依据：{row.distributionRateBasis}</em></li>
+        <li><strong>12 个月收益率：</strong> {row.trailing12MonthYieldPct == null ? '发行商未公布' : pct(row.trailing12MonthYieldPct)} &nbsp;·&nbsp; <strong>30 日 SEC 收益率：</strong> {row.secYield30DayPct == null ? '未公布' : pct(row.secYield30DayPct)} &nbsp;·&nbsp; <strong>费率：</strong> {pct(row.expenseRatioPct)}</li>
+        <li><strong>估计 ROC：</strong> {row.rocPct == null ? '不适用' : pct(row.rocPct)} {row.rocBasis && <> &nbsp;·&nbsp; <span class="muted">{row.rocBasis}</span></>}</li>
+        {row.nextExDate && <li><strong>下次预定除息日：</strong> {row.nextExDate} &nbsp;·&nbsp; <strong>发放日：</strong> {dateOr(row.nextPayDate)} &nbsp;·&nbsp; 金额尚未宣告</li>}
+        <li><strong>官方来源：</strong> <a href={row.officialSourceUrl} target="_blank" rel="noopener">{row.officialSourceName}</a>（访问日 {row.sourceAccessedAt}）</li>
+        <li><strong>交叉核对：</strong> <a href={row.crossCheckUrl} target="_blank" rel="noopener">StockAnalysis 派息历史</a></li>
+        {row.articleLinks.length > 0 && (
+          <li><strong>延伸研究：</strong> {row.articleLinks.map((link, index) => <>{index > 0 && ' · '}<a href={link.href}>{row.ticker} {link.label}</a></>)}</li>
+        )}
       </ul>
     </details>
   ))}
 
-  <h2>常见问题</h2>
-  <h3>派发率与 SEC 收益率有何区别？</h3>
-  <p>派发率是把最近一次每股派息年化后除以当前市价，遇到每月派息额不固定的基金时会随之波动。30 日 SEC 收益率是 SEC 定义的标准化净投资收益指标，便于跨基金比较。两者口径不同，使用时需注意比较目标。</p>
+  <h2>更新记录</h2>
+  <table class="data-table">
+    <thead><tr><th>日期</th><th>变更内容</th></tr></thead>
+    <tbody>
+      {schedule.updateLog.map((entry) => (
+        <tr><td><time datetime={entry.date}>{entry.date}</time></td><td>{entry.change}</td></tr>
+      ))}
+    </tbody>
+  </table>
 
-  <h3>为什么 ULTY、MSTY、BITO 的派发率那么高？</h3>
-  <p>ULTY 与 MSTY 的高派发率主要来自基金将大部分派息分类为资本返还（ROC），同时 NAV 长期缓慢下降。BITO 的派发率主要由比特币期货头寸已实现的资本利得构成，并非可重复的收入。在做决策时，请把这些数字当成背景说明，而非目标收益。</p>
+  <h2>常见问题</h2>
+  <h3>派发率、12 个月收益率与 SEC 收益率有何区别？</h3>
+  <p>派发率是把最近一次每股派息年化后除以参考 NAV，遇到每月派息额不固定的基金时会随之波动。12 个月收益率是把过去 12 个月的派息加总后对比当前价格，属于回看指标，波动更平缓。30 日 SEC 收益率是 SEC 定义的标准化净投资收益指标，便于跨基金比较。三者口径不同，使用时需注意比较目标。</p>
+
+  <h3>为什么 MSTY 与 BITO 的派发率是空的？</h3>
+  <p>MSTY 是因为核验当日没有记录到经过核验的参考 NAV，任何派发率都会建立在一个猜测的价格上。BITO 是因为 ProShares 在 2026 年 8 月这一期没有宣告派息，而金额为 0 的期间不能做年化。这两行我们会给出底层金额和原因，而不是一个看起来精确的数字。</p>
+
+  <h3>为什么 ULTY 的派发率那么高，BITO 的 12 个月收益率有 75%？</h3>
+  <p>ULTY 的高派发率主要来自基金将大部分派息分类为资本返还（ROC），同时 NAV 长期缓慢下降。BITO 的 75.49% 12 个月收益率主要由比特币期货头寸已实现的资本利得构成——BITO 并不产生可重复的收入，且当月的派息为 0。请把这些数字当成背景说明，而非目标收益。</p>
 
   <h3>本页多久更新一次？</h3>
-  <p>页面顶部的「最近一次核对」日期即表中数据再次与发行商来源核对的日期。每只 ETF 的派息频率（每周或每月）决定了除息日和发放日所在的列前进的节奏。本页不自动刷新；每次更新前都有人工核对。</p>
+  <p>页面顶部的「最近一次核对」日期即每一个数字重新与发行商页面核对的日期，每行还标注了该来源的访问日。每只 ETF 的派息频率（每周或每月）决定了除息日和发放日前进的节奏。本页不自动刷新；每次更新前都有人工核对，所有变更都会记录在上方的更新记录中。</p>
 
   <h3>资本返还的估计来自哪里？</h3>
   <p>每次派息前，基金会在 19a-1 公告中披露 ROC 的初步估计。该估计并非定稿，最终数额以年终税务表单（1099-DIV）为准。</p>
 
-  <h3>我能否在自己的研究文章中引用本页？</h3>
-  <p>可以。请链接到规范地址 <code>https://www.dividend01.com/zh/data/dividend-calendar/</code>，并引用页面顶部的「最近核对」日期作为访问日。如发现数据出入，可使用页脚的联系方式反馈。</p>
+  <h3>我能否引用本页或复用这些数据？</h3>
+  <p>可以。请链接到规范地址 <code>https://www.dividend01.com/zh/data/dividend-calendar/</code>，并注明「最近一次核对」日期作为访问日。JSON 与 CSV 下载文件在注明出处与 <code>dataAsOf</code> 日期后可免费使用。如发现数据出入，可使用页脚的联系方式反馈。</p>
 
   <h2>方法、来源与局限</h2>
   <p>{schedule.methodology}</p>
-  <p>来源优先级，从高到低：(1) 发行商基金页面与招募说明书；(2) 发行商的月度派息公告或 19a-1；(3) SEC EDGAR 文件；(4) 主要交易所行情；(5) 独立追踪平台（StockAnalysis、Dividend.com、Yahoo Finance），仅作交叉核对。本表不复制聚合站数据作为主来源，也不会在发行商未公布的情况下自行编造数据。</p>
-  <p><strong>本页局限。</strong>本页是研究摘要，不是实时数据流。金额与日期在两次核对之间会变化，派发率随 NAV 同步波动。本页不构成投资、税务或法律建议。任何决策前，请以发行商页面的最新数据为准，每行「来源」列已给出链接。</p>
+  <p>来源优先级，从高到低：(1) 发行商基金页面与招募说明书；(2) 发行商的派息公告或 19a-1；(3) SEC EDGAR 文件；(4) 主要交易所行情；(5) 独立追踪平台（StockAnalysis、Dividend.com、Yahoo Finance），仅作交叉核对。本表不复制聚合站数据作为主来源，也不会在发行商未公布的情况下自行编造数据。</p>
+  <p><strong>本页局限。</strong>本页是研究摘要，不是实时数据流。金额与日期在两次核对之间会变化，派发率随 NAV 同步波动；参考 NAV 为取整值，因此派发率为近似值。本页不构成投资、税务或法律建议。任何决策前，请以发行商页面的最新数据为准，每行「来源」列已给出链接。</p>
 
   <div class="tip-box">
-    <strong>研究提醒。</strong>高派发率是必要信号而非结论。阅读基金最近的 19a-1 公告以了解派息中 ROC 的比例，再与目标 SEC 收益率（若公布）对照，最后再把派发率视作可重复收入。
+    <strong>研究提醒。</strong>高派发率是必要信号而非结论。阅读基金最近的 19a-1 公告以了解派息中 ROC 的比例，再把 SEC 收益率（若公布）与 12 个月收益率对照目标，最后才把派发率视作可重复收入。
   </div>
 
-  <p class="home-sources">如需针对单只 ETF 的研究，可访问 <a href="/zh/topics/dividend-etf-history/">ETF 股息历史专题</a>、<a href="/zh/topics/high-yield-dividend-stocks/">高股息股票专题</a>，或 <a href="/zh/">回到首页</a>。需要做未来收益估算请使用 <a href="/zh/calculator/">股息计算器</a>。</p>
+  <p class="home-sources">如需针对单只 ETF 的研究，可访问 <a href="/zh/topics/dividend-etf-history/">ETF 股息历史专题</a>、<a href="/zh/topics/high-yield-dividend-stocks/">高股息股票专题</a>，或 <a href="/zh/stocks/">股票列表</a>。需要做未来收益估算请使用 <a href="/zh/calculator/">股息计算器</a>。</p>
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "ETF 股息日历与派发时间表 2026",
-    "description": "七只热门收益型 ETF 的派息日程、派发率与官方来源。",
+    "description": "七只热门收益型 ETF 的派息日程、每股金额、派发率、12 个月收益率、30 日 SEC 收益率与官方来源。",
     "url": chineseUrl,
-    "dateModified": refreshedDate,
+    "dateModified": dataAsOf,
     "creator": { "@type": "Organization", "name": "Dividend Guide", "url": "https://www.dividend01.com/zh/about/" },
-    "distribution": { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.dividend01.com/data/dividend-calendar.json" },
-    "temporalCoverage": "2026-08-27/..",
+    "license": "https://www.dividend01.com/zh/terms/",
+    "distribution": [
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": jsonUrl },
+      { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": csvUrl }
+    ],
+    "temporalCoverage": `${dataAsOf}/..`,
     "spatialCoverage": "美国",
     "keywords": ["ETF 股息日历","ULTY 股息","QQQI 股息","SPYI 股息","JEPI 股息","JEPQ 股息","MSTY 股息","BITO 股息","派发率","除息日","资本返还"]
   })}></script>
 </BaseLayout>
+
+<script>
+  (() => {
+    const body = document.getElementById('calendar-body');
+    const table = document.getElementById('calendar-table');
+    if (!body || !table) return;
+    const rows = Array.from(body.querySelectorAll('tr'));
+    const search = document.getElementById('cal-search');
+    const frequency = document.getElementById('cal-frequency');
+    const sort = document.getElementById('cal-sort');
+    const empty = document.getElementById('calendar-empty');
+    const number = (value) => (value === '' ? null : Number(value));
+
+    const apply = () => {
+      const term = (search?.value || '').trim().toLowerCase();
+      const freq = frequency?.value || 'all';
+      const mode = sort?.value || 'ticker';
+      const visible = rows.filter((row) => {
+        const matchesTerm = !term || (row.dataset.name || '').includes(term);
+        const matchesFreq = freq === 'all' || (row.dataset.frequency || '').includes(freq);
+        return matchesTerm && matchesFreq;
+      });
+
+      const key = mode.replace(/-(asc|desc)$/, '');
+      const valueOf = (row) => {
+        if (key === 'ticker') return row.dataset.ticker || '';
+        if (key === 'ex') return row.dataset.ex || '';
+        return number(row.dataset[key]);
+      };
+      visible.sort((a, b) => {
+        const left = valueOf(a);
+        const right = valueOf(b);
+        if (key === 'ticker') return String(left).localeCompare(String(right));
+        if (key === 'ex') return String(right).localeCompare(String(left));
+        if (left == null && right == null) return 0;
+        if (left == null) return 1;
+        if (right == null) return -1;
+        return mode.endsWith('-asc') ? left - right : right - left;
+      });
+
+      rows.forEach((row) => { row.hidden = true; });
+      visible.forEach((row) => { row.hidden = false; body.appendChild(row); });
+      if (empty) empty.hidden = visible.length > 0;
+      table.hidden = visible.length === 0;
+    };
+
+    [search, frequency, sort].forEach((control) => control?.addEventListener('input', apply));
+    sort?.addEventListener('change', apply);
+    frequency?.addEventListener('change', apply);
+
+    document.querySelectorAll('[data-copy-row]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const row = button.closest('tr');
+        if (!row) return;
+        const cells = Array.from(row.querySelectorAll('td')).slice(0, 12).map((cell) => cell.textContent.replace(/\s+/g, ' ').trim());
+        const headers = Array.from(table.querySelectorAll('thead th')).slice(0, 12).map((cell) => cell.textContent.trim());
+        const payload = [headers.join('\t'), cells.join('\t')].join('\n');
+        const label = button.textContent;
+        try {
+          await navigator.clipboard.writeText(payload);
+          button.textContent = '已复制';
+        } catch {
+          button.textContent = '复制失败';
+        }
+        setTimeout(() => { button.textContent = label; }, 1800);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .calendar-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+  .calendar-toolbar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 0 0 20px;
+  }
+  .calendar-field label { display: block; font-size: .78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  .calendar-field input,
+  .calendar-field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--text);
+    font-size: .95rem;
+  }
+  .row-copy {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: .75rem;
+    cursor: pointer;
+  }
+  .row-copy:hover { border-color: var(--cta); color: var(--cta); }
+</style>

@@ -78,6 +78,26 @@ for (const file of files) {
   for (const script of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
     try { JSON.parse(script[1]); } catch { errors.push(`${relative}: invalid JSON-LD`); }
   }
+  // A Dataset may only advertise a DataDownload that actually resolves on this build.
+  for (const script of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+    let parsed;
+    try { parsed = JSON.parse(script[1]); } catch { continue; }
+    const downloads = [];
+    const collect = node => {
+      if (Array.isArray(node)) { node.forEach(collect); return; }
+      if (!node || typeof node !== 'object') return;
+      if (node['@type'] === 'DataDownload' && typeof node.contentUrl === 'string') downloads.push(node.contentUrl);
+      Object.values(node).forEach(collect);
+    };
+    collect(parsed);
+    for (const url of downloads) {
+      let downloadUrl;
+      try { downloadUrl = new URL(url); } catch { errors.push(`${relative}: DataDownload contentUrl is not a valid URL: ${url}`); continue; }
+      if (downloadUrl.origin !== baseUrl) continue;
+      const asset = path.join(distDir, downloadUrl.pathname.replace(/^\//, ''));
+      try { await fs.access(asset); } catch { errors.push(`${relative}: DataDownload advertises ${url} but dist has no such file`); }
+    }
+  }
   if (relative.startsWith('zh/')) {
     if (!/<html\s+lang="zh-CN"/i.test(html)) errors.push(`${relative}: missing zh-CN lang`);
     if (!canonical.startsWith(`${baseUrl}/zh/`)) errors.push(`${relative}: Chinese page is not self-canonical`);
