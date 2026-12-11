@@ -1,7 +1,7 @@
 ---
-title: "MSTY Dividend Income 2026: Monthly Payouts, Yield & Risks"
+title: "MSTY Dividend Income 2026: Weekly Payouts, Yield & Risks"
 primaryKeyword: "MSTY dividend income"
-description: "MSTY paid ~$0.14–$4.42/share historically. See 2026 monthly distribution ranges, yield math, NAV erosion risk and whether you can live off the income."
+description: "MSTY now pays weekly, most recently $0.2836/share. See the 2026 payout math, historical $0.14–$4.42 range, NAV erosion risk and whether you can live off the income."
 pubDate: 2026-07-30
 modDate: 2026-07-30
 category: "Stock Analysis"
@@ -18,24 +18,40 @@ experienceType: "illustrative"
 draft: false
 ---
 
-MSTY pays a variable distribution (monthly at launch, weekly since late 2025) that has ranged from roughly **$0.14 to $4.42 per share**. At a $50,000 position, that translated to anywhere from **$1,500 to over $8,000 per month** on paper — but the fund's share price steadily erodes, so the actual total return is far lower than the headline income suggests.
+MSTY pays a variable distribution. It was **monthly at launch and is weekly now**; across both schedules the per-payment amount has ranged from roughly **$0.14 to $4.42 per share**. The most recent payment in our [ETF dividend calendar](/data/dividend-calendar/) is **$0.2836 per share**, with a 2026-08-27 ex-date and a 2026-08-28 pay date. The fund's share price steadily erodes, so the actual total return is far lower than the headline income suggests.
 
-## MSTY Dividend Amounts by Portfolio Size
+## Worked Calculation: Weekly Distributions on a Fixed Share Count
 
-MSTY pays weekly distributions (monthly at launch), making it popular with income seekers. Here's what its distributions look like at different position sizes:
+**Inputs**
 
-| Position Size | At $1.00/mo distribution | At $2.00/mo distribution | At $3.00/mo distribution |
-|--------------|-------------------------|-------------------------|-------------------------|
-| $10,000 | ~$500/mo | ~$1,000/mo | ~$1,500/mo |
-| $25,000 | ~$1,250/mo | ~$2,500/mo | ~$3,750/mo |
-| $50,000 | ~$2,500/mo | ~$5,000/mo | ~$7,500/mo |
-| $100,000 | ~$5,000/mo | ~$10,000/mo | ~$15,000/mo |
+| Input | Value | Where it comes from |
+|---|---|---|
+| Weekly distribution | $0.2836/share | YieldMax MSTY distribution page |
+| Payments per year | 52 | Weekly schedule |
+| Shares | 1,000 / 2,500 / 5,000 | Assumptions spanning a range of position sizes |
+| Share price | Not used | Deliberately excluded — no verified reference NAV was recorded, so no yield is published |
+| Taxes and price change | Excluded | Stated so the result is not read as a return |
 
-*Calculated based on MSTY share price and monthly distributions per [YieldMax disclosures](https://www.yieldmaxetfs.com/funds/msty/). Figures approximate — distributions vary monthly.*
+**Formula:** annual cash = weekly distribution × 52 × shares. Monthly equivalent = annual cash ÷ 12.
 
-> "I heard about MSTY from a Reddit post showing $8,000 monthly income. I invested $40,000 and the first check was around $2,800 — incredible. But I watched my share price drift down month after month. By year's end my 'income' minus the loss in position value was barely better than an index fund. It works as a cash flow machine, but the machine slowly eats itself."
+**Result**
 
-> *Illustrative scenario based on the article assumptions; not a reader testimonial.*
+| Shares | Weekly cash | Annual cash | Monthly equivalent |
+|---:|---:|---:|---:|
+| 1,000 | $283.60 | $14,747.20 | $1,228.93 |
+| 2,500 | $709.00 | $36,868.00 | $3,072.33 |
+| 5,000 | $1,418.00 | $73,736.00 | $6,144.67 |
+
+Note what is missing: there is no yield column. Annualizing $0.2836 across 52 weeks gives $14.75 per share, but without a verified NAV there is no honest percentage to divide it by — so we publish the dollar figure only.
+
+**Risks and limits**
+
+| Limit | Why it matters |
+|---|---|
+| The weekly amount has collapsed | The same fund paid as much as $4.42 per share under the old monthly schedule. $0.2836 weekly is not $4.42 monthly. |
+| Annualizing one week assumes 51 more like it | Weekly payments move with MSTR volatility. One payment annualized is arithmetic, not a forecast. |
+| Cash received is not return | The fund's NAV erodes as it pays, so a large cash figure can accompany a losing position. |
+| Taxes are excluded | YieldMax distributions are largely return of capital, which reduces cost basis rather than being taxed as income today. |
 
 ## Why the Income Number Is Misleading
 

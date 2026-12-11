@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>preview_zh_divisor.html</title><style>body{font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1a1a1a}
+h1{border-bottom:3px solid #1a6fc4;padding-bottom:8px}
+h2{margin-top:32px;color:#1a6fc4;border-left:4px solid #1a6fc4;padding-left:10px}
+h3{color:#333}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:8px 10px;text-align:left}
+th{background:#f0f6fd}
+blockquote{background:#fff8e6;border-left:4px solid #f0c000;margin:16px 0;padding:10px 16px;color:#555}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px}
+pre{background:#f4f4f4;padding:12px;border-radius:6px;overflow:auto}
+a{color:#1a6fc4}
+img{max-width:100%}</style></head><body><h2>一句话区分 Divisor 与 Dividend</h2>
+<p>在算式 <strong>a ÷ b = c</strong> 中，<strong>dividend（被除数）</strong> 是 <code>a</code>（被分割的总量），<strong>divisor（除数）</strong> 是 <code>b</code>（用来分割的单位）。在投资里，"dividend"几乎总是指<strong>公司分给股东的现金</strong>，而"divisor"常指<strong>把一篮子股票价格加总换算成指数点位的缩放因子</strong>。</p>
+<p>这两个词只差一个字母，却代表相反的角色——一个是"被分的东西"，一个是"用来分的单位"。</p>
+<h2>算术基础</h2>
+<p>每一次除法都有三个部分：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>符号</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>被除数 Dividend</td>
+<td><code>a</code></td>
+<td>被分割的总量</td>
+</tr>
+<tr>
+<td>除数 Divisor</td>
+<td><code>b</code></td>
+<td>分割的份数或单位</td>
+</tr>
+<tr>
+<td>商 Quotient</td>
+<td><code>c</code></td>
+<td>结果</td>
+</tr>
+</tbody>
+</table>
+<p>例子：<strong>10 ÷ 2 = 5</strong>。这里 10 是被除数，2 是除数，5 是商。</p>
+<blockquote>
+<p>记忆口诀：<strong>Div</strong>idend 在前（总量），<strong>Div</strong>isor 在后（单位）。两者都来自"divide（除）"的词根。</p>
+</blockquote>
+<h2>金融中的 Dividend：股东拿到的分红</h2>
+<p>在投资中，<strong>dividend（股息）</strong> 是公司把部分利润分配给股东，通常以现金形式。常见形式：</p>
+<ul>
+<li><strong>现金股息</strong>——标准的季度派发，例如福特每季度每股 0.15 美元（来源：福特投资者关系）。</li>
+<li><strong>股票股息</strong>——用额外股票代替现金；它增加股数，但不改变公司总价值。</li>
+<li><strong>补充股息</strong>——业绩强劲年份一次性额外派发。</li>
+</ul>
+<p>股息是你<strong>实际收到的现金</strong>，与股价的任何变动相互独立。</p>
+<h2>金融中的 Divisor：指数的缩放因子</h2>
+<p>在<strong>价格加权指数</strong>（如道琼斯工业平均指数）中，指数点位的计算公式为：</p>
+<pre><code>指数点位 = 成分股价格之和 ÷ Divisor（除数）
+</code></pre>
+<p><strong>divisor（除数）</strong> 是一个经过标定的常数。当某成分股发生拆股、合并或大额股息时，会对 divisor 进行调整，使指数点位保持连续，而不是人为地跳变。若不调整，1 拆 2（价格减半）会让指数看起来跌去一半。</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>对价格的影响</th>
+<th>Divisor 的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拆股（1 拆 2）</td>
+<td>价格减半</td>
+<td>Divisor 同比例缩小</td>
+</tr>
+<tr>
+<td>大额现金股息</td>
+<td>价格下调</td>
+<td>调整 divisor 保持连续</td>
+</tr>
+<tr>
+<td>指数成分变更</td>
+<td>加总变化</td>
+<td>重新标定 divisor</td>
+</tr>
+</tbody>
+</table>
+<p>这是指数提供方（如 S&amp;P Dow Jones Indices）的机械校准，并非市场波动。</p>
+<h2>两者在投资中如何同时出现</h2>
+<p>只要一个数值被另一个数值分割，就会同时出现 dividend 与 divisor：</p>
+<table>
+<thead>
+<tr>
+<th>计算</th>
+<th>Dividend（分子）</th>
+<th>Divisor（分母）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每股收益 EPS</td>
+<td>净利润</td>
+<td>流通股数</td>
+</tr>
+<tr>
+<td>每股收益股息</td>
+<td>总派息额</td>
+<td>流通股数</td>
+</tr>
+<tr>
+<td>股息率</td>
+<td>年度每股股息</td>
+<td>股价</td>
+</tr>
+<tr>
+<td>价格加权指数</td>
+<td>价格之和</td>
+<td>指数 divisor</td>
+</tr>
+</tbody>
+</table>
+<p>一个实务启示：<strong>回购会减少 divisor（股数）</strong>，从而即使净利润不变，也能抬高 EPS 和每股收益股息。务必分清：每股指标的改善是来自经营，还是仅仅来自更小的 divisor。</p>
+<h2>读者案例：当"除数"掩盖了真相</h2>
+<p>读者 Dana 对比了两家净利润同为 10 亿美元的公司。A 公司有 5 亿股；B 公司大举回购后只剩 2.5 亿股。</p>
+<blockquote>
+<p>"我差点因为 B 的 EPS 看起来高一倍就买入。后来才意识到，唯一的区别是股数——也就是 <strong>divisor（除数）</strong>——而不是更好的生意。每股收益股息也玩了同样的把戏：总派息一样，divisor 更小，每股数字更大。"</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>公司</th>
+<th>净利润</th>
+<th>股数（除数）</th>
+<th>EPS</th>
+<th>总派息</th>
+<th>每股收益股息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>10 亿美元</td>
+<td>5 亿</td>
+<td>2.00 美元</td>
+<td>4 亿美元</td>
+<td>0.80 美元</td>
+</tr>
+<tr>
+<td>B</td>
+<td>10 亿美元</td>
+<td>2.5 亿</td>
+<td>4.00 美元</td>
+<td>4 亿美元</td>
+<td>1.60 美元</td>
+</tr>
+</tbody>
+</table>
+<p>这个例子说明，为什么每股指标必须与 divisor 一起看，而不能孤立地读。详见我们的<a href="/zh/articles/dividend-yield/">股息收益率</a>指南，了解价格这个 divisor 如何塑造你的回报。</p>
+<h2>常见问题解答</h2>
+<h3>用最简单的话说，什么是 dividend？</h3>
+<p>Dividend 要么是算术中被除的数，要么——在投资里——是公司从利润中支付给股东的现金。</p>
+<h3>用最简单的话说，什么是 divisor？</h3>
+<p>Divisor 是你用来除的数。在指数数学中，它是把一篮子股票价格加总换算成对外发布的点位的常数。</p>
+<h3>dividend 和 divisor 是一样的吗？</h3>
+<p>不一样。在 "a ÷ b" 中，dividend 是 <code>a</code>，divisor 是 <code>b</code>，角色相反。</p>
+<h3>为什么 divisor 对股票指数很重要？</h3>
+<p>如果没有 divisor 调整，拆股之类的事件会让指数点位因非市场原因而暴涨暴跌。divisor 让指数保持连续。</p>
+<h3>股息会改变指数的 divisor 吗？</h3>
+<p>常规现金股息会影响个股价格，指数方法论可能调整 divisor 以保持连续——但那是指数校准，不是股东的股息支付。</p>
+<h3>股息率和 divisor 有什么关系？</h3>
+<p>股息率 = 年度每股股息 ÷ 股价。在这个比率里，股价就充当了 divisor。</p>
+<h3>在哪里学习官方指数数学？</h3>
+<p>S&amp;P Dow Jones Indices 发布了指数数学的方法论文档，详细说明了 divisor 如何维护。</p>
+<h2>下一步该做什么</h2>
+<p>理解 dividend 与 divisor 的区别，能帮你同时读懂数学题和财务比率。想进一步了解，请读<a href="/zh/articles/what-are-dividends/">什么是股息</a>掌握派息基础，浏览<a href="/zh/articles/dividend-yield/">股息收益率</a>看价格如何充当你回报中的 divisor，并到<a href="/zh/strategy">策略</a>板块把知识串起来。</p>
+<p><em>Reviewed by the Dividend Guide Content Review Board。我们的编辑流程会在发布前，依据 SEC 备案、公司投资者关系材料与 S&amp;P Dow Jones Indices 数据对所有数据进行核查。</em></p>
+<p><em>最后更新：2026-08-19。本文仅供信息和教育参考，不构成财务建议。股息并不保证，可能被削减或取消。过往表现不代表未来结果。投资前请自行研究，并根据个人情况咨询合格的财务顾问。</em></p></body></html>

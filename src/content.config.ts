@@ -11,6 +11,8 @@ const articles = defineCollection({
     category: z.string().default('General'),
     tags: z.array(z.string()).default([]),
     image: z.string().optional(),
+    imageWidth: z.number().int().positive().default(1200),
+    imageHeight: z.number().int().positive().default(675),
     author: z.string().default('Henry Zhou'),
     authorRole: z.string().default('Independent Dividend Researcher'),
     review: z.string().default('Facts, data sources, and calculations personally verified by the author'),

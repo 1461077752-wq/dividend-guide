@@ -21,6 +21,8 @@ draft: false
 
 SCHD (Schwab U.S. Dividend Equity ETF) currently yields approximately **3.4%** and has increased its dividend distributions every year since its 2011 launch — making it one of the most popular dividend ETFs for income investors. It holds roughly 100 high-quality U.S. dividend stocks selected by a rules-based index, with a low 0.06% expense ratio.
 
+*Which page you need:* this overview explains how the fund is built. For the year-by-year record, see [SCHD dividend history](/articles/schd-dividend-history/); for what the current rate means, see [SCHD dividend yield](/articles/schd-dividend-yield/); for the next payment, see [SCHD dividend dates](/articles/schd-dividend-date/).
+
 <!-- Cover image: Stock market chart displayed on laptop screen, representing ETF performance tracking -->
 
 ## SCHD Dividend Snapshot
@@ -80,24 +82,56 @@ The result: 100 dividend-paying companies that score well on quality and yield �
 
 **Why SCHD often wins for dividend growth investors:** It combines a competitive yield (3.4%) with a strict quality screen — the only fund in the list built specifically around dividend growth plus financial health.
 
-## Illustrative SCHD Investor's Story
+## Worked Calculation: Yield on Cost vs. Current Yield
 
-> "I've been buying SCHD since 2019. My cost basis is around $52 a share, so my personal yield on cost is over 5% now — the market price yield is 3.4%, but I'm earning more relative to what I paid. Each quarterly dividend has gone up every single time. The most useful habit was checking my per-share distribution each quarter instead of the account balance — watching the income number grow is what kept me disciplined through 2022."
+"Yield on cost" divides the annual dividend by what you actually paid, not by today's price. The gap between the two numbers is often mistaken for extra income. Here is the arithmetic, with every input stated.
 
-> *Illustrative scenario based on the article assumptions; not a reader testimonial.*
+**Inputs**
 
-| Quarter | SCHD Distribution/Share |
-|---------|------------------------|
-| Q1 2024 | $0.61 |
-| Q2 2024 | $0.61 |
-| Q3 2024 | $0.62 |
-| Q4 2024 | $0.66 |
-| Q1 2025 | $0.64 |
-| Q2 2025 | $0.67 |
-| Q3 2025 | $0.68 |
-| Q4 2025 | $0.74 |
+| Input | Value | Where it comes from |
+|---|---|---|
+| Annual distribution used | $1.047/share | SCHD's 2025 calendar-year total, split-adjusted |
+| Current market price | ~$30.80 | Derived: $1.047 ÷ the 3.4% current yield quoted above |
+| Assumed purchase price | $22.00 | Assumption, chosen to show the gap |
+| Shares | 1,000 | Assumption |
+| Taxes and price change | Excluded | Stated so the result is not read as a return |
 
-*Quarterly distribution history per Schwab disclosures. Values approximate.*
+**Formula**
+
+- Current yield = annual distribution ÷ current price
+- Yield on cost = annual distribution ÷ your purchase price
+- Annual cash = shares × annual distribution
+
+**Result**
+
+| Measure | Calculation | Value |
+|---|---|---:|
+| Current yield | $1.047 ÷ $30.80 | 3.40% |
+| Yield on cost at a $22.00 basis | $1.047 ÷ $22.00 | 4.76% |
+| Annual cash on 1,000 shares | 1,000 × $1.047 | $1,047 |
+| Gap between the two yields | 4.76% − 3.40% | +1.36 pp |
+
+The gap is a fact about your past purchase, not about the fund. The market still pays you $1.047 per share per year regardless of what you paid for it.
+
+**Distribution trend used above**
+
+| Year | Annual distribution per share (split-adjusted) | YoY change |
+|---|---:|---:|
+| 2023 | $0.886 | +3.8% |
+| 2024 | $0.995 | +12.3% |
+| 2025 | $1.047 | +5.2% |
+| 2026 (Q1–Q2) | ~$0.51 | not comparable — half a year |
+
+Schwab publishes each quarterly amount as it is declared; the annual figures above are the calendar-year totals used throughout this site's SCHD coverage.
+
+**Risks and limits**
+
+| Limit | Why it matters |
+|---|---|
+| Yield on cost is backward-looking | It describes your entry price. It does not change the cash the fund pays today. |
+| The $1.047 is 2025's total | 2026 is running at roughly $0.51 through two quarters, and each quarter is declared separately. |
+| The current price is derived | $30.80 comes from dividing the trailing distribution by the quoted 3.4% yield, so it moves with both inputs. |
+| Taxes are excluded | SCHD distributions are largely qualified dividends, but the after-tax figure depends on your bracket and account type. |
 
 ## Frequently Asked Questions
 

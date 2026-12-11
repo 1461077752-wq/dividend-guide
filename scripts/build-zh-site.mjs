@@ -7,10 +7,17 @@ const distDir = path.join(root, 'dist');
 const cacheDir = path.join(root, 'src', 'content', 'translations', 'zh');
 const cacheFile = path.join(cacheDir, 'site.json');
 const baseUrl = 'https://www.dividend01.com';
-const apiKey = process.env.OPENAI_API_KEY;
 const model = process.env.OPENAI_MODEL || 'gpt-5-mini';
+// A production build must never reach the network just because an API key happens
+// to be present in the environment. Translation is opt-in, one command at a time.
+const translationEnabled = process.env.ENABLE_TRANSLATION_FALLBACK === '1';
+const apiKey = translationEnabled ? process.env.OPENAI_API_KEY : undefined;
 
-if (!apiKey) console.warn('OPENAI_API_KEY not set; using native Astro locale pages and skipping API-generated fallback pages.');
+if (!translationEnabled) {
+  console.log('Translation fallback disabled (set ENABLE_TRANSLATION_FALLBACK=1 to call the API). Using native Astro locale pages and the cached translation file.');
+} else if (!apiKey) {
+  console.warn('ENABLE_TRANSLATION_FALLBACK=1 but OPENAI_API_KEY is not set; falling back to the cached translation file.');
+}
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const walk = async (directory) => {

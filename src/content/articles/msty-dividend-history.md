@@ -19,7 +19,7 @@ sources:
 draft: false
 ---
 
-MSTY is the **YieldMax MSTR Option Income Strategy ETF**, a covered-call fund that sells options on MicroStrategy (MSTR) stock and pays the premium income to shareholders as monthly distributions. Since its launch in January 2024, it has paid monthly distributions ranging from roughly **$0.50 to over $4.00 per share**.
+MSTY is the **YieldMax MSTR Option Income Strategy ETF**, a covered-call fund that sells options on MicroStrategy (MSTR) stock and pays the premium income to shareholders. It paid **monthly** distributions from its February 2024 launch and later switched to a **weekly** schedule; the most recent weekly payment in our [ETF dividend calendar](/data/dividend-calendar/) is **$0.2836 per share**, with a 2026-08-27 ex-date and a 2026-08-28 pay date. Under the old monthly schedule, payments ranged from roughly **$0.50 to over $4.00 per share**.
 
 <!-- Cover image: Stock and crypto market candlestick chart on dark screen, representing volatile options trading -->
 
@@ -27,7 +27,7 @@ Here's the critical caveat: the ETF's share price erodes over time, so its "yiel
 
 > **MSTY at a glance**
 > - **Launched:** January 31, 2024
-> - **Pays:** Monthly distributions
+> - **Pays:** Monthly from launch, **weekly** since the schedule change — see the [ETF dividend calendar](/data/dividend-calendar/) for the current amount and dates
 > - **Distribution range since launch:** roughly $0.50–$4.08 per share (lowest/highest figures cited from the table below)
 > - **Expense ratio:** ~0.99%
 > - **Strategy:** Sells covered-call options on MSTR (MicroStrategy)
@@ -84,7 +84,7 @@ This is the core distinction: **a covered-call ETF's distributions are not "divi
 | Feature | MSTY (Covered Call) | SCHD / Dividend Stocks |
 |---------|--------------------|----------------------|
 | Distribution source | Option premiums, ROC | Company earnings |
-| Distribution frequency | Monthly | Quarterly (mostly) |
+| Distribution frequency | Weekly (monthly at launch) | Quarterly (mostly) |
 | Yield | 30-80%+ (varies wildly) | 2-4% |
 | Share price behavior | Declines over time (capital erosion) | Tends to grow with company |
 | Total return focus | Moderate-to-low | Higher over long term |

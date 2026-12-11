@@ -5,7 +5,9 @@ pubDate: 2026-08-28
 modDate: 2026-08-28
 category: "Strategy"
 tags: ["monthly dividend stocks", "monthly income", "REITs", "BDCs"]
-image: "/images/articles/monthly-dividend-stocks.png"
+image: "/images/articles/monthly-dividend-stocks.webp"
+imageWidth: 1200
+imageHeight: 630
 author: "Henry Zhou"
 authorRole: "Independent Dividend Researcher"
 review: "Facts, data sources, and calculations personally verified by the author"
@@ -73,19 +75,34 @@ This is also why the [high-dividend stock topic](/topics/high-yield-dividend-sto
 
 ## How much capital would a monthly income target require?
 
-Here is a deliberately simple illustration. If a portfolio produced a 5% annual cash yield, before tax and price changes, the capital required for different monthly targets would be:
+**Inputs**
 
-| Monthly cash target | Annual target | Capital at a 5% illustrative yield |
-|---:|---:|---:|
-| $100 | $1,200 | $24,000 |
-| $500 | $6,000 | $120,000 |
-| $1,000 | $12,000 | $240,000 |
+| Input | Value | Where it comes from |
+|---|---|---|
+| Assumed annual cash yield | 5.0% | Assumption for arithmetic. Not a forecast, and not an average of any specific stock. |
+| Monthly cash targets | $100 / $500 / $1,000 | Chosen round numbers |
+| Taxes, fees, price change | Excluded | Stated so the result is not read as an achievable outcome |
 
-The formula is annual income ÷ yield. A 5% yield is an assumption for arithmetic, not a forecast or recommendation. Use the site's [Dividend Calculator](/calculator/) to test different yields, contribution schedules, and reinvestment assumptions.
+**Formula:** required capital = (monthly target × 12) ÷ assumed annual yield.
 
-> “I started with $10,000 split between O and MAIN because I wanted a payment every month. The first statement looked satisfying, but I later realised that the cash schedule was the easy part; deciding how much credit and real-estate risk I could tolerate was harder.”
+**Result**
 
-This is an illustrative scenario, not a reader testimonial. The detour is common: monthly cash feels like a paycheck, so investors stop checking whether the underlying asset value and coverage are holding up.
+| Monthly cash target | Annual target | Calculation | Capital at a 5% assumed yield |
+|---:|---:|---|---:|
+| $100 | $1,200 | $1,200 ÷ 0.05 | $24,000 |
+| $500 | $6,000 | $6,000 ÷ 0.05 | $120,000 |
+| $1,000 | $12,000 | $12,000 ÷ 0.05 | $240,000 |
+
+The sensitivity matters more than the answer. At a 4% yield the $1,000/month target needs $300,000; at 8% it needs $150,000. Changing the yield assumption moves the required capital far more than changing the target, which is why the yield input deserves more scrutiny than the income goal. Use the site's [Dividend Calculator](/calculator/) to test different yields, contribution schedules, and reinvestment assumptions.
+
+**Risks and limits**
+
+| Limit | Why it matters |
+|---|---|
+| A monthly schedule is not a quality signal | Whether cash arrives 12 times a year or 4 says nothing about whether the payer can sustain it. |
+| Higher assumed yields hide more risk | An 8% assumption halves the required capital on paper, but payers at that level concentrate in REITs, BDCs and covered-call funds, each with its own failure mode. |
+| Coverage still has to be checked | Monthly cash feels like a paycheck, which is exactly why investors stop checking whether asset value and distribution coverage are holding up. |
+| The calculation is before tax | Monthly payers often distribute non-qualified income or return of capital, so after-tax cash and cost basis both differ from the table. |
 
 ## Risks that a monthly payment can hide
 

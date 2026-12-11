@@ -5,7 +5,9 @@ pubDate: 2026-08-28
 modDate: 2026-08-28
 category: "Stock Analysis"
 tags: ["SCHD", "dividend date", "dividend ETF", "ex-dividend date"]
-image: "/images/articles/schd-dividend-date.png"
+image: "/images/articles/schd-dividend-date.webp"
+imageWidth: 1200
+imageHeight: 630
 author: "Henry Zhou"
 authorRole: "Independent Dividend Researcher"
 review: "Facts, data sources, and calculations personally verified by the author"
@@ -60,21 +62,41 @@ Source: [Schwab Asset Management's SCHD distribution table](https://www.schwabas
 
 SCHD's distribution is not a fixed coupon. The amount reflects income received by the fund and the index portfolio's underlying dividends. A single quarter can be higher or lower than the previous quarter, so comparing only one SCHD dividend date or one payment is a poor way to judge the ETF.
 
-## What happens if you buy SCHD around the ex-date?
+## Worked Calculation: Buying Before the June 2026 Ex-Date
 
-Imagine an investor buys 100 shares for $8,000 before the June 24, 2026 ex-date. At $0.2525 per share, the declared cash distribution would be $25.25 before tax.
+**Inputs**
 
-| Holding | Distribution | Gross cash |
-|---:|---:|---:|
-| 100 shares | 100 × $0.2525 | $25.25 |
-| 500 shares | 500 × $0.2525 | $126.25 |
-| 1,000 shares | 1,000 × $0.2525 | $252.50 |
+| Input | Value | Where it comes from |
+|---|---|---|
+| Shares bought | 100 / 500 / 1,000 | Assumption, three sizes shown so the scaling is visible |
+| Purchase price | $80.00 per share | Assumption |
+| Capital committed | $8,000 / $40,000 / $80,000 | Shares × $80.00 |
+| Declared distribution | $0.2525 per share | Schwab's June 2026 declaration, ex-date 2026-06-24 |
+| Timing | Bought before the ex-date | Required to be entitled to that distribution |
+| Taxes, commissions, price change | Excluded | Stated so the result is not read as profit |
 
-This is an illustrative calculation, not a reader testimonial. The distribution is not free money: around the ex-date, the fund's market price can adjust for the distribution, and the price can move for many other reasons. Taxes and reinvestment choices also change the result.
+**Formula:** gross cash = shares × declared distribution per share.
 
-> “I used to buy an ETF the afternoon before its ex-date because I thought I was collecting an extra payment. After tracking the share price and cash together, I realised the date was useful for planning, not for creating a risk-free return.”
+**Result**
 
-That is the common detour: focusing on the calendar while ignoring total return and the fund's underlying holdings. For a broader framework, compare this page with our [SCHD dividend history guide](/articles/schd-dividend-history/) and [SCHD dividend yield analysis](/articles/schd-dividend-yield/).
+| Holding | Calculation | Gross cash | As % of capital |
+|---:|---:|---:|---:|
+| 100 shares | 100 × $0.2525 | $25.25 | 0.32% |
+| 500 shares | 500 × $0.2525 | $126.25 | 0.32% |
+| 1,000 shares | 1,000 × $0.2525 | $252.50 | 0.32% |
+
+The percentage is identical at every size, which is the actual point: buying before the ex-date does not create a return, it just determines who receives a payment the fund had already earned.
+
+**Risks and limits**
+
+| Limit | Why it matters |
+|---|---|
+| The distribution is not free money | Around the ex-date the fund's market price can adjust for the payout, and it can move for many unrelated reasons. |
+| One quarter proves nothing | SCHD's distribution has ranged from roughly $0.22 to $0.27 per share across recent quarters. Judge the ETF on the annual record, not a single date. |
+| Taxes are excluded | SCHD distributions are largely qualified dividends, but the after-tax figure depends on your bracket and account type. |
+| Timing the purchase adds no edge | The calendar is useful for planning cash flow; it is not a way to manufacture a risk-free return. |
+
+For the full record behind that $0.2525, compare this page with our [SCHD dividend history guide](/articles/schd-dividend-history/) and [SCHD dividend yield analysis](/articles/schd-dividend-yield/).
 
 ## How to find the next SCHD dividend date
 

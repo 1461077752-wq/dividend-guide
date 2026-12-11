@@ -29,3 +29,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local project data & daily optimization logs (never committed to GitHub)
+.workbuddy/

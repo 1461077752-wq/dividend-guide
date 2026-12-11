@@ -1,8 +1,8 @@
 ---
-title: "QDTE Dividend History: Weekly 0DTE Distributions Explained"
-description: "Review QDTE dividend history, weekly payments, 0DTE covered-call mechanics, return-of-capital risk, and what its distributions mean for total return."
+title: "QDTE Dividend History 2026: Weekly 0DTE Payouts & ROC"
+description: "QDTE paid $1.8831/share across 15 weekly payouts from Sep 3 to Dec 10, 2026 ($0.1226 latest). Review 2026 weekly history, ~23.97% rate, -0.58% SEC yield & ROC."
 pubDate: 2026-08-21
-modDate: 2026-08-21
+modDate: 2026-12-11
 category: "Stock Analysis"
 tags: ["QDTE", "Roundhill", "0DTE", "covered call", "ETF", "weekly distributions"]
 image: "/images/articles/qdte-dividend-history.webp"
@@ -13,23 +13,22 @@ experienceType: "illustrative"
 author: "Henry Zhou"
 authorRole: "Independent Dividend Researcher"
 review: "Facts, data sources, and calculations personally verified by the author"
-reviewDate: 2026-08-21
-dataAsOf: "2026-08-14"
-methodology: "Fund structure and risk disclosures come from Roundhill and SEC documents. Recent weekly payments are totaled from published distribution records; distribution yield is not treated as total return."
+reviewDate: 2026-12-11
+dataAsOf: "2026-12-11"
+methodology: "Fund structure and risk disclosures come from Roundhill and SEC documents. Weekly payments through December 10, 2026 are totaled from published distribution records; distribution rate is not treated as total return."
 sources:
   - name: "Roundhill QDTE fund page"
     url: "https://www.roundhillinvestments.com/etf/qdte/"
-    accessed: 2026-08-21
-  - name: "Roundhill QDTE June 2026 fact sheet"
+  - name: "Roundhill QDTE fact sheet"
     url: "https://www.roundhillinvestments.com/assets/pdfs/qdte_etf_fact_sheet.pdf"
-    accessed: 2026-08-21
   - name: "SEC QDTE 2026 prospectus filing"
     url: "https://www.sec.gov/Archives/edgar/data/1976517/000139834426011643/fp0099440-3_485apos.htm"
-    accessed: 2026-08-21
+  - name: "QDTE dividend history"
+    url: "https://stockanalysis.com/etf/qdte/dividend/"
 draft: false
 ---
 
-QDTE has paid weekly distributions since shortly after its March 7, 2024 launch. It seeks income by selling same-day, zero-days-to-expiration calls on the Innovation-100 Index while maintaining synthetic long exposure overnight. The weekly cash is real, but it is variable, can include return of capital, and should never be confused with total return.
+QDTE paid **$1.88310 per share** across 15 weekly distributions from September 3 through December 10, 2026 (averaging **$0.12554/week**, with the latest payout at **$0.1226** on December 11, 2026). Roundhill's late-2026 disclosures show a variable distribution rate near **23.97%**, a **-0.58%** 30-day SEC yield, and Rule 19a-1 notices estimating up to **100% return of capital (ROC)**—meaning weekly cash should never be confused with total return.
 
 <!-- Cover image: A same-day clock, option curves and repeating weekly bars representing QDTE's 0DTE distribution strategy -->
 
@@ -49,24 +48,31 @@ QDTE has paid weekly distributions since shortly after its March 7, 2024 launch.
 
 QDTE sells a new call at or near the market open with expiration that same day. Because the short call is not normally held overnight, the fund seeks to retain the index's overnight return before capping part of the next session's upside. That design is more tactical than a conventional monthly covered-call ETF.
 
-## Recent QDTE Weekly Distribution History
+## Recent QDTE Weekly Distribution History (Sep–Dec 2026)
 
-The following 2026 payments show why one week's annualized rate is a poor forecast:
+The following 15 weekly payments from September through December 10, 2026 show why one week's annualized rate is a poor forecast:
 
 | Ex-date | Pay date | Distribution per share |
 |---|---|---:|
-| June 25, 2026 | June 26, 2026 | $0.2365 |
-| July 1, 2026 | July 2, 2026 | $0.2429 |
-| July 9, 2026 | July 10, 2026 | $0.2028 |
-| July 16, 2026 | July 17, 2026 | $0.2089 |
-| July 23, 2026 | July 24, 2026 | $0.2302 |
-| July 30, 2026 | July 31, 2026 | $0.1367 |
-| August 6, 2026 | August 7, 2026 | $0.1378 |
-| August 13, 2026 | August 14, 2026 | $0.2119 |
+| December 10, 2026 | December 11, 2026 | $0.12260 |
+| December 3, 2026 | December 4, 2026 | $0.11557 |
+| November 25, 2026 | November 27, 2026 | $0.12733 |
+| November 19, 2026 | November 20, 2026 | $0.12371 |
+| November 12, 2026 | November 13, 2026 | $0.12539 |
+| November 5, 2026 | November 6, 2026 | $0.15811 |
+| October 29, 2026 | October 30, 2026 | $0.14618 |
+| October 22, 2026 | October 23, 2026 | $0.11345 |
+| October 15, 2026 | October 16, 2026 | $0.12919 |
+| October 8, 2026 | October 9, 2026 | $0.11281 |
+| October 1, 2026 | October 2, 2026 | $0.11096 |
+| September 24, 2026 | September 25, 2026 | $0.10997 |
+| September 17, 2026 | September 18, 2026 | $0.11506 |
+| September 10, 2026 | September 11, 2026 | $0.13381 |
+| September 3, 2026 | September 4, 2026 | $0.13896 |
 
-*Distribution dates and amounts were cross-checked against Roundhill's published calendar and public historical records through August 14, 2026.*
+*Distribution dates and amounts were cross-checked against Roundhill's published calendar and Stock Analysis historical records through December 11, 2026.*
 
-These eight payments total **$1.6077 per share**, or an average of about **$0.201 per week**. The highest payment in the sample is roughly 77% larger than the lowest. The pattern matters more than a single headline yield: option premiums change as index volatility and daily market conditions change.
+These 15 payments total **$1.88310 per share**, or an average of **$0.12554 per week**—noticeably lower than the mid-summer 2026 stretch (June 25–August 13 averaged $0.201/week). Within this 15-week window, the highest payout ($0.15811) was roughly 44% larger than the lowest ($0.10997). Option premiums shrink and expand as index volatility shifts, so annualizing a single high week overstates future income.
 
 ## What the 0DTE Engine Changes
 
@@ -88,21 +94,18 @@ Roundhill states that weekly distributions may exceed the fund's income and gain
 
 ROC can defer tax by lowering cost basis, but it does not create wealth by itself. If NAV falls by $1 while the fund distributes $1, the investor has received cash without earning a $1 total return. The [IRS distribution guidance](https://www.irs.gov/taxtopics/tc404) explains why nondividend distributions affect basis.
 
-## A $10,000 Weekly-Income Illustration
+## A $10,000 Weekly-Income Illustration (15 Weeks, Sep–Dec 2026)
 
-Assume an investor put **$10,000** into QDTE at **$29.81** and received the eight payments listed above without reinvesting. That buys about **335 shares** before commissions.
+Assume an investor held **335 shares** (roughly **$10,000** at an illustrative **$29.81** entry) and received the 15 payments listed above without reinvesting:
 
 | Calculation | Amount |
 |---|---:|
-| Initial investment | $10,000 |
-| Illustrative purchase price | $29.81 |
-| Shares | ~335 |
-| Eight-week cash at $1.6077/share | ~$539 |
-| Average weekly cash | ~$67 |
+| Illustrative share count | 335 shares |
+| 15-week cash at $1.88310/share | ~$631 |
+| Average weekly cash | ~$42 |
+| Lowest vs. highest weekly payout | ~$37 vs. ~$53 |
 
-> “I liked seeing cash every Friday, but the smallest week was almost half the biggest one. I stopped budgeting from the highest payout and started comparing my account value plus distributions with a plain Nasdaq-100 position.”
-
-This is an illustrative scenario, not a testimonial. It ignores taxes, price changes, reinvestment and trading costs. Use our [Dividend Calculator](/calculator/) for cash-flow scenarios, then separately compare total return over the same dates.
+This is an illustrative calculation, not a personal experience or return forecast. It ignores taxes, NAV/price changes, reinvestment, and trading costs. Use our [Dividend Calculator](/calculator/) for cash-flow scenarios, then separately compare total return over the same dates.
 
 ## QDTE Versus Other Option-Income Funds
 
@@ -124,7 +127,7 @@ QDTE currently expects weekly distributions, but Roundhill explicitly says they 
 
 ### How much does QDTE pay?
 
-The eight payments from June 25 through August 13, 2026 ranged from $0.1367 to $0.2429 per share. Future amounts depend on option premiums and fund decisions.
+Across the 15 weekly payouts from September 3 through December 10, 2026, QDTE paid between $0.10997 and $0.15811 per share (averaging $0.12554/week, with $0.1226 paid on December 11, 2026). Future amounts depend on daily 0DTE option premiums and fund decisions.
 
 ### What does 0DTE mean?
 
@@ -152,4 +155,4 @@ Treat the next weekly amount as one observation, not an annual income promise. R
 
 *Henry Zhou personally verified the fund structure and distribution data against issuer disclosures and SEC filings before publication.*
 
-*Last updated: 2026-08-21. This article is for informational and educational purposes only and does not constitute financial advice. Distributions are not guaranteed, and past performance does not predict future results. Options-based ETFs can lose principal. Consult a qualified financial and tax adviser before investing.*
+*Last updated: 2026-12-11. This article is for informational and educational purposes only and does not constitute financial advice. Distributions are not guaranteed, and past performance does not predict future results. Options-based ETFs can lose principal. Consult a qualified financial and tax adviser before investing.*

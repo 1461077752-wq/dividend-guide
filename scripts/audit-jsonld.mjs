@@ -141,7 +141,7 @@ if (issues.length > 0) {
 }
 
 const out = report.join('\n');
-writeFileSync('SEO-STRUCTURED-DATA-AUDIT.md', out);
+writeFileSync('docs/seo/plan/SEO-STRUCTURED-DATA-AUDIT.md', out);
 console.log(out);
 
 process.exit(issues.length === 0 ? 0 : 1);

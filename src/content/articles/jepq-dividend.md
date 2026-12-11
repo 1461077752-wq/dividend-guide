@@ -21,6 +21,8 @@ draft: false
 
 JEPQ (JPMorgan Nasdaq Equity Premium Income ETF) pays a monthly distribution with an annualized yield around **9-10%**, backed by a portfolio of Nasdaq-100 stocks plus an ELN-covered-call overlay. Unlike the aggressive single-stock YieldMax funds, JEPQ is one of the **more established and diversified** premium income ETFs — lower volatility, meaningful growth, and monthly income.
 
+*Which page you need:* this overview explains how the fund is built and what the yield means. For every payment since launch, see [JEPQ dividend history](/articles/jepq-dividend-history/). For the 2026 ex-date and pay-date schedule, see [JEPQ dividend dates](/articles/jepq-dividend-date/).
+
 ## JEPQ Snapshot
 
 | Metric | Value |
@@ -62,11 +64,40 @@ JEPQ pays monthly. Distributions have been relatively stable compared to single-
 
 Both use the same premium income strategy, but JEPQ holds growth-heavy Nasdaq stocks. JEPQ's distributions are typically higher because Nasdaq-100 stocks are more volatile, generating more option premium.
 
-## Illustrative JEPQ Investor's Experience
+## Worked Comparison: Turning the Yield Gap Into Cash
 
-> "I split my income portfolio between JEPQ and JEPI in 2023. The monthly checks from JEPQ averaged $400-500 on $60,000 invested — noticeably higher than JEPI. What surprised me was how well the price held up; it didn't crater like some of the YieldMax funds I'd read about. My total return over two years was around 15% including the distributions. It's become my favorite for growth-plus-income."
+The table above gives two yields. Here is the arithmetic that converts the gap into dollars, with every input stated so you can substitute your own numbers.
 
-> *Illustrative scenario based on the article assumptions; not a reader testimonial.*
+**Inputs**
+
+| Input | JEPQ | JEPI | Where it comes from |
+|---|---|---|---|
+| Yield used | 9.5% | 7.0% | Mid-points of the ranges shown above |
+| Capital compared | $60,000 | $60,000 | Assumption, identical on both sides so only the yield differs |
+| Period | 1 year | 1 year | Assumption |
+| Taxes, fees, price change | Excluded | Excluded | Kept out so the result is a yield comparison, not a return |
+
+**Formula:** annual cash = capital × yield. Monthly equivalent = annual cash ÷ 12.
+
+**Result**
+
+| Fund | Capital | Yield used | Implied annual cash | Monthly equivalent |
+|---|---:|---:|---:|---:|
+| JEPQ | $60,000 | 9.5% | $5,700 | $475 |
+| JEPI | $60,000 | 7.0% | $4,200 | $350 |
+| Difference | — | +2.5 pp | +$1,500 | +$125 |
+
+The gap is real, but it is a yield gap — not a free $1,500. JEPQ's higher premium comes from writing calls on a more volatile index, and that same mechanism caps more of the upside when Nasdaq rallies.
+
+**Risks and limits**
+
+| Limit | Why it matters |
+|---|---|
+| Both yields are snapshots | JEPQ's monthly distribution has ranged from $0.34 to $0.71 per share, so the realised figure can land well away from 9.5%. |
+| Cash is not total return | A fund can pay more and still leave you behind if its price falls further. |
+| Taxes are excluded | Both funds distribute largely as ordinary income, so the after-tax gap is smaller than $1,500. |
+
+## JEPQ Year-by-Year Distribution and Total Return
 
 | Period | JEPQ Yield | Approx. Total Return |
 |--------|-----------|---------------------|

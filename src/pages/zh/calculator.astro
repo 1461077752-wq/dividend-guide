@@ -52,6 +52,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <strong>计算口径与延伸阅读：</strong>股息率 = 每股年度股息 ÷ 当前股价；所需本金 = 目标年收入 ÷ 预期收益率。本工具仅供教育估算，未计入税费、股价波动与派息调整。若想了解参数选取与测算示例，请阅读<a href="/zh/articles/dividend-calculator-guide/">股息计算器使用指南</a>，或前往<a href="/zh/stocks/">最佳股息股票</a>与<a href="/zh/data/dividend-calendar/">ETF 股息日历</a>核对真实标的收益率。
   </div>
 
+  <section style="margin-top:28px;">
+    <h2>股息计算常见问题与公式说明</h2>
+    <details class="faq-item" open>
+      <summary>股息收益率（Dividend Yield）怎么计算？</summary>
+      <div class="faq-answer">股息收益率 = 每股年度股息 ÷ 当前股价 × 100%。例如股价 100 美元、每股年派息 4 美元，股息率即为 4%。若要对比期权收益型 ETF 的分派率与 SEC 收益率口径差异，可阅读<a href="/zh/articles/dividend-yield/">股息收益率解析</a>。</div>
+    </details>
+    <details class="faq-item">
+      <summary>月领或年领多少股息需要多少本金？</summary>
+      <div class="faq-answer">所需本金 = 目标年度股息收入 ÷ 预期组合股息率。按 4% 组合股息率估算，每年领取 4 万美元需要约 100 万美元本金；若按 5% 估算则需约 80 万美元。</div>
+    </details>
+    <details class="faq-item">
+      <summary>DRIP 股息再投资为什么能加快本金积累？</summary>
+      <div class="faq-answer">开启 DRIP 后，每次派息会自动按市价买入更多股份，下一期派息基数随之扩大，形成“股息买股、新股再生息”的复利循环。详见<a href="/zh/articles/drip-compounding-guide/">DRIP 复利指南</a>。</div>
+    </details>
+  </section>
+
   <script is:inline>
     (() => {
       const fc = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Dividend ETF History: Records, Income Mechanics | Dividend Guide" description="Dividend ETF history hub: compare distribution records, payment schedules, yield definitions and income mechanics for SCHD, JEPQ, QQQI, SPYI, ULTY, VOO and more." canonical="https://www.dividend01.com/topics/dividend-etf-history/" schemaType="WebPage" pubDate="2026-08-07" modDate="2026-08-27">
+<BaseLayout title="Dividend ETF History: Records, Income Mechanics | Dividend Guide" description="Dividend ETF history hub: compare distribution records, payment schedules, yield definitions and income mechanics for SCHD, JEPQ, QQQI, SPYI, ULTY, VOO and more." canonical="https://www.dividend01.com/topics/dividend-etf-history/" schemaType="WebPage" pubDate="2026-08-07" modDate="2026-12-11">
   <slot slot="title">Dividend ETF History</slot>
   <slot slot="subtitle">Distribution records, payment schedules, yield definitions, and the mechanics that turn option premiums and dividend streams into monthly checks.</slot>
 
@@ -16,6 +16,46 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <li><strong>Advanced</strong> — read the YieldMax and single-stock option-income articles (<a href="/articles/ulty-dividend/">ULTY</a>, <a href="/articles/msty-dividend-income/">MSTY</a>, <a href="/articles/bito-dividend/">BITO</a>) and the <a href="/articles/dividend-calculator-guide/">Dividend Calculator Guide</a> to model after-tax income across these structures.</li>
   </ul>
 
+  <h2>One ticker, three questions</h2>
+  <p>Most confusion around ETF distributions comes from reading the wrong page. Each ticker below is covered by pages with different jobs, and they are deliberately not duplicates of each other.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Page type</th><th>The question it answers</th><th>JEPQ</th><th>SCHD</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Overview</strong></td>
+        <td>How is the fund built, and what are the trade-offs?</td>
+        <td><a href="/articles/jepq-dividend/">JEPQ dividend overview</a></td>
+        <td><a href="/articles/schd-dividend/">SCHD dividend overview</a></td>
+      </tr>
+      <tr>
+        <td><strong>History</strong></td>
+        <td>What has it already paid, and how did the amount move?</td>
+        <td><a href="/articles/jepq-dividend-history/">JEPQ dividend history</a></td>
+        <td><a href="/articles/schd-dividend-history/">SCHD dividend history</a></td>
+      </tr>
+      <tr>
+        <td><strong>Dates</strong></td>
+        <td>When does the next payment move, and how much was declared?</td>
+        <td><a href="/articles/jepq-dividend-date/">JEPQ dividend dates</a></td>
+        <td><a href="/articles/schd-dividend-date/">SCHD dividend dates</a></td>
+      </tr>
+      <tr>
+        <td><strong>Yield</strong></td>
+        <td>What does the current rate actually mean today?</td>
+        <td><a href="/articles/jepq-dividend/">covered in the JEPQ overview</a></td>
+        <td><a href="/articles/schd-dividend-yield/">SCHD dividend yield</a></td>
+      </tr>
+      <tr>
+        <td><strong>Calendar</strong></td>
+        <td>What is the latest verified amount across all seven funds?</td>
+        <td colspan="2"><a href="/data/dividend-calendar/">ETF dividend calendar</a> — downloadable as JSON or CSV</td>
+      </tr>
+    </tbody>
+  </table>
+
   <h2>Sub-topic groups</h2>
 
   <h3>1. Traditional dividend-growth ETFs</h3>
@@ -23,14 +63,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <div class="topic-links">
     <a href="/articles/schd-dividend-history/"><strong>SCHD Dividend History</strong><span>Quarterly distributions, growth streak, and split-adjusted history since 2011.</span></a>
     <a href="/articles/schd-dividend-yield/"><strong>SCHD Dividend Yield</strong><span>Current rate, historical range, and yield-on-cost modeling.</span></a>
+    <a href="/articles/schd-dividend-date/"><strong>SCHD Dividend Dates</strong><span>Next ex-date, record date, payable date and declared amounts.</span></a>
     <a href="/articles/voo-dividend/"><strong>VOO Dividend</strong><span>Yield and annual history for the S&amp;P 500 wrapper.</span></a>
     <a href="/articles/best-dividend-etf/"><strong>Best Dividend ETFs</strong><span>Compare diversified funds by income, fees, and portfolio role.</span></a>
   </div>
 
   <h3>2. JPMorgan Equity Premium Income family</h3>
-  <p>JPMorgan's actively managed JEPI/JEPQ ETFs use an options overlay on a low-volatility equity sleeve to generate monthly income. Distribution yield is moderate (~7–8%) but backed by both dividends and option premiums.</p>
+  <p>JPMorgan's actively managed JEPI/JEPQ ETFs use an options overlay on an equity sleeve to generate monthly income. Both pay monthly; the amounts move with option premiums, and JEPQ's trailing 12-month yield was 10.83% per the J.P. Morgan fact sheet dated July 31, 2026.</p>
   <div class="topic-links">
-    <a href="/articles/jepi-dividend/"><strong>JEPI Dividend</strong><span>Monthly income, distribution history, and the Section 1256 trade-off.</span></a>
+    <a href="/articles/jepi-dividend/"><strong>JEPI Dividend</strong><span>Monthly income, distribution history, and the ordinary-income tax trade-off.</span></a>
+    <a href="/articles/jepq-dividend/"><strong>JEPQ Dividend</strong><span>Fund structure, current yield, and the ELN option-income trade-offs.</span></a>
     <a href="/articles/jepq-dividend-history/"><strong>JEPQ Dividend History</strong><span>Nasdaq-100 version of the JEPI strategy, monthly since launch.</span></a>
     <a href="/articles/jepq-dividend-date/"><strong>JEPQ Dividend Dates</strong><span>Ex-dates, record dates, payment dates, and declared amounts.</span></a>
   </div>
@@ -49,11 +91,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <div class="topic-links">
     <a href="/articles/ulty-dividend/"><strong>ULTY Dividend</strong><span>Multi-asset YieldMax option-income, ~60% distribution rate, weekly, ~100% ROC.</span></a>
     <a href="/articles/ulty-dividend-history/"><strong>ULTY Dividend History</strong><span>Weekly payout record and the 2026 run-rate decline.</span></a>
-    <a href="/articles/msty-dividend-income/"><strong>MSTY Dividend Income</strong><span>MicroStrategy-linked option income, monthly, heavy ROC.</span></a>
+    <a href="/articles/msty-dividend-income/"><strong>MSTY Dividend Income</strong><span>MicroStrategy-linked option income, weekly, heavy ROC.</span></a>
     <a href="/articles/msty-dividend-history/"><strong>MSTY Dividend History</strong><span>Distribution record and NAV erosion context.</span></a>
     <a href="/articles/tsly-dividend-history/"><strong>TSLY Dividend History</strong><span>Tesla-linked option income and the distribution cuts of 2024–2025.</span></a>
     <a href="/articles/cony-dividend-history/"><strong>CONY Dividend History</strong><span>Coinbase-linked weekly option income.</span></a>
-    <a href="/articles/qdte-dividend-history/"><strong>QDTE Dividend History</strong><span>0DTE Nasdaq-100 weekly distributions.</span></a>
+    <a href="/articles/qdte-dividend-history/"><strong>QDTE Dividend History</strong><span>0DTE Nasdaq-100 weekly distributions, ~24% rate, and ROC context.</span></a>
   </div>
 
   <h3>5. Bitcoin futures and other specialty</h3>
@@ -141,7 +183,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <li><a href="/topics/high-yield-dividend-stocks/">High-Yield Dividend Stocks</a> — traditional high-yield risks and the suitability matrix.</li>
     <li><a href="/topics/dividend-stock-screening/">Dividend Stock Screening</a> — five-metric checklist for filtering candidates.</li>
     <li><a href="/calculator/">Dividend Calculator</a> — model yield, DRIP compounding, and after-tax income.</li>
-    <li><a href="/data/dividend-calendar/">ETF Dividend Calendar</a> — 2026 distribution schedule for ULTY, QQQI, SPYI, JEPI, JEPQ, MSTY and BITO with ex-date, pay date, per-share amount and ROC.</li>
+    <li><a href="/data/dividend-calendar/">ETF Dividend Calendar</a> — 2026 distribution schedule for ULTY, QQQI, SPYI, JEPI, JEPQ, MSTY and BITO with ex-date, pay date, per-share amount, distribution rate, 12-month yield and ROC. Available as JSON and CSV.</li>
   </ul>
 
   <p class="meta"><em>Last updated: 2026-08-27. Reviewed against issuer fund pages, SEC 19a-1 notices, and StockAnalysis / Robinhood / Morningstar total-return series. Article-level <code>dataAsOf</code> values are shown in each child's footer.</em></p>

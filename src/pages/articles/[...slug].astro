@@ -1,6 +1,7 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { getEntityGuide } from '../../lib/entity-guides.mjs';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -75,15 +76,13 @@ const relatedArticles = (await getCollection('articles'))
   .sort((a, b) => b.score - a.score || b.candidate.data.pubDate.valueOf() - a.candidate.data.pubDate.valueOf())
   .slice(0, 4)
   .map(item => item.candidate);
-const topicGuides: Record<string, Array<{ href: string; label: string; description: string }>> = {
-  'schd-dividend': [
-    { href: '/articles/schd-dividend/', label: 'SCHD overview', description: 'Current distribution, fund design, and key risks' },
-    { href: '/articles/schd-dividend-history/', label: 'SCHD dividend history', description: 'Split-adjusted annual and quarterly payments' },
-    { href: '/articles/schd-dividend-yield/', label: 'SCHD yield', description: 'Current yield, historical range, and ETF comparison' },
-  ],
-};
-const topicGuideKey = article.id.startsWith('schd-dividend') ? 'schd-dividend' : '';
-const topicGuide = topicGuides[topicGuideKey];
+// Each ticker gets one research path, defined once in src/lib/entity-guides.mjs so
+// the English and Chinese templates cannot drift apart. Page types answer different
+// questions so they stop competing for the same query:
+//   overview -> how the fund is built        history -> what it already paid
+//   yield    -> what the rate means today    date    -> when the next cash moves
+const entityGuide = getEntityGuide(article.id, 'en');
+const currentArticleHref = `/articles/${article.id}/`;
 const hubLabels = {
   '/topics/dividend-etf-history/': 'Dividend ETF History',
   '/topics/dividend-investing-basics/': 'Dividend Investing Basics',
@@ -131,15 +130,29 @@ const hubLabels = {
       )}
     </div>
     {article.data.image && (
-      <img src={article.data.image} alt={article.data.title} class="article-cover" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+      <img
+        src={article.data.image}
+        alt={article.data.title}
+        class="article-cover"
+        width={article.data.imageWidth}
+        height={article.data.imageHeight}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      >
     )}
   </div>
-  {topicGuide && (
-    <aside class="article-research-notes" aria-labelledby="topic-guide-heading">
-      <h2 id="topic-guide-heading">Choose the right SCHD research page</h2>
+  {entityGuide && (
+    <aside class="article-research-notes" aria-labelledby="entity-guide-heading">
+      <h2 id="entity-guide-heading">{entityGuide.heading}</h2>
+      <p>{entityGuide.scope}</p>
       <ul>
-        {topicGuide.map(item => (
-          <li><a href={item.href} aria-current={item.href === `/articles/${article.id}/` ? 'page' : undefined}>{item.label}</a>: {item.description}</li>
+        {entityGuide.items.map(item => (
+          <li>
+            {item.href === currentArticleHref
+              ? <strong>{item.label}</strong>
+              : <a href={item.href}>{item.label}</a>}: {item.description}
+          </li>
         ))}
       </ul>
     </aside>

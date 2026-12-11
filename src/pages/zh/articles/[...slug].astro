@@ -1,6 +1,7 @@
 ---
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { getEntityGuide } from '../../../lib/entity-guides.mjs';
 
 export async function getStaticPaths() {
   const translations = await getCollection('articleTranslations');
@@ -73,7 +74,10 @@ const relatedArticles = (await getCollection('articleTranslations'))
   .sort((a, b) => b.score - a.score || b.pubDate.valueOf() - a.pubDate.valueOf())
   .slice(0, 4)
   .map(entry => entry.candidate);
-const isSchdGuide = translation.id.startsWith('schd-dividend');
+// Same definition as the English template (src/lib/entity-guides.mjs), rendered in
+// Chinese with /zh/ hrefs.
+const entityGuide = getEntityGuide(translation.id, 'zh');
+const currentArticleHref = `/zh/articles/${translation.id}/`;
 ---
 <ArticleLayout
   title={translation.data.title}
@@ -104,16 +108,26 @@ const isSchdGuide = translation.id.startsWith('schd-dividend');
       <span>独立股息研究员</span>
       <span>事实核验日期：{reviewDate}</span>
       {englishArticle.data.dataAsOf && <span>数据截至：{englishArticle.data.dataAsOf}</span>}
+      {englishArticle.data.tags.length > 0 && (
+        <span class="article-tags">
+          {englishArticle.data.tags.map(tag => <span class="tag">{tag}</span>)}
+        </span>
+      )}
     </div>
-    {englishArticle.data.image && <img src={englishArticle.data.image} alt={translation.data.title} class="article-cover" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">}
+    {englishArticle.data.image && <img src={englishArticle.data.image} alt={translation.data.title} class="article-cover" width={englishArticle.data.imageWidth} height={englishArticle.data.imageHeight} loading="eager" fetchpriority="high" decoding="async">}
   </div>
-  {isSchdGuide && (
-    <aside class="article-research-notes" aria-labelledby="topic-guide-heading">
-      <h2 id="topic-guide-heading">选择对应的 SCHD 研究页面</h2>
+  {entityGuide && (
+    <aside class="article-research-notes" aria-labelledby="entity-guide-heading">
+      <h2 id="entity-guide-heading">{entityGuide.heading}</h2>
+      <p>{entityGuide.scope}</p>
       <ul>
-        <li><a href="/zh/articles/schd-dividend/">SCHD 总览</a>：当前派息、基金机制与主要风险</li>
-        <li><a href="/zh/articles/schd-dividend-history/">SCHD 派息历史</a>：拆股调整后的年度与季度派息</li>
-        <li><a href="/zh/articles/schd-dividend-yield/">SCHD 收益率</a>：当前收益率、历史区间与 ETF 对比</li>
+        {entityGuide.items.map(item => (
+          <li>
+            {item.href === currentArticleHref
+              ? <strong>{item.label}</strong>
+              : <a href={item.href}>{item.label}</a>}：{item.description}
+          </li>
+        ))}
       </ul>
     </aside>
   )}
