@@ -3,13 +3,13 @@ title: "Best Dividend Stocks 2025: Year-in-Review (Historical Archive)"
 primaryKeyword: "best dividend stocks 2025"
 description: "2025 archive: a year-in-review of the best dividend stocks, Aristocrats and high-yield. A 2025 recap, not a 2026 buy list. Picks, see stock research."
 pubDate: 2026-08-04
-modDate: 2026-08-27
+modDate: 2026-12-12
 category: "Stock Analysis"
 canonicalHub: "/topics/dividend-investing-basics/"
 tags: ["best dividend stocks", "Dividend Aristocrats", "high yield", "dividend growth", "2025"]
 image: "/images/articles/best-dividend-stocks-2025.webp"
-dataAsOf: "2026-08-07"
-methodology: "2025 total returns are treated as calendar-year price return plus reinvested distributions; yield and payout figures are point-in-time estimates and are not forecasts."
+dataAsOf: "2025-12-31 (calendar-year results)"
+methodology: "Calendar-year total returns include reinvested dividends. Yield figures use the date and calculation stated beside each comparison."
 sources:
   - name: "S&P Dow Jones Indices: Dividend Aristocrats"
     url: "https://www.spglobal.com/spdji/en/indices/strategy/sp-500-dividend-aristocrats/"
@@ -17,6 +17,42 @@ sources:
   - name: "SEC EDGAR company filings"
     url: "https://www.sec.gov/edgar/search/"
     accessed: 2026-08-07
+  - name: "Johnson & Johnson 2025 Form 10-K"
+    url: "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+    accessed: 2026-12-12
+  - name: "December 31, 2025 Form N-PORT with JNJ market price"
+    url: "https://www.sec.gov/Archives/edgar/data/1484018/000200032426000584/441nport1225.htm"
+    accessed: 2026-12-12
+  - name: "AbbVie 2026 proxy and 2025 total shareholder return"
+    url: "https://www.sec.gov/Archives/edgar/data/1551152/000110465926033387/abbv-20260508xdef14a.htm"
+    accessed: 2026-12-12
+  - name: "AbbVie historical cash dividends"
+    url: "https://investors.abbvie.com/stock-dividends"
+    accessed: 2026-12-12
+  - name: "AbbVie savings plan Form 11-K, December 31 market price"
+    url: "https://www.sec.gov/Archives/edgar/data/1551152/000110465926077366/R15.htm"
+    accessed: 2026-12-12
+  - name: "The Coca-Cola Company 2025 Form 10-K"
+    url: "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+    accessed: 2026-12-12
+  - name: "The Coca-Cola Company 2026 proxy, 2025 year-end closing price"
+    url: "https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001104659-26-028215/ko-20260429xdef14a.htm"
+    accessed: 2026-12-12
+  - name: "Realty Income 2025 Form 10-K"
+    url: "https://www.sec.gov/Archives/edgar/data/726728/000072672826000011/o-20251231.htm"
+    accessed: 2026-12-12
+  - name: "Realty Income 2026 proxy, 2025 shareholder return"
+    url: "https://www.sec.gov/Archives/edgar/data/726728/000072672826000021/o-20260325.htm"
+    accessed: 2026-12-12
+  - name: "Verizon historical cash dividends"
+    url: "https://www.verizon.com/about/investors/feed/dividend-history"
+    accessed: 2026-12-12
+  - name: "Verizon 2026 proxy, 2025 closing price and shareholder return"
+    url: "https://www.verizon.com/about/sites/default/files/2026-Proxy-Statement.pdf"
+    accessed: 2026-12-12
+  - name: "Verizon 2026 proxy XBRL return table"
+    url: "https://www.sec.gov/Archives/edgar/data/732712/000130817926000210/R2.htm"
+    accessed: 2026-12-12
 experienceType: "illustrative"
 draft: false
 ---
