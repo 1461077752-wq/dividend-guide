@@ -32,3 +32,4 @@ Thumbs.db
 
 # Local project data & daily optimization logs (never committed to GitHub)
 .workbuddy/
+/dividend-article-writer/
