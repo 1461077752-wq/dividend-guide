@@ -6,10 +6,19 @@ function unavailable(status) {
 }
 
 export async function onRequest({ request, env }) {
-  const incoming = new URL(request.url);
-  const origin = URL.parse(env.UMAMI_ORIGIN ?? '');
+  if (env.UMAMI_BACKEND) {
+    try {
+      return await env.UMAMI_BACKEND.fetch(request);
+    } catch {
+      return unavailable(502);
+    }
+  }
 
-  if (!origin || origin.protocol !== 'https:' || origin.host === incoming.host ||
+  const incoming = new URL(request.url);
+  const privateOrigin = env.UMAMI_VPC;
+  const origin = privateOrigin ? new URL('http://127.0.0.1:13000') : URL.parse(env.UMAMI_ORIGIN ?? '');
+
+  if (!origin || (!privateOrigin && origin.protocol !== 'https:') || origin.host === incoming.host ||
       origin.pathname !== '/' || origin.username || origin.password || origin.search || origin.hash) {
     return unavailable(503);
   }
@@ -34,11 +43,12 @@ export async function onRequest({ request, env }) {
   if (publicAsset || collector) headers.delete('authorization');
 
   try {
-    const response = await fetch(new Request(upstream, request), {
+    const outgoing = new Request(new Request(upstream, request), {
       headers,
       redirect: 'manual',
       ...(publicAsset ? {} : { cache: 'no-store' }),
     });
+    const response = privateOrigin ? await privateOrigin.fetch(outgoing) : await fetch(outgoing);
     const responseHeaders = new Headers(response.headers);
     responseHeaders.delete('set-cookie');
     responseHeaders.set('X-Robots-Tag', 'noindex');
