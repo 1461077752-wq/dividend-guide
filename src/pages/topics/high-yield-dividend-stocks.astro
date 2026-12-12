@@ -51,52 +51,56 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <h2>Suitability matrix</h2>
   <p>The same yield figure on two different funds can be appropriate for very different investors. Use this matrix to match the category to your situation.</p>
 
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Category</th><th>Yield range</th><th>Best suited to</th><th>Not suited for</th><th>Key risk</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Traditional high-yield equity (4–8%)</td>
-        <td>4–8%</td>
-        <td>Retirees needing cash flow; long-term accumulators</td>
-        <td>Traders looking for outsized monthly income</td>
-        <td>Earnings decline, sector sector concentration</td>
-      </tr>
-      <tr>
-        <td>REIT / BDC (8–12%)</td>
-        <td>8–12%</td>
-        <td>Retirees in tax-advantaged accounts; real-est/credit credit diversifiers</td>
-        <td>Investors who can't handle K-1 complexity in taxable accounts</td>
-        <td>Interest-rate sensitivity, refinancing risk</td>
-      </tr>
-      <tr>
-        <td>Covered-call ETF (7–14%)</td>
-        <td>7–14%</td>
-        <td>Income investors in taxable accounts wanting Section 1256 treatment</td>
-        <td>Investors expecting equity-like upside in strong bull markets</td>
-        <td>Capped upside, NAV erosion if premiums decline</td>
-      </tr>
-      <tr>
-        <td>YieldMax single-stock (40–100%+)</td>
-        <td>40–100%+</td>
-        <td>Traders with small allocation, full ROC understanding, and high risk tolerance</td>
-        <td>Long-term income investors, retirees, anyone using it as a core holding</td>
-        <td>Single-stock risk, almost-all-ROC distributions, total return ≈0%</td>
-      </tr>
-    </tbody>
-  </table>
+      <thead><tr><th>Category</th><th>Yield range</th><th>Best suited to</th><th>Not suited for</th><th>Key risk</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Traditional high-yield equity (4–8%)</td>
+          <td>4–8%</td>
+          <td>Retirees needing cash flow; long-term accumulators</td>
+          <td>Traders looking for outsized monthly income</td>
+          <td>Earnings decline, sector sector concentration</td>
+        </tr>
+        <tr>
+          <td>REIT / BDC (8–12%)</td>
+          <td>8–12%</td>
+          <td>Retirees in tax-advantaged accounts; real-est/credit credit diversifiers</td>
+          <td>Investors who can't handle K-1 complexity in taxable accounts</td>
+          <td>Interest-rate sensitivity, refinancing risk</td>
+        </tr>
+        <tr>
+          <td>Covered-call ETF (7–14%)</td>
+          <td>7–14%</td>
+          <td>Income investors in taxable accounts wanting Section 1256 treatment</td>
+          <td>Investors expecting equity-like upside in strong bull markets</td>
+          <td>Capped upside, NAV erosion if premiums decline</td>
+        </tr>
+        <tr>
+          <td>YieldMax single-stock (40–100%+)</td>
+          <td>40–100%+</td>
+          <td>Traders with small allocation, full ROC understanding, and high risk tolerance</td>
+          <td>Long-term income investors, retirees, anyone using it as a core holding</td>
+          <td>Single-stock risk, almost-all-ROC distributions, total return ≈0%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <h2>Yield vs. total return across categories</h2>
   <p>Yield alone can be misleading because the four categories above have very different total-return profiles. The same 8% yield means very different things in each.</p>
 
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Category</th><th>Typical 1Y yield</th><th>Typical 1Y price change</th><th>Typical 1Y total return</th><th>Income quality</th></tr></thead>
-    <tbody>
-      <tr><td>Traditional dividend stock (e.g., MO, VZ)</td><td>+5–7%</td><td>−5% to +10%</td><td>+0% to +15%</td><td>High (qualified dividends)</td></tr>
-      <tr><td>REIT (e.g., O, NNN)</td><td>+5–7%</td><td>−10% to +5%</td><td>−5% to +10%</td><td>Medium (ordinary income, but real cash)</td></tr>
-      <tr><td>Covered-call ETF (e.g., JEPI, SPYI)</td><td>+8–12%</td><td>Tracks index, capped</td><td>Index return + premium, less upside</td><td>Medium-high (Section 1256 favorable)</td></tr>
-      <tr><td>YieldMax single-stock (e.g., ULTY, MSTY)</td><td>+50–100%</td><td>Sharply negative</td><td>Roughly 0% since launch</td><td>Low (mostly ROC, small real income)</td></tr>
-    </tbody>
-  </table>
+      <thead><tr><th>Category</th><th>Typical 1Y yield</th><th>Typical 1Y price change</th><th>Typical 1Y total return</th><th>Income quality</th></tr></thead>
+      <tbody>
+        <tr><td>Traditional dividend stock (e.g., MO, VZ)</td><td>+5–7%</td><td>−5% to +10%</td><td>+0% to +15%</td><td>High (qualified dividends)</td></tr>
+        <tr><td>REIT (e.g., O, NNN)</td><td>+5–7%</td><td>−10% to +5%</td><td>−5% to +10%</td><td>Medium (ordinary income, but real cash)</td></tr>
+        <tr><td>Covered-call ETF (e.g., JEPI, SPYI)</td><td>+8–12%</td><td>Tracks index, capped</td><td>Index return + premium, less upside</td><td>Medium-high (Section 1256 favorable)</td></tr>
+        <tr><td>YieldMax single-stock (e.g., ULTY, MSTY)</td><td>+50–100%</td><td>Sharply negative</td><td>Roughly 0% since launch</td><td>Low (mostly ROC, small real income)</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>Read the table across the row. The 50% yield in the bottom row and the 5% yield in the top row can deliver very similar 1-year total returns — and the bottom row carries concentrated single-stock risk on top.</p>
 
   <h2>Risk points specific to high-yield categories</h2>

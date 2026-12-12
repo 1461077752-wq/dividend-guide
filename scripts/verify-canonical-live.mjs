@@ -130,6 +130,21 @@ for (const p of samples) {
   }
 }
 
+// 6. 英文和中文缺失地址
+for (const [prefix, expectedLang] of [['', 'en'], ['/zh', 'zh-CN']]) {
+  const missingPath = `${prefix}/__404-style-check__/nested/`;
+  try {
+    const response = await get(`${BASE}${missingPath}`);
+    const html = await response.text();
+    const lang = html.match(/<html\b[^>]*\blang="([^"]+)"/i)?.[1];
+    const noindex = /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(html);
+    check(`Localized 404 for ${missingPath}`, response.status === 404 && lang === expectedLang && noindex,
+      `status=${response.status} lang=${lang} noindex=${noindex}`);
+  } catch (error) {
+    check(`Localized 404 for ${missingPath}`, false, error.message);
+  }
+}
+
 // 总结
 log(`\n=== Summary ===\n✅ ${pass} passed, ❌ ${fail} failed`);
 writeFileSync('VERIFY-RESULT.md', `# Canonical Live Verification\n\nGenerated: ${new Date().toISOString()}\n\n✅ ${pass} passed, ❌ ${fail} failed\n\n${report.map(r => `- ${r.ok ? '✅' : '❌'} ${r.name}${r.detail ? ' — ' + r.detail : ''}`).join('\n')}\n`);

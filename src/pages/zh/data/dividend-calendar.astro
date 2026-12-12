@@ -204,14 +204,16 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
   ))}
 
   <h2>更新记录</h2>
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>日期</th><th>变更内容</th></tr></thead>
-    <tbody>
-      {schedule.updateLog.map((entry) => (
-        <tr><td><time datetime={entry.date}>{entry.date}</time></td><td>{entry.change}</td></tr>
-      ))}
-    </tbody>
-  </table>
+      <thead><tr><th>日期</th><th>变更内容</th></tr></thead>
+      <tbody>
+        {schedule.updateLog.map((entry) => (
+          <tr><td><time datetime={entry.date}>{entry.date}</time></td><td>{entry.change}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
   <h2>常见问题</h2>
   <h3>派发率、12 个月收益率与 SEC 收益率有何区别？</h3>
@@ -332,6 +334,10 @@ const csvUrl = 'https://www.dividend01.com/data/dividend-calendar.csv';
 </script>
 
 <style>
+  code {
+    overflow-wrap: anywhere;
+  }
+
   .calendar-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
   .calendar-toolbar {
     display: grid;

@@ -15,15 +15,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </ul>
 
   <h2>The four metrics every dividend investor needs</h2>
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Metric</th><th>What it tells you</th><th>Formula</th><th>Healthy range</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Dividend yield</strong></td><td>Annual dividend as a % of share price</td><td>Annual dividend ÷ share price</td><td>2–6% for diversified portfolios; 8%+ needs extra scrutiny</td></tr>
-      <tr><td><strong>Payout ratio</strong></td><td>% of net income paid as dividends</td><td>Dividends ÷ net income</td><td>Under 70% for typical companies (REITs/BDCs are different)</td></tr>
-      <tr><td><strong>Free cash flow coverage</strong></td><td>Whether cash flow covers the dividend</td><td>FCF ÷ dividends paid</td><td>Above 1.2× consistently</td></tr>
-      <tr><td><strong>Dividend growth streak</strong></td><td>Years of consecutive increases</td><td>Years since last cut/initiation</td><td>10+ years for "Aristocrat"-quality names</td></tr>
-    </tbody>
-  </table>
+      <thead><tr><th>Metric</th><th>What it tells you</th><th>Formula</th><th>Healthy range</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dividend yield</strong></td><td>Annual dividend as a % of share price</td><td>Annual dividend ÷ share price</td><td>2–6% for diversified portfolios; 8%+ needs extra scrutiny</td></tr>
+        <tr><td><strong>Payout ratio</strong></td><td>% of net income paid as dividends</td><td>Dividends ÷ net income</td><td>Under 70% for typical companies (REITs/BDCs are different)</td></tr>
+        <tr><td><strong>Free cash flow coverage</strong></td><td>Whether cash flow covers the dividend</td><td>FCF ÷ dividends paid</td><td>Above 1.2× consistently</td></tr>
+        <tr><td><strong>Dividend growth streak</strong></td><td>Years of consecutive increases</td><td>Years since last cut/initiation</td><td>10+ years for "Aristocrat"-quality names</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>Yield is the headline number, but it answers the wrong question on its own. A 7% yield is not "better" than a 3% yield — it could mean the price has fallen and the company is now in trouble, or it could mean the business genuinely returns more cash to shareholders. Payout ratio and free cash flow coverage tell you whether the dividend is sustainable. Growth streak tells you whether management treats the dividend as a serious commitment or as a discretionary line item that will disappear in the next recession.</p>
 
   <h2>Yield vs. total return: the most common beginner mistake</h2>
@@ -36,15 +38,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   <h2>Tax: qualified vs. ordinary vs. ROC</h2>
   <p>This is the single largest determinant of your after-tax income from a dividend portfolio. The same $1 of distribution can be taxed at three very different rates.</p>
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Character</th><th>Where it comes from</th><th>Tax rate (taxable account)</th><th>When paid</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Qualified dividend</strong></td><td>Most US company dividends, held &gt;60 days during the 121-day period around ex-date</td><td>0%, 15%, or 20% (long-term capital gains rates)</td><td>Annual 1099-DIV</td></tr>
-      <tr><td><strong>Ordinary (non-qualified) dividend</strong></td><td>REITs, BDCs, MLPs, foreign stocks, ELN premiums, money market funds</td><td>Marginal income tax rate (10–37%)</td><td>Annual 1099-DIV</td></tr>
-      <tr><td><strong>Return of capital (ROC)</strong></td><td>Distribution in excess of earnings — common in option-income ETFs and some REITs</td><td>Not taxed now; reduces your cost basis</td><td>Annual 1099-DIV, Box 3</td></tr>
-      <tr><td><strong>Section 1256 contracts</strong></td><td>Index options on broad indices (SPX, NDX) held by funds like SPYI/QQQI</td><td>60% long-term / 40% short-term capital gains, regardless of holding period</td><td>Annual 1099-B</td></tr>
-    </tbody>
-  </table>
+      <thead><tr><th>Character</th><th>Where it comes from</th><th>Tax rate (taxable account)</th><th>When paid</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Qualified dividend</strong></td><td>Most US company dividends, held &gt;60 days during the 121-day period around ex-date</td><td>0%, 15%, or 20% (long-term capital gains rates)</td><td>Annual 1099-DIV</td></tr>
+        <tr><td><strong>Ordinary (non-qualified) dividend</strong></td><td>REITs, BDCs, MLPs, foreign stocks, ELN premiums, money market funds</td><td>Marginal income tax rate (10–37%)</td><td>Annual 1099-DIV</td></tr>
+        <tr><td><strong>Return of capital (ROC)</strong></td><td>Distribution in excess of earnings — common in option-income ETFs and some REITs</td><td>Not taxed now; reduces your cost basis</td><td>Annual 1099-DIV, Box 3</td></tr>
+        <tr><td><strong>Section 1256 contracts</strong></td><td>Index options on broad indices (SPX, NDX) held by funds like SPYI/QQQI</td><td>60% long-term / 40% short-term capital gains, regardless of holding period</td><td>Annual 1099-B</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>The practical takeaway: a 6% qualified dividend yield in a taxable account can net more than a 14% yield from a covered-call ETF whose distributions are ROC, because the qualified dividend is taxed at 15% and the ROC is not taxed now but shrinks your basis. Use the <a href="/articles/dividend-calculator-guide/">Calculator Guide</a> to model both, and check each fund's 19a-1 notice or annual tax statement to confirm the character mix before assuming headline yield equals after-tax income.</p>
 
   <h2>Common mistakes to avoid</h2>

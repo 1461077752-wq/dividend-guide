@@ -4,6 +4,9 @@ import path from 'node:path';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
+// Cloudflare Pages looks for a sibling 404.html when a localized route is missing.
+await fs.copyFile(path.join(distDir, 'zh', '404', 'index.html'), path.join(distDir, 'zh', '404.html'));
+
 const cacheDir = path.join(root, 'src', 'content', 'translations', 'zh');
 const cacheFile = path.join(cacheDir, 'site.json');
 const baseUrl = 'https://www.dividend01.com';

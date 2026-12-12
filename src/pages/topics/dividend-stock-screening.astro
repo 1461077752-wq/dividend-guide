@@ -26,16 +26,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   <h3>Metric 1: Yield sanity</h3>
   <p>Yield is the starting filter, not the deciding one. For diversified equities, a yield above 8% almost always signals either a sector with structural reasons to pay high (REITs, MLPs, BDCs) or a stock whose price has fallen faster than the dividend. The market uses high yield as a warning sign for a reason.</p>
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Yield range</th><th>Typical interpretation</th><th>Examples to investigate</th></tr></thead>
-    <tbody>
-      <tr><td>Under 2%</td><td>Growth-oriented or share-buyback focus</td><td>Most large-cap tech (AAPL, MSFT)</td></tr>
-      <tr><td>2–4%</td><td>Healthy dividend-growth range</td><td>KO, JNJ, MSFT, VZ, O (REIT baseline)</td></tr>
-      <tr><td>4–6%</td><td>Higher-yield equities; verify sustainability</td><td>MO, PM, ABBV, KMI</td></tr>
-      <tr><td>6–10%</td><td>Almost always sector-specific or distressed</td><td>VER, MO at distressed price, some utilities</td></tr>
-      <tr><td>10%+</td><td>Yield trap territory, or structured products (REITs/BDCs/MLPs/option-income ETFs)</td><td>Most equity names here have cut, will cut, or are not really equities</td></tr>
-    </tbody>
-  </table>
+      <thead><tr><th>Yield range</th><th>Typical interpretation</th><th>Examples to investigate</th></tr></thead>
+      <tbody>
+        <tr><td>Under 2%</td><td>Growth-oriented or share-buyback focus</td><td>Most large-cap tech (AAPL, MSFT)</td></tr>
+        <tr><td>2–4%</td><td>Healthy dividend-growth range</td><td>KO, JNJ, MSFT, VZ, O (REIT baseline)</td></tr>
+        <tr><td>4–6%</td><td>Higher-yield equities; verify sustainability</td><td>MO, PM, ABBV, KMI</td></tr>
+        <tr><td>6–10%</td><td>Almost always sector-specific or distressed</td><td>VER, MO at distressed price, some utilities</td></tr>
+        <tr><td>10%+</td><td>Yield trap territory, or structured products (REITs/BDCs/MLPs/option-income ETFs)</td><td>Most equity names here have cut, will cut, or are not really equities</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>For an equity, anything above 8% should make you stop and ask why before buying. For option-income ETFs and REITs, double-digit yield is structural — see <a href="/topics/dividend-etf-history/">Dividend ETF History</a> and <a href="/topics/high-yield-dividend-stocks/">High-Yield Dividend Stocks</a> for how to evaluate them separately.</p>
 
   <h3>Metric 2: Payout ratio</h3>
@@ -73,16 +75,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   <h2>Data sources — which to trust</h2>
   <p>Different aggregators calculate yield differently and use different refresh cadences. The same stock can show different yields on the same day depending on the source.</p>
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Source</th><th>Strength</th><th>Limitation</th><th>Best for</th></tr></thead>
-    <tbody>
-      <tr><td><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a></td><td>Authoritative filings (10-K, 10-Q, 8-K, 19a-1)</td><td>Raw, not pre-processed</td><td>Verifying the underlying numbers</td></tr>
-      <tr><td>Company investor relations</td><td>Authoritative dividend history</td><td>Often only the most recent 5–10 years</td><td>Long historical series</td></tr>
-      <tr><td>StockAnalysis, DividendVision</td><td>Aggregated, fast, free</td><td>Yield definitions vary; can lag corporate actions</td><td>Initial screen</td></tr>
-      <tr><td>Yahoo Finance / Robinhood</td><td>Live price, easy charts</td><td>Yield shown can be misclassified for special structures</td><td>Price tracking</td></tr>
-      <tr><td>Finviz / Stock screener</td><td>Quick multi-filter screening</td><td>Free tier is delayed</td><td>Bulk filtering</td></tr>
-    </tbody>
-  </table>
+      <thead><tr><th>Source</th><th>Strength</th><th>Limitation</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a></td><td>Authoritative filings (10-K, 10-Q, 8-K, 19a-1)</td><td>Raw, not pre-processed</td><td>Verifying the underlying numbers</td></tr>
+        <tr><td>Company investor relations</td><td>Authoritative dividend history</td><td>Often only the most recent 5–10 years</td><td>Long historical series</td></tr>
+        <tr><td>StockAnalysis, DividendVision</td><td>Aggregated, fast, free</td><td>Yield definitions vary; can lag corporate actions</td><td>Initial screen</td></tr>
+        <tr><td>Yahoo Finance / Robinhood</td><td>Live price, easy charts</td><td>Yield shown can be misclassified for special structures</td><td>Price tracking</td></tr>
+        <tr><td>Finviz / Stock screener</td><td>Quick multi-filter screening</td><td>Free tier is delayed</td><td>Bulk filtering</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>For any candidate that passes your screen, verify against SEC EDGAR and the company's investor relations page before buying. Aggregator yield numbers can be off by 50–100 basis points because of timing, special distributions, or ROC adjustments.</p>
 
   <h2>Sectors that need different rules</h2>

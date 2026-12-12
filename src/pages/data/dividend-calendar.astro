@@ -233,14 +233,16 @@ const datasetSchema = {
   ))}
 
   <h2>Update Log</h2>
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead><tr><th>Date</th><th>What changed</th></tr></thead>
-    <tbody>
-      {schedule.updateLog.map((entry) => (
-        <tr><td><time datetime={entry.date}>{entry.date}</time></td><td>{entry.change}</td></tr>
-      ))}
-    </tbody>
-  </table>
+      <thead><tr><th>Date</th><th>What changed</th></tr></thead>
+      <tbody>
+        {schedule.updateLog.map((entry) => (
+          <tr><td><time datetime={entry.date}>{entry.date}</time></td><td>{entry.change}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
   <h2>FAQ</h2>
   <h3>What is the difference between distribution rate, 12-month yield and SEC yield?</h3>
@@ -347,6 +349,10 @@ const datasetSchema = {
 </script>
 
 <style>
+  code {
+    overflow-wrap: anywhere;
+  }
+
   .calendar-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
   .calendar-toolbar {
     display: grid;

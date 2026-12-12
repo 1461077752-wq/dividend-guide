@@ -19,42 +19,44 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <h2>One ticker, three questions</h2>
   <p>Most confusion around ETF distributions comes from reading the wrong page. Each ticker below is covered by pages with different jobs, and they are deliberately not duplicates of each other.</p>
 
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead>
-      <tr><th>Page type</th><th>The question it answers</th><th>JEPQ</th><th>SCHD</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Overview</strong></td>
-        <td>How is the fund built, and what are the trade-offs?</td>
-        <td><a href="/articles/jepq-dividend/">JEPQ dividend overview</a></td>
-        <td><a href="/articles/schd-dividend/">SCHD dividend overview</a></td>
-      </tr>
-      <tr>
-        <td><strong>History</strong></td>
-        <td>What has it already paid, and how did the amount move?</td>
-        <td><a href="/articles/jepq-dividend-history/">JEPQ dividend history</a></td>
-        <td><a href="/articles/schd-dividend-history/">SCHD dividend history</a></td>
-      </tr>
-      <tr>
-        <td><strong>Dates</strong></td>
-        <td>When does the next payment move, and how much was declared?</td>
-        <td><a href="/articles/jepq-dividend-date/">JEPQ dividend dates</a></td>
-        <td><a href="/articles/schd-dividend-date/">SCHD dividend dates</a></td>
-      </tr>
-      <tr>
-        <td><strong>Yield</strong></td>
-        <td>What does the current rate actually mean today?</td>
-        <td><a href="/articles/jepq-dividend/">covered in the JEPQ overview</a></td>
-        <td><a href="/articles/schd-dividend-yield/">SCHD dividend yield</a></td>
-      </tr>
-      <tr>
-        <td><strong>Calendar</strong></td>
-        <td>What is the latest verified amount across all seven funds?</td>
-        <td colspan="2"><a href="/data/dividend-calendar/">ETF dividend calendar</a> — downloadable as JSON or CSV</td>
-      </tr>
-    </tbody>
-  </table>
+      <thead>
+        <tr><th>Page type</th><th>The question it answers</th><th>JEPQ</th><th>SCHD</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Overview</strong></td>
+          <td>How is the fund built, and what are the trade-offs?</td>
+          <td><a href="/articles/jepq-dividend/">JEPQ dividend overview</a></td>
+          <td><a href="/articles/schd-dividend/">SCHD dividend overview</a></td>
+        </tr>
+        <tr>
+          <td><strong>History</strong></td>
+          <td>What has it already paid, and how did the amount move?</td>
+          <td><a href="/articles/jepq-dividend-history/">JEPQ dividend history</a></td>
+          <td><a href="/articles/schd-dividend-history/">SCHD dividend history</a></td>
+        </tr>
+        <tr>
+          <td><strong>Dates</strong></td>
+          <td>When does the next payment move, and how much was declared?</td>
+          <td><a href="/articles/jepq-dividend-date/">JEPQ dividend dates</a></td>
+          <td><a href="/articles/schd-dividend-date/">SCHD dividend dates</a></td>
+        </tr>
+        <tr>
+          <td><strong>Yield</strong></td>
+          <td>What does the current rate actually mean today?</td>
+          <td><a href="/articles/jepq-dividend/">covered in the JEPQ overview</a></td>
+          <td><a href="/articles/schd-dividend-yield/">SCHD dividend yield</a></td>
+        </tr>
+        <tr>
+          <td><strong>Calendar</strong></td>
+          <td>What is the latest verified amount across all seven funds?</td>
+          <td colspan="2"><a href="/data/dividend-calendar/">ETF dividend calendar</a> — downloadable as JSON or CSV</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <h2>Sub-topic groups</h2>
 
@@ -108,53 +110,57 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <h2>Yield definitions: how to read each number</h2>
   <p>When you see a "yield" on a financial site for an ETF, it can mean any of four different things. Knowing which one you're looking at changes your interpretation entirely.</p>
 
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead>
-      <tr><th>Yield type</th><th>What it measures</th><th>Best for</th><th>Example (ULTY, Aug 2026)</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Trailing 12-month yield</strong></td>
-        <td>Sum of last 12 months of distributions ÷ current price</td>
-        <td>Comparing funds on a single common denominator</td>
-        <td>~103–106%</td>
-      </tr>
-      <tr>
-        <td><strong>Distribution rate (issuer-reported)</strong></td>
-        <td>Most recent distribution annualized ÷ NAV</td>
-        <td>Forward-looking "if today's payout continues"</td>
-        <td>~60% (YieldMax official)</td>
-      </tr>
-      <tr>
-        <td><strong>SEC 30-day yield</strong></td>
-        <td>Net investment income (excludes option premiums, capital gains) over the last 30 days, annualized</td>
-        <td>Comparing actual income generation</td>
-        <td>−0.78% (negative)</td>
-      </tr>
-      <tr>
-        <td><strong>Realized income yield (manual)</strong></td>
-        <td>Distribution components that are <em>not</em> return of capital</td>
-        <td>After-tax cash income for an investor</td>
-        <td>~2% (recent monthly payouts are largely ROC)</td>
-      </tr>
-    </tbody>
-  </table>
+      <thead>
+        <tr><th>Yield type</th><th>What it measures</th><th>Best for</th><th>Example (ULTY, Aug 2026)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trailing 12-month yield</strong></td>
+          <td>Sum of last 12 months of distributions ÷ current price</td>
+          <td>Comparing funds on a single common denominator</td>
+          <td>~103–106%</td>
+        </tr>
+        <tr>
+          <td><strong>Distribution rate (issuer-reported)</strong></td>
+          <td>Most recent distribution annualized ÷ NAV</td>
+          <td>Forward-looking "if today's payout continues"</td>
+          <td>~60% (YieldMax official)</td>
+        </tr>
+        <tr>
+          <td><strong>SEC 30-day yield</strong></td>
+          <td>Net investment income (excludes option premiums, capital gains) over the last 30 days, annualized</td>
+          <td>Comparing actual income generation</td>
+          <td>−0.78% (negative)</td>
+        </tr>
+        <tr>
+          <td><strong>Realized income yield (manual)</strong></td>
+          <td>Distribution components that are <em>not</em> return of capital</td>
+          <td>After-tax cash income for an investor</td>
+          <td>~2% (recent monthly payouts are largely ROC)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <p>The four numbers tell four different stories. A trailing yield of 100% is not "you earned 100% in a year" — it means the last 12 months of payouts, divided by today's NAV. A distribution rate of 60% is not "you will earn 60% next year" — it's a snapshot annualized from the latest distribution. An SEC 30-day yield of −0.78% tells you the fund's underlying portfolio is generating <em>less</em> income than its expense ratio. The realized income yield is the figure that matters for your tax bill, and for many option-income funds it is a small fraction of the headline number.</p>
 
   <h2>Comparison: same yield, very different fund</h2>
   <p>The table below shows four popular ETFs with distribution rates that look similar but reflect four different income engines.</p>
 
+  <div class="table-wrapper">
   <table class="data-table">
-    <thead>
-      <tr><th>Fund</th><th>Distribution rate</th><th>SEC 30-day yield</th><th>Income source</th><th>Tax treatment of distributions</th><th>Total return 1Y</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><a href="/articles/schd-dividend-yield/">SCHD</a></td><td>~3.5%</td><td>~3.5%</td><td>Underlying company dividends (domestic)</td><td>Mostly qualified, 0–20%</td><td>Modestly positive</td></tr>
-      <tr><td><a href="/articles/jepi-dividend/">JEPI</a></td><td>~7.6%</td><td>~7.6%</td><td>Equity-linked notes + ELN option premiums</td><td>Mostly ordinary income (ELN)</td><td>Modestly positive, capped upside</td></tr>
-      <tr><td><a href="/articles/spyi-dividend-history/">SPYI</a></td><td>~12%</td><td>~0.5%</td><td>SPX index option premiums</td><td>Section 1256 60/40 + ROC</td><td>Tracks index, capped upside</td></tr>
-      <tr><td><a href="/articles/ulty-dividend/">ULTY</a></td><td>~60%</td><td>−0.78%</td><td>Multi-asset call spreads, heavy ROC</td><td>Mostly ROC (cost basis reduction)</td><td>~0% since launch</td></tr>
-    </tbody>
-  </table>
+      <thead>
+        <tr><th>Fund</th><th>Distribution rate</th><th>SEC 30-day yield</th><th>Income source</th><th>Tax treatment of distributions</th><th>Total return 1Y</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="/articles/schd-dividend-yield/">SCHD</a></td><td>~3.5%</td><td>~3.5%</td><td>Underlying company dividends (domestic)</td><td>Mostly qualified, 0–20%</td><td>Modestly positive</td></tr>
+        <tr><td><a href="/articles/jepi-dividend/">JEPI</a></td><td>~7.6%</td><td>~7.6%</td><td>Equity-linked notes + ELN option premiums</td><td>Mostly ordinary income (ELN)</td><td>Modestly positive, capped upside</td></tr>
+        <tr><td><a href="/articles/spyi-dividend-history/">SPYI</a></td><td>~12%</td><td>~0.5%</td><td>SPX index option premiums</td><td>Section 1256 60/40 + ROC</td><td>Tracks index, capped upside</td></tr>
+        <tr><td><a href="/articles/ulty-dividend/">ULTY</a></td><td>~60%</td><td>−0.78%</td><td>Multi-asset call spreads, heavy ROC</td><td>Mostly ROC (cost basis reduction)</td><td>~0% since launch</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>Read across the row, not down the column. SCHD's 3.5% is real dividend income from US companies. ULTY's 60% is mostly the fund paying you back your own money — the headline number is real, but the cash flow is the same cash you put in.</p>
 
   <h2>Risk points specific to this category</h2>
