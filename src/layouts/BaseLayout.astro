@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import WorldDotMap from '../components/WorldDotMap.astro';
+import { umami } from '../lib/umami';
 
 export interface Props {
   title: string;
@@ -194,7 +195,8 @@ const alternateLinks = alternates || (isNotFoundPage ? [] : [
 
   <SiteFooter locale={locale} />
 
-  <aside id="analytics-consent" hidden aria-label="Analytics preferences">
+  <aside id="analytics-consent" hidden aria-label="Analytics preferences"
+    data-umami-src={umami?.scriptUrl} data-umami-website-id={umami?.websiteId}>
     <p>{locale === 'zh' ? '我们使用匿名分析来改进内容，不收集个人身份信息。' : 'We use anonymized analytics to improve research quality.'}</p>
     <button type="button" data-analytics-accept>{locale === 'zh' ? '接受' : 'Accept'}</button>
     <button type="button" data-analytics-decline>{locale === 'zh' ? '拒绝' : 'Decline'}</button>
@@ -202,8 +204,10 @@ const alternateLinks = alternates || (isNotFoundPage ? [] : [
 
   <script is:inline>
     (() => {
-      const consentKey = 'dividend-guide-analytics-consent';
       const banner = document.getElementById('analytics-consent');
+      const { umamiSrc, umamiWebsiteId } = banner?.dataset ?? {};
+      const previousConsentKey = 'dividend-guide-analytics-consent';
+      const consentKey = umamiSrc ? `${previousConsentKey}-umami` : previousConsentKey;
       const loadAnalytics = () => {
         if (window.__dividendAnalyticsLoaded) return;
         window.__dividendAnalyticsLoaded = true;
@@ -215,8 +219,16 @@ const alternateLinks = alternates || (isNotFoundPage ? [] : [
         window.gtag = function(){ window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
         window.gtag('config', 'G-B14JQ24JCL', { anonymize_ip: true });
+        if (umamiSrc && umamiWebsiteId) {
+          const tracker = document.createElement('script');
+          tracker.async = true;
+          tracker.src = umamiSrc;
+          tracker.dataset.websiteId = umamiWebsiteId;
+          document.head.appendChild(tracker);
+        }
       };
-      const saved = localStorage.getItem(consentKey);
+      const saved = localStorage.getItem(consentKey) ??
+        (localStorage.getItem(previousConsentKey) === 'declined' ? 'declined' : null);
       if (saved === 'accepted') loadAnalytics();
       if (!saved && banner) banner.hidden = false;
       banner?.querySelector('[data-analytics-accept]')?.addEventListener('click', () => {
@@ -226,6 +238,7 @@ const alternateLinks = alternates || (isNotFoundPage ? [] : [
       });
       banner?.querySelector('[data-analytics-decline]')?.addEventListener('click', () => {
         localStorage.setItem(consentKey, 'declined');
+        localStorage.setItem(previousConsentKey, 'declined');
         banner.hidden = true;
       });
     })();
