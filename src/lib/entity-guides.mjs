@@ -23,7 +23,7 @@ const ENTITY_GUIDES = {
       {
         slug: 'schd-dividend-history',
         label: { en: 'SCHD dividend history', zh: 'SCHD 派息历史' },
-        description: { en: 'split-adjusted annual and quarterly payments since 2011', zh: '2011 年以来拆股调整后的年度与季度派息' }
+        description: { en: 'quarterly payments and split-adjusted annual totals', zh: '季度派息与拆股调整后的年度合计' }
       },
       {
         slug: 'schd-dividend-yield',
