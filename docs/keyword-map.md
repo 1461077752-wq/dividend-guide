@@ -13,7 +13,8 @@
 | `/articles/best-dividend-stocks-for-beginners/` | 初学者选择框架 | best dividend stocks for beginners | informational | 基础知识 | 阅读学习路线 |
 | `/stocks/` | 比较和筛选资产 | dividend stock screener | tool | 股票筛选 | 开始筛选 |
 | `/calculator/` | 估算收入和本金 | dividend calculator | tool | 基础知识 | 查看计算假设 |
-| `/articles/schd-dividend/` | 查询分配与收益率 | SCHD dividend | informational | ETF 历史 | 查看 SCHD 历史 |
+| `/articles/schd-dividend/` | 了解基金机制、季度收入与风险 | SCHD dividend | informational | ETF 历史 | 查看 SCHD 历史 |
+| `/articles/schd-dividend-date/` | 核实除息、登记与支付日 | SCHD dividend date | informational | ETF 历史 | 查看历史支付 |
 | `/articles/schd-dividend-history/` | 查询历史支付 | SCHD dividend history | informational | ETF 历史 | 查看基金方法 |
 | `/articles/schd-dividend-yield/` | 理解收益率比较 | SCHD dividend yield | comparison | ETF 历史 | 比较其他 ETF |
 | `/articles/nvidia-dividend/` | 查询 NVDA 当前派息、收益率与上调背景 | NVIDIA dividend | informational | 基础知识 | 使用股息计算器 |
