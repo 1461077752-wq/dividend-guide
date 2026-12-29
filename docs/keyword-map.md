@@ -23,7 +23,13 @@
 | `/articles/jepq-dividend-date/` | 查询下一次除息、登记与到账日期 | JEPQ dividend date | informational | ETF 历史 | 计算持仓现金流 |
 | `/articles/cony-dividend-history/` | 查询 CONY 周度派息、ROC 与净值回撤 | CONY dividend history | informational | ETF 历史 | 使用股息计算器 |
 | `/articles/qdte-dividend-history/` | 查询 QDTE 周度 0DTE 派息、ROC 与总回报风险 | QDTE dividend history | informational | ETF 历史 | 使用股息计算器 |
-| `/articles/alaska-pfd-payment-history/` | 查询阿拉斯加 PFD 历年派发金额与 2026 发放日 | Alaska PFD payment history | informational | 基础知识 | 使用股息计算器 |
+| `/articles/qqqi-dividend-history/` | 查询 QQQI 历次分配金额与变化 | QQQI dividend history | informational | ETF 历史 | 使用股息计算器 |
+| `/articles/msty-dividend-history/` | 查询 MSTY 历次分配金额与变化 | MSTY dividend history | informational | ETF 历史 | 使用股息计算器 |
+| `/articles/tsly-dividend-history/` | 查询 TSLY 历次分配金额与变化 | TSLY dividend history | informational | ETF 历史 | 使用股息计算器 |
+| `/articles/nvdy-dividend-history/` | 查询 NVDY 历次分配金额与变化 | NVDY dividend history | informational | ETF 历史 | 使用股息计算器 |
+| `/articles/ulty-dividend-history/` | 查询 ULTY 历次分配金额与变化 | ULTY dividend history | informational | ETF 历史 | 使用股息计算器 |
+| `/articles/spyi-dividend-history/` | 查询 SPYI 历次分配金额与变化 | SPYI dividend history | informational | ETF 历史 | 使用股息计算器 |
+| `/articles/alaska-pfd-payment-history/` | 查询阿拉斯加 PFD 历年派发金额与 2026 发放日 | Alaska PFD payment history | informational | 基础知识 | 到 myPFD 核对申请状态 |
 | `/articles/best-dividend-stocks-2025/` | 回顾 2025 年度红利股表现（历史归档） | best dividend stocks 2025 | informational | 基础知识 | 打开选股筛选器 |
 
 ## 不能重复争夺的组合

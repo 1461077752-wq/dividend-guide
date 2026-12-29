@@ -1,151 +1,118 @@
 ---
 title: "Alaska PFD Payment History (1982–2026): Full Amounts & Dates"
 primaryKeyword: "Alaska PFD payment history"
-description: "2026 Alaska PFD is $1,200 ($1,000 base + $200 energy relief, first paid Oct 1, 2026). Full 1982–2026 payment history, formula changes, and payout dates."
+searchIntent: "informational"
+description: "The 2026 Alaska PFD totals $1,200 including energy relief. Compare every year since 1982 and check who qualifies for the January 21, 2027 payment batch."
 pubDate: 2026-07-30
-modDate: 2026-12-11
+modDate: 2026-12-29
 category: "Market News"
 tags: ["Alaska PFD", "dividend payment", "payment history", "Alaska"]
 image: "/images/articles/alaska-pfd-payment-history.webp"
 canonicalHub: "/topics/dividend-investing-basics/"
-dataAsOf: "2026-12-11"
-methodology: "Annual payment amounts are transcribed from the Alaska Department of Revenue PFD Division's published history; supplemental energy relief payments are noted separately where enacted."
+author: "Dividend Guide Research Team"
+authorRole: "Editorial research"
+review: "Annual figures checked against Alaska's payment summary and the 2026 state announcement."
+reviewDate: 2026-12-29
+dataAsOf: "2026-12-29"
+methodology: "Use the state's Dividend Amount column for 1982–2025 and the announced combined payment for 2026. Group by dividend year regardless of deposit date."
 sources:
-  - name: "Alaska Department of Revenue: PFD history"
-    url: "https://pfd.alaska.gov/Division-Info/History"
-  - name: "Alaska Department of Revenue: PFD payment schedule"
+  - name: "Alaska PFD Division annual payment summary"
+    url: "https://pfd.alaska.gov/division-info/summary-of-dividend-applications-payments"
+    accessed: 2026-12-29
+  - name: "Alaska Department of Revenue 2026 payment announcement"
+    url: "https://dor.alaska.gov/department-of-revenue/news-detail/2026/09/28/department-of-revenue-announces-2026-permanent-fund-dividend-amount"
+    accessed: 2026-12-29
+  - name: "Alaska PFD Division payment schedule and filing notice"
     url: "https://pfd.alaska.gov/"
+    accessed: 2026-12-29
 experienceType: "illustrative"
 draft: false
 ---
 
-The **2026 Alaska Permanent Fund Dividend (PFD) is $1,200** per eligible resident—combining a **$1,000 base dividend** and a **$200 energy relief supplement** under House Bill 263, with initial direct-deposit distributions starting **October 1, 2026**. Since 1982, annual PFD payouts have ranged from **$331.29** (1983–1984) to a record **$3,284.00** (2022), shaped by Permanent Fund earnings and legislative supplements.
+The **2026 Alaska Permanent Fund Dividend (PFD) totals $1,200** per eligible resident, including $1,000 in dividend payments and $200 in energy relief. Across the 45 dividend years from 1982 through 2026, the lowest amount was **$331.29 in 1984** and the highest was **$3,284 in 2022**.
 
-## The Complete PFD Payment History
+## When is the next Alaska PFD payment?
 
-| Year | Payment | Notes |
-|------|---------|-------|
-| 1982 | $1,000 | First dividend |
-| 1983 | $331.29 | Lowest on record |
-| 1984 | $331.29 | Oil price slump |
-| 1985 | $404.00 | |
-| 1986 | $556.26 | |
-| 1987 | $708.19 | |
-| 1988 | $826.93 | |
-| 1989 | $873.16 | |
-| 1990 | $952.63 | |
-| 1991 | $931.34 | |
-| 1992 | $915.84 | |
-| 1993 | $949.46 | |
-| 1994 | $983.90 | |
-| 1995 | $990.30 | |
-| 1996 | $1,130.85 | First time above $1,000 |
-| 1997 | $1,296.54 | |
-| 1998 | $1,540.88 | |
-| 1999 | $1,769.84 | |
-| 2000 | $1,963.86 | |
-| 2001 | $1,850.28 | |
-| 2002 | $1,540.16 | |
-| 2003 | $1,107.56 | |
-| 2004 | $919.84 | |
-| 2005 | $845.76 | |
-| 2006 | $1,106.32 | |
-| 2007 | $1,654.00 | |
-| 2008 | $2,069.00 | Oil price peak |
-| 2009 | $1,305.00 | Financial crisis |
-| 2010 | $1,281.00 | |
-| 2011 | $1,174.00 | |
-| 2012 | $878.00 | |
-| 2013 | $900.00 | |
-| 2014 | $1,884.00 | |
-| 2015 | $2,072.00 | |
-| 2016 | $1,022.00 | Legislative formula change |
-| 2017 | $1,100.00 | |
-| 2018 | $1,600.00 | |
-| 2019 | $1,606.00 | |
-| 2020 | $992.00 | |
-| 2021 | $1,114.00 | |
-| 2022 | $3,284.00 | Record — includes $662 energy relief |
-| 2023 | $1,312.00 | |
-| 2024 | $1,702.00 | |
-| 2025 | $1,000.00 | Per official PFD announcement |
-| 2026 | $1,200.00 | $1,000 base + $200 energy relief (HB 263); first paid Oct 1, 2026 |
+The [PFD Division](https://pfd.alaska.gov/) lists **January 21, 2027** for 2026 and earlier applications showing **Eligible-Not Paid on January 13, 2027**. The 2027 online application opens January 1 at 9 a.m., when myPFD is scheduled to return to service. The January payment schedule does not establish a 2027 dividend amount.
 
-*Source: [Alaska Department of Revenue, Permanent Fund Dividend Division](https://pfd.alaska.gov/). Historical and 2026 figures reflect official state announcements; follow-up 2026–2027 monthly distribution batches run Oct 22, Nov 19, Dec 17, 2026, and Jan 21, 2027.*
+| Status checked | Scheduled payment | Applications covered |
+|---|---|---|
+| Sep 18, 2026 | Oct 1, 2026 | 2026 online filings with direct deposit |
+| Oct 12, 2026 | Oct 22, 2026 | 2026 electronic and paper filings |
+| Nov 11, 2026 | Nov 19, 2026 | 2026 and prior years |
+| Dec 9, 2026 | Dec 17, 2026 | 2026 and prior years |
+| Jan 13, 2027 | Jan 21, 2027 | 2026 and prior years |
 
-## How the Payment Is Calculated
+Each row requires Eligible-Not Paid status on the date in the first column. The [Department of Revenue announcement](https://dor.alaska.gov/department-of-revenue/news-detail/2026/09/28/department-of-revenue-announces-2026-permanent-fund-dividend-amount) details the first two batches. Check myPFD via the [official site](https://pfd.alaska.gov/) for your individual application.
 
-The PFD formula has changed over the years. The current method:
+## Alaska PFD amounts by year
 
-1. **Base amount** = a five-year average of the Permanent Fund's realized earnings, divided by the number of applicants
-2. **Supplemental payments** = additional appropriations by the Alaska Legislature (e.g., the 2022 $662 energy relief)
+The table follows the [state’s Dividend Amount column](https://pfd.alaska.gov/division-info/summary-of-dividend-applications-payments) through 2025 and uses the combined payment announced for 2026. Amounts are nominal US dollars per eligible person. A late payment stays with its original dividend year.
 
-Because it's an average of five years, the PFD smooths out year-to-year volatility — but it also lags. When the fund has strong years, payments rise gradually; when earnings fall, payments adjust downward more slowly.
+| Dividend year | Amount |
+|---|---:|
+| 2026 | $1,200.00 |
+| 2025 | $1,000.00 |
+| 2024 | $1,702.00 |
+| 2023 | $1,312.00 |
+| 2022 | $3,284.00 |
+| 2021 | $1,114.00 |
+| 2020 | $992.00 |
+| 2019 | $1,606.00 |
+| 2018 | $1,600.00 |
+| 2017 | $1,100.00 |
+| 2016 | $1,022.00 |
+| 2015 | $2,072.00 |
+| 2014 | $1,884.00 |
+| 2013 | $900.00 |
+| 2012 | $878.00 |
+| 2011 | $1,174.00 |
+| 2010 | $1,281.00 |
+| 2009 | $1,305.00 |
+| 2008 | $2,069.00 |
+| 2007 | $1,654.00 |
+| 2006 | $1,106.96 |
+| 2005 | $845.76 |
+| 2004 | $919.84 |
+| 2003 | $1,107.56 |
+| 2002 | $1,540.76 |
+| 2001 | $1,850.28 |
+| 2000 | $1,963.86 |
+| 1999 | $1,769.84 |
+| 1998 | $1,540.88 |
+| 1997 | $1,296.54 |
+| 1996 | $1,130.68 |
+| 1995 | $990.30 |
+| 1994 | $983.90 |
+| 1993 | $949.46 |
+| 1992 | $915.84 |
+| 1991 | $931.34 |
+| 1990 | $952.63 |
+| 1989 | $873.16 |
+| 1988 | $826.93 |
+| 1987 | $708.19 |
+| 1986 | $556.26 |
+| 1985 | $404.00 |
+| 1984 | $331.29 |
+| 1983 | $386.15 |
+| 1982 | $1,000.00 |
 
-## Notable Payment Events
+## How did the payment change from 2025 to 2026?
 
-**1983-1984: The low point.** Oil prices collapsed, fund earnings fell, and payments dropped to $331 — the lowest ever.
+The total rose by $200, or 20% of the 2025 payment. Energy relief accounts for the entire difference. For example, two eligible residents would have a combined 2026 amount of $2,400 before individual deductions. Adding the relief payment again would overstate the total by $400.
 
-**1996: Crossing $1,000.** For the first time, the PFD exceeded $1,000 per person, setting a new normal.
+## Alaska PFD questions
 
-**2008: The oil boom.** High oil prices and strong fund performance pushed payments to $2,069.
+### Was 1983 tied for the smallest dividend?
 
-**2016: Formula change.** The Legislature altered how the dividend is calculated, dropping payments from $2,072 to $1,022 — a political flashpoint that continues to shape the debate today.
+No. The state lists $386.15 in 1983 and $331.29 in 1984, a decline of $54.86.
 
-**2022: The record.** A $662 energy relief supplement added to the $1,284 base created the largest-ever payment of $3,284.
+### How far below the record was the 2026 payment?
 
-## Decade-by-Decade Summary (1982–2026)
+The difference was $2,084 per person in nominal dollars. The comparison uses the published amounts for 2022 and 2026 without adjusting for inflation.
 
-| Decade | Typical Payment | Trend |
-|--------|----------------|-------|
-| 1980s | $331 - $873 | Low, oil-dependent |
-| 1990s | $915 - $1,769 | Steady growth |
-| 2000s | $845 - $2,069 | Volatile, oil-driven |
-| 2010s | $878 - $2,072 | Formula uncertainty |
-| 2020s | $992 - $3,284 | Record 2022 supplement; $1,000 in 2025, $1,200 in 2026 |
+### Does a January deposit count as a new dividend?
 
-## Alaska PFD Questions, Answered
+Check the application year. A 2026 application paid in January 2027 still belongs to the 2026 row. The state payment is separate from [dividends on stocks](/articles/what-are-dividends/).
 
-### What was the largest Alaska PFD ever paid?
-The 2022 payment of $3,284 (including the $662 energy relief supplement) is the largest in history. Without supplements, the base PFD has never exceeded ~$2,100.
-
-### What was the smallest PFD?
-$331.29 in both 1983 and 1984, when oil prices collapsed and fund earnings were minimal.
-
-### How many people receive the PFD?
-Around 600,000 Alaskans receive payments annually — roughly 80% of the state's population (source: [Alaska Department of Revenue](https://pfd.alaska.gov/)).
-
-### Why did the PFD drop in 2016?
-The Legislature changed the dividend formula in 2016, tying it to a different earnings calculation. Payments fell from $2,072 to $1,022 — about half.
-
-### Is the PFD guaranteed every year?
-The Alaska Constitution protects the Permanent Fund principal (Article IX, Section 15), but the dividend amount and formula can be changed by the Legislature. Payments have occurred every year since 1982.
-
-### How is the PFD funded?
-From the Permanent Fund's investment earnings. The fund holds Alaska's oil and gas revenue and invests it in stocks, bonds, real estate, and other assets. A portion of earnings is distributed as dividends.
-
-### When are PFD payments made each year?
-Typically in October. Applications close March 31, and the Department of Revenue processes them through the summer.
-
-### Does everyone get the same amount?
-Yes — every eligible resident receives the same payment, regardless of income or age. Children receive the same amount as adults (paid to parents).
-
-## What the History Tells Us
-
-The PFD's 40+ year history shows:
-
-1. **Payments are volatile** — ranging from $331 to $3,284
-2. **Formula matters** — legislative changes can cut payments dramatically
-3. **Supplements are one-time** — don't budget around them
-4. **The fund is durable** — payments have never been skipped
-
-For planning, treat the PFD as **variable bonus income**, not guaranteed. Understand the [Alaska PFD program](/articles/alaska-permanent-fund-dividend-stimulus-payment/) in detail, and if you receive payments, consider investing them for growth. Use the [Dividend Calculator](/calculator/) to project what investing your PFD annually could build over time, and browse [best dividend stocks](/stocks/) for investment ideas.
-
-**If you're an Alaskan recipient, three practical steps:**
-1. **Verify your amount** — check the current year's PFD at the [official PFD site](https://pfd.alaska.gov/) before budgeting
-2. **Meet the deadline** — applications close March 31 each year
-3. **Decide before it arrives** — set a rule now (e.g., invest 50%, spend 50%) instead of deciding on impulse
-
-*Last updated: 2026-12-11. This article is for informational and educational purposes only and does not constitute financial advice. PFD amounts are subject to change based on fund performance and legislative decisions. Verify current amounts at [pfd.alaska.gov](https://pfd.alaska.gov/).*
-
-*Henry Zhou personally checks payment data against Alaska Department of Revenue publications and state records.*
+*Past amounts do not guarantee future payments. This information is not tax, legal or investment advice. See our [editorial standards](/editorial-standards/).*
