@@ -1,20 +1,20 @@
 ---
 title: "JEPQ Dividend History: Monthly Payouts & Annual Totals"
 primaryKeyword: "JEPQ dividend history"
-description: "See JEPQ’s monthly cash distributions, ex-dividend dates, pay dates and annual totals since 2022. The latest recorded payout was $0.64041 per share."
+description: "JEPQ distributions totaled $7.18591 per share by 2026 ex-date and $7.03541 by payment date. Compare monthly amounts and annual totals since 2022."
 pubDate: 2026-08-04
-modDate: 2026-12-12
+modDate: 2026-12-31
 category: "Stock Analysis"
 canonicalHub: "/topics/dividend-etf-history/"
 tags: ["JEPQ", "JPMorgan", "covered call", "ETF", "dividend history", "premium income"]
 image: "/images/articles/jepq-dividend-history.webp"
 author: "Henry Zhou"
-dataAsOf: "2026-12-12"
-methodology: "Annual totals group pretax cash by ex-dividend date. Some early source records are rounded or omit pay dates. The 2025 total uses the reported second-half aggregate."
+dataAsOf: "2026-12-31"
+methodology: "Annual totals group distributions by ex-date, including declared amounts awaiting payment. Completed cash uses payment dates. Early records include rounded amounts and the 2025 total uses a second-half aggregate."
 sources:
   - name: "J.P. Morgan JEPQ U.S. distribution record (CUSIP 46654Q203)"
     url: "https://am.jpmorgan.com/FundsMarketingHandler/historicalData?cusip=46654Q203&country=us&role=adv"
-    accessed: 2026-12-12
+    accessed: 2026-12-31
   - name: "J.P. Morgan JEPQ period 2 shareholder report (July 2022–June 2023, broker archive)"
     url: "https://kabu.com/pdf/Eikpdf/foreign_stock/annual_report/AN_JEPQ.pdf#page=7"
     accessed: 2026-12-12
@@ -40,11 +40,11 @@ experienceType: "illustrative"
 draft: false
 ---
 
-JEPQ most recently distributed **$0.64041 per share**, with a **December 1, 2026** ex-dividend date and a **December 3** payment date. The fund’s 11 distributions with 2026 ex-dates through December 1 total **$6.45931 per share**.
+JEPQ’s 12 distributions with 2026 ex-dates total **$7.18591 per share**, while payments made in 2026 total **$7.03541 per share**. The **$0.72660** distribution with a December 31 ex-date is scheduled for payment on **January 5, 2027**.
 
 <!-- Cover image: Financial chart with upward monthly bars on a screen, representing monthly JEPQ distributions -->
 
-## Last six JEPQ monthly distributions
+## Last six completed JEPQ monthly payments
 
 | Ex-dividend date | Pay date | Cash per share (USD) |
 | --- | --- | ---: |
@@ -59,17 +59,17 @@ These six payments total **$3.77060 per share**. The amounts and dates come dire
 
 ## JEPQ annual distributions per share
 
-| Ex-date year | Cash per share (USD) |
+| Ex-date year | Distribution per share (USD) |
 | --- | ---: |
-| 2026 through Dec 1 | $6.45931 |
+| 2026 including pending payment | $7.18591 |
 | 2025 | About $6.12 |
 | 2024 | $5.44331 |
 | 2023 | $5.00088 |
 | 2022 (launch year) | About $3.86 |
 
-The reported and calculated annual totals add up to approximately **$26.88 per share** from launch through December 1, 2026. The lifetime total is approximate because the 2022 launch-period figure and the second-half 2025 filing are rounded.
+From launch through December 31, 2026, distributions by ex-date total approximately **$27.61 per share**, including the pending January payment. The 2022 launch-period figure and the second-half 2025 filing are rounded.
 
-A cash payment can land in a different year from its ex-date. For example, the **$0.57610** distribution with a December 31, 2025 ex-date was paid on January 5, 2026. Counting cash by payment date gives **$7.03541** through December 3, 2026, from the 12 completed payments in the issuer’s current record.
+The **$0.57610** distribution with a December 31, 2025 ex-date was paid on January 5, 2026. To reconcile the two totals, subtract the pending $0.72660 from $7.18591 and add $0.57610. That gives **$7.03541** for the 12 payments made in 2026.
 
 ## JEPQ dividend history by ex-date
 
@@ -79,6 +79,7 @@ The tables show amounts and dates available in issuer reports or SEC filings. �
 
 | Ex-dividend date | Pay date | Cash per share (USD) |
 | --- | --- | ---: |
+| 2026-12-31 | 2027-01-05 (scheduled) | $0.72660 |
 | 2026-12-01 | 2026-12-03 | $0.64041 |
 | 2026-11-02 | 2026-11-04 | $0.53922 |
 | 2026-10-01 | 2026-10-05 | $0.56687 |
@@ -175,7 +176,7 @@ JEPQ combines a stock portfolio with an options strategy. Portfolio dividends, o
 
 ### How much did JEPQ pay in 2026?
 
-The 11 distributions with 2026 ex-dates through December 1 total $6.45931 per share. Counting by cash payment date through December 3 gives $7.03541 because the December 31, 2025 distribution was paid on January 5, 2026.
+JEPQ paid $7.03541 per share in 2026. The $7.18591 ex-date total includes the pending January 2027 payment and excludes the January 2026 payment.
 
 ### How much did JEPQ pay in the last six months?
 
@@ -187,4 +188,4 @@ JEPQ distributes monthly and the amount varies. The six-month table shows the do
 
 ## Sources and investment risk
 
-*Data checked December 12, 2026. Historical cash distributions do not guarantee future distributions or returns. This article is for informational purposes only and does not constitute investment advice. See our [editorial standards](/editorial-standards/).*
+*Data checked December 31, 2026. Historical cash distributions do not guarantee future distributions or returns. This article is for informational purposes only and does not constitute investment advice. See our [editorial standards](/editorial-standards/).*

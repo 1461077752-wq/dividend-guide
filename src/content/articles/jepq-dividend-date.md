@@ -1,8 +1,8 @@
 ---
-title: "JEPQ Dividend Dates 2026: Dec 31 Income Ex-Date"
-description: "JEPQ's year-end income ex-date is scheduled for Dec 31, 2026, with payment Jan 5, 2027. See the issuer's 2026 calendar and the latest confirmed payment."
+title: "JEPQ Dividend Date: December 31 Ex-Date, January 5 Payment"
+description: "JEPQ lists $0.72660 per share for the December 31, 2026 ex-date, payable January 5, 2027. Check the record date and compare the 12 payments made in 2026."
 pubDate: 2026-08-24
-modDate: 2026-12-12
+modDate: 2026-12-31
 category: "Stock Analysis"
 tags: ["JEPQ", "JPMorgan", "dividend date", "ex-dividend date", "monthly income"]
 image: "/images/articles/jepq-dividend-date.webp"
@@ -13,35 +13,34 @@ searchIntent: "informational"
 canonicalHub: "/topics/dividend-etf-history/"
 experienceType: "illustrative"
 review: "The schedule and completed payments were checked against J.P. Morgan's U.S. ETF records."
-reviewDate: 2026-12-12
-dataAsOf: "2026-12-12"
-methodology: "Scheduled dates come from J.P. Morgan's U.S. 2026 ETF distribution calendar. Completed cash distributions come from the issuer's JEPQ distribution record. Cash totals are grouped by payment date."
+reviewDate: 2026-12-31
+dataAsOf: "2026-12-31"
+methodology: "Use the U.S. ETF calendar for scheduled events and the issuer record for amounts. Group cash by payment date, excluding payments still due."
 sources:
   - name: "J.P. Morgan U.S. ETF 2026 distribution calendar"
     url: "https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/supplemental/income-distribution-rates/jpmorgan-etfs-2026-distribution-notice.pdf"
-    accessed: 2026-12-12
+    accessed: 2026-12-31
   - name: "J.P. Morgan JEPQ distribution record (CUSIP 46654Q203)"
     url: "https://am.jpmorgan.com/FundsMarketingHandler/historicalData?cusip=46654Q203&country=us&role=adv"
-    accessed: 2026-12-12
+    accessed: 2026-12-31
 draft: false
 ---
 
-JEPQ's next scheduled **income** ex-dividend and record date is **December 31, 2026**, with payment scheduled for **January 5, 2027**. The year-end income amount was unconfirmed in the issuer records checked on December 12, and the latest completed payment was **$0.64041 per share** on December 3.
+J.P. Morgan lists **December 31, 2026** as JEPQ’s ex-dividend and record date for **$0.72660 per share**. Payment is scheduled for **January 5, 2027**, so this amount is excluded from cash paid in 2026.
 
-J.P. Morgan also lists December 15 as a possible capital-gain ex-date, with payment on December 17 if declared. The calendar lists this event separately from the December 31 income distribution and marks scheduled dates as subject to change.
+The most recent completed payment was $0.64041 per share on December 3. The calendar’s conditional December 15 capital-gain entry has no matching distribution in the issuer record checked December 31.
 
 <!-- Cover image: Twelve monthly calendar tiles flowing into an income coin, representing JEPQ's distribution schedule. -->
 
 ## JEPQ Dividend Date: Quick Answer
 
-| Question | Current answer as of December 12, 2026 |
+| Question | Current answer as of December 31, 2026 |
 |---|---|
-| Scheduled year-end income ex-date and record date | December 31, 2026 |
+| Year-end income ex-date and record date | December 31, 2026 |
 | Scheduled year-end income payment date | January 5, 2027 |
-| Year-end income amount | Unconfirmed |
-| Possible capital-gain distribution | December 15 ex-date and December 17 payment, if declared |
+| Year-end income amount | $0.72660 per share, payment pending |
 | Distribution frequency | Monthly |
-| Latest completed ex-date | December 1, 2026 |
+| Ex-date of the last payment received | December 1, 2026 |
 | Latest completed payment | $0.64041 per share, paid December 3, 2026 |
 
 The scheduled dates come from J.P. Morgan's [2026 U.S. ETF distribution calendar](https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/supplemental/income-distribution-rates/jpmorgan-etfs-2026-distribution-notice.pdf), in the first group of monthly distributing ETFs. Completed dates and amounts come from the issuer's [JEPQ distribution record](https://am.jpmorgan.com/FundsMarketingHandler/historicalData?cusip=46654Q203&country=us&role=adv).
@@ -62,10 +61,9 @@ The scheduled dates come from J.P. Morgan's [2026 U.S. ETF distribution calendar
 | October | October 1, 2026 | October 5, 2026 | $0.56687 |
 | November | November 2, 2026 | November 4, 2026 | $0.53922 |
 | December | December 1, 2026 | December 3, 2026 | $0.64041 |
-| Possible year-end capital gain | December 15, 2026 | December 17, 2026 | Only if declared |
-| Scheduled year-end income | December 31, 2026 | January 5, 2027 | Unconfirmed |
+| Year-end income | December 31, 2026 | January 5, 2027 (scheduled) | $0.72660 |
 
-The January row appears here because the cash was paid in 2026. Its December 2025 ex-date places it in 2025 in the historical annual totals. The last two rows are calendar entries with no confirmed cash amount as of December 12.
+The January 2026 payment belongs to the 2025 ex-date year. The December 31, 2026 distribution belongs to the 2027 payment year. That explains why the 2026 ex-date total of $7.18591 differs from the $7.03541 actually paid in 2026.
 
 ## Ex-Date, Record Date and Pay Date Are Different Jobs
 
@@ -132,7 +130,7 @@ The same share count produced **$93.14** in February and **$140.99** in August. 
 | The month-to-month spread is wide | The same 200 shares paid $93.14 in February and $140.99 in August, a 51% swing. Budgeting from the August figure would over-state a typical month. |
 | Cash received is not profit | The calculation ignores the share price on any date, so it says nothing about gain or loss. |
 | Taxes are excluded | Tax treatment depends on the distribution and the investor's account. |
-| The next scheduled income payment falls in 2027 | Any income payment made on January 5, 2027, falls outside this 2026 cash example. |
+| Payment due January 5, 2027 | For 200 eligible shares, $0.72660 × 200 = $145.32 before tax, separate from the 2026 total. |
 
 ## Why JEPQ's Monthly Amount Changes
 
@@ -142,9 +140,9 @@ That is why a payout-ratio figure designed for an operating company can mislead 
 
 ## JEPQ Dividend Date Questions
 
-### When is JEPQ's next dividend date?
+### When is the payment for JEPQ’s December 31 ex-date?
 
-JEPQ's next scheduled income ex-date and record date is December 31, 2026, with payment scheduled for January 5, 2027. The income amount was unconfirmed as of December 12. The separate December 15 ex-date and December 17 payment apply to a possible capital-gain distribution if declared.
+The issuer lists January 5, 2027 as the payment date for $0.72660 per share. A later ex-date has not been verified.
 
 ### Does JEPQ pay dividends monthly?
 
@@ -170,4 +168,4 @@ J.P. Morgan marks every scheduled date as subject to change. Recheck the sponsor
 
 The calendar answers when cash may move. It does not tell you whether JEPQ's price, total return, tax profile or downside risk fits your plan. Review the [JEPQ dividend overview](/articles/jepq-dividend/), compare its historical payments on the [JEPQ history page](/articles/jepq-dividend-history/), and place the fund within a broader [dividend strategy](/strategy/).
 
-*Data checked December 12, 2026. This article is for informational purposes only and does not constitute financial advice. Fund distributions can change and may be discontinued. See our [editorial standards](/editorial-standards/).*
+*Data checked December 31, 2026. This article is for informational purposes only and does not constitute financial advice. Fund distributions can change and may be discontinued. See our [editorial standards](/editorial-standards/).*
