@@ -1,8 +1,8 @@
 ---
 title: "CONY Dividend History: Weekly Payments and Return of Capital"
-description: "Explore CONY dividend history through December 2026 ($0.1430 weekly payout, 65.43% distribution rate, 50.31% ROC), its reverse-split context, and NAV erosion risks."
+description: "CONY dividend history by ex-date and pay date, with weekly ROC estimates. The $0.1131 distribution went ex December 31 and is scheduled for January 4, 2027."
 pubDate: 2026-08-21
-modDate: 2026-12-07
+modDate: 2027-01-02
 category: "Stock Analysis"
 tags: ["CONY", "YieldMax", "Coinbase", "covered call", "ETF", "weekly distributions"]
 image: "/images/articles/cony-dividend-history.webp"
@@ -10,146 +10,105 @@ primaryKeyword: "CONY dividend history"
 searchIntent: "informational"
 canonicalHub: "/topics/dividend-etf-history/"
 experienceType: "illustrative"
-author: "Henry Zhou"
-authorRole: "Independent Dividend Researcher"
-review: "Facts, data sources, and calculations personally verified by the author"
-reviewDate: 2026-12-07
-dataAsOf: "2026-12-07"
-methodology: "Current fund facts come from YieldMax and SEC filings. Historical cash distributions are reviewed on a split-adjusted basis; distribution rate is kept separate from total return."
+author: "Dividend Guide Research Team"
+authorRole: "Editorial research"
+review: "Weekly amounts reconciled by ex-date and payable date against YieldMax disclosures"
+reviewDate: 2027-01-02
+dataAsOf: "2027-01-02"
+methodology: "Sum issuer amounts per share separately by ex-date and payable date. The December 30 announcement supplements the fund table through December 24. ROC percentages are estimates."
 sources:
-  - name: "YieldMax CONY fund page"
+  - name: "YieldMax Group 2 distribution announcement, December 30, 2026"
+    url: "https://www.globenewswire.com/news-release/2026/12/30/3428454/0/en/yieldmax-etfs-announces-weekly-distributions-for-group-2-etfs.html"
+    accessed: 2027-01-02
+  - name: "YieldMax CONY distributions and performance"
     url: "https://yieldmaxetfs.com/our-etfs/cony/"
-    accessed: 2026-12-07
-  - name: "Nasdaq CONY dividend history"
-    url: "https://www.nasdaq.com/market-activity/etf/cony/dividend-history"
-    accessed: 2026-12-07
-  - name: "SEC CONY 2026 summary prospectus"
-    url: "https://www.sec.gov/Archives/edgar/data/1924868/000199937126004793/0001999371-26-004793-index.htm"
-    accessed: 2026-08-21
-  - name: "SEC CONY reverse-split supplement"
+    accessed: 2027-01-02
+  - name: "SEC Form 497 — Tidal Trust II reverse split supplement"
     url: "https://www.sec.gov/Archives/edgar/data/1924868/000199937125017896/ym-497_111425.htm"
-    accessed: 2026-08-21
+    accessed: 2027-01-02
 draft: false
 ---
 
-CONY has paid distributions since October 2023 and now pays weekly, but its history is not a record of ordinary corporate dividends. CONY sells call spreads tied to Coinbase (COIN), so cash payments change with option premiums and may include substantial return of capital. As of December 2, 2026, YieldMax reported a **65.43% distribution rate**, a **4.74% 30-day SEC yield**, and **50.31% estimated return of capital** (49.69% income) on its **$0.1430/share** weekly declaration. Those figures describe very different things.
+CONY had **53 weekly distributions totaling $15.7112 per share** by 2026 ex-date, including **$0.1131** that went ex December 31 and is scheduled for payment January 4, 2027. Counting only the 52 payments with 2026 payable dates gives **$15.5981 per share**.
 
-<!-- Cover image: Weekly distribution bars and a volatile market curve representing CONY's Coinbase-linked option-income strategy -->
+## CONY dividend history by week
 
-## CONY at a Glance
+[YieldMax’s distribution table](https://yieldmaxetfs.com/our-etfs/cony/) runs through the December 24 ex-date in the version reviewed. Its [December 30 announcement](https://www.globenewswire.com/news-release/2026/12/30/3428454/0/en/yieldmax-etfs-announces-weekly-distributions-for-group-2-etfs.html) adds the December 31 ex-date and record date. The January payment is pending as of January 2. A dash means the return of capital (ROC) estimate is unverified, even if the previous week showed zero.
 
-| Item | Current fact | Why it matters |
-|---|---:|---|
-| Inception | August 14, 2023 | The history covers only one market cycle |
-| Distribution schedule | Weekly | Frequency does not guarantee a stable amount |
-| Gross expense ratio | 1.04% | Higher than broad index ETFs |
-| Distribution rate | 65.43% | Annualizes one recent payment; not total return |
-| 30-day SEC yield | 4.74% | Excludes option income |
-| Latest estimated ROC | 50.31% | May reduce tax basis rather than represent earned income |
-| Share price (Dec 4, 2026) | $9.50 | Down from $19.04 on Aug 19, 2026 |
-| Reference stock | Coinbase (COIN) | Concentrated exposure to one volatile company |
+Dates are MM/DD in 2026 unless marked. Amounts are US dollars per share.
 
-*Source: [YieldMax's CONY fund page](https://yieldmaxetfs.com/our-etfs/cony/) (data dated Dec 2, 2026) and market closing data (Dec 4, 2026). Rates change and are not guaranteed.*
+| Ex-date | Payable | Amount | Est. ROC |
+|---|---|---:|---:|
+| 12/31 | 01/04 (2027) | $0.1131 | — |
+| 12/24 | 12/28 | $0.1151 | 0.00% |
+| 12/17 | 12/18 | $0.1098 | 94.12% |
+| 12/10 | 12/11 | $0.1185 | 92.89% |
+| 12/03 | 12/04 | $0.1430 | 50.31% |
+| 11/27 | 11/30 | $0.1319 | 20.50% |
+| 11/19 | 11/20 | $0.1484 | 94.16% |
+| 11/12 | 11/13 | $0.1622 | 23.84% |
+| 11/05 | 11/06 | $0.1670 | 100.00% |
+| 10/29 | 10/30 | $0.1814 | 20.81% |
+| 10/22 | 10/23 | $0.1931 | 9.41% |
+| 10/15 | 10/16 | $0.2148 | 0.00% |
+| 10/08 | 10/09 | $0.2222 | 10.41% |
+| 10/01 | 10/02 | $0.2577 | 88.09% |
+| 09/24 | 09/25 | $0.2807 | 96.63% |
+| 09/17 | 09/18 | $0.2996 | 0.00% |
+| 09/10 | 09/11 | $0.3405 | 59.26% |
+| 09/03 | 09/04 | $0.2723 | 96.56% |
+| 08/27 | 08/28 | $0.3533 | 97.02% |
+| 08/20 | 08/21 | $0.2246 | 94.89% |
+| 08/13 | 08/14 | $0.2283 | 95.11% |
+| 08/06 | 08/07 | $0.2571 | 0.00% |
+| 07/30 | 07/31 | $0.2942 | 16.93% |
+| 07/23 | 07/24 | $0.2787 | 14.72% |
+| 07/16 | 07/17 | $0.2430 | 95.62% |
+| 07/09 | 07/10 | $0.2794 | 95.87% |
+| 07/02 | 07/06 | $0.2389 | 0.00% |
+| 06/25 | 06/26 | $0.2598 | 95.43% |
+| 06/18 | 06/22 | $0.2858 | 95.68% |
+| 06/11 | 06/12 | $0.2681 | 0.00% |
+| 06/04 | 06/05 | $0.2791 | 0.00% |
+| 05/28 | 05/29 | $0.3345 | 19.42% |
+| 05/21 | 05/22 | $0.3427 | 96.49% |
+| 05/14 | 05/15 | $0.5631 | 0.00% |
+| 05/07 | 05/08 | $0.4464 | 20.17% |
+| 04/30 | 05/01 | $0.5307 | 81.77% |
+| 04/23 | 04/24 | $0.4161 | 96.54% |
+| 04/16 | 04/17 | $0.3833 | 0.00% |
+| 04/09 | 04/10 | $0.3767 | 25.76% |
+| 04/02 | 04/06 | $0.3763 | 0.00% |
+| 03/26 | 03/27 | $0.5332 | 30.94% |
+| 03/19 | 03/20 | $0.6138 | 11.60% |
+| 03/12 | 03/13 | $0.5942 | 97.66% |
+| 03/05 | 03/06 | $0.3115 | 35.83% |
+| 02/26 | 02/27 | $0.3177 | 94.63% |
+| 02/19 | 02/20 | $0.2994 | 94.12% |
+| 02/12 | 02/13 | $0.2556 | 92.72% |
+| 02/05 | 02/06 | $0.2838 | 91.30% |
+| 01/29 | 01/30 | $0.3089 | 0.00% |
+| 01/22 | 01/23 | $0.2219 | 88.56% |
+| 01/15 | 01/16 | $0.3965 | 93.48% |
+| 01/08 | 01/09 | $0.4091 | 74.22% |
+| 01/02 | 01/05 | $0.4342 | 41.34% |
 
-The gap between 65.43% and 4.74% is not an error. The distribution rate annualizes the most recent option-income payment against NAV. The standardized SEC yield measures net investment income and excludes option income. Neither tells you what your account earned after changes in CONY's share price.
+## How much cash did 100 shares generate?
 
-## How CONY's Payment Record Changed
+The four December payments totaled $0.4864 per share, or **$48.64** for 100 eligible shares before taxes. The five December ex-dates totaled $0.5995 per share. The extra $11.31 for 100 shares belongs on the January cash calendar. Use the [dividend calculator](/calculator/) to model a different share count. This example assumes no reinvestment.
 
-### Monthly launch period
+## Does a high distribution rate mean a positive return?
 
-CONY began trading in August 2023 and started distributing cash in October. It initially paid monthly. Payouts rose and fell sharply with COIN volatility, which is expected for a single-stock option-income ETF rather than a mature dividend company.
+YieldMax quoted a **60.90% distribution rate** on December 30 by annualizing a single payment. The **4.74% 30-day SEC yield** for the period ending November 30 excludes option income. Neither figure measures the change in the value of a holding.
 
-### Reverse split and weekly schedule
+For example, YieldMax reported a **−47.64% year-to-date NAV total return through November 30, 2026**, including reinvested distributions. Adding the cash again would double count it. CONY writes call spreads tied to Coinbase (COIN). The strategy can limit gains when COIN rallies while leaving substantial downside exposure.
 
-The fund completed a reverse split after the close on December 1, 2025, according to the [SEC supplement](https://www.sec.gov/Archives/edgar/data/1924868/000199937125017896/ym-497_111425.htm). Historical databases may display earlier payments on a split-adjusted basis. Comparing a pre-split payment directly with a post-split payment without adjusting the share count creates a false growth story.
+### How much of each payment was return of capital?
 
-By 2026, CONY was paying weekly. Recent split-adjusted cash payments (September–December 2026) show how sharply weekly payouts move alongside COIN's share price and option premiums:
+YieldMax estimated 94.12% for the December 17 ex-date and 0.00% for December 24. Treat each estimate separately. The estimates can change and cannot establish the final tax classification. A large cash payout can coincide with falling net asset value.
 
-| Ex-date | Pay date | Distribution per share |
-|---|---|---:|
-| Dec 3, 2026 | Dec 4, 2026 | $0.1430 |
-| Nov 27, 2026 | Nov 30, 2026 | $0.1319 |
-| Nov 19, 2026 | Nov 20, 2026 | $0.1484 |
-| Nov 12, 2026 | Nov 13, 2026 | $0.1620 |
-| Nov 5, 2026 | Nov 6, 2026 | $0.1670 |
-| Oct 29, 2026 | Oct 30, 2026 | $0.1810 |
-| Oct 22, 2026 | Oct 23, 2026 | $0.1930 |
-| Oct 15, 2026 | Oct 16, 2026 | $0.2150 |
-| Oct 8, 2026 | Oct 9, 2026 | $0.2220 |
-| Oct 1, 2026 | Oct 2, 2026 | $0.2580 |
-| Sep 23, 2026 | Sep 25, 2026 | $0.2807 |
-| Sep 16, 2026 | Sep 18, 2026 | $0.2996 |
-| Sep 9, 2026 | Sep 11, 2026 | $0.3405 |
-| Sep 2, 2026 | Sep 4, 2026 | $0.2723 |
+### How does the reverse split affect older payments?
 
-*Recent payment record cross-checked against [YieldMax](https://yieldmaxetfs.com/our-etfs/cony/) and [Nasdaq](https://www.nasdaq.com/market-activity/etf/cony/dividend-history) on December 7, 2026. Always verify the next declaration directly with YieldMax.*
+The [SEC filing](https://www.sec.gov/Archives/edgar/data/1924868/000199937125017896/ym-497_111425.htm) specifies a 1-for-10 reverse split after the December 1, 2025 close. Multiply an unadjusted pre-split payment per share by ten to compare it with one post-split share. All rows above are post-split. Applying that adjustment again would overstate cash.
 
-Across these 14 weekly payments, payouts declined from **$0.3405** (Sep 9) to **$0.1319–$0.1430** (late Nov / early Dec), tracking CONY's share-price drop from ~$19 in August to $9.50 in early December. Weekly total across these 14 payments is **$3.0144 per share** (~$0.215/week average), which is descriptive, not a forecast.
-
-## Why the Headline Yield Can Mislead
-
-CONY's primary objective is current income; its secondary objective is exposure to COIN's share price, according to the [2026 SEC filing](https://www.sec.gov/Archives/edgar/data/1924868/000199937126004793/0001999371-26-004793-index.htm). The structure creates three trade-offs:
-
-1. **Upside is limited.** Call spreads surrender part of a strong COIN rally.
-2. **Downside remains.** Premiums may soften a decline but do not remove single-issuer risk.
-3. **Cash can include capital.** YieldMax estimated 50.31% ROC in the December 2 declaration (and 94.89% in its August 19 payment); final tax character is determined after year-end.
-
-Return of capital is not automatically bad or tax-free profit. It generally reduces cost basis, and a lower basis can increase a later taxable gain. See the [IRS explanation of mutual fund distributions](https://www.irs.gov/taxtopics/tc404) and consult a tax professional for your situation.
-
-## A $10,000 CONY Cash-Flow Scenario
-
-Consider an illustrative calculation for **$10,000** invested in CONY at **$9.50**, the closing price on December 4, 2026. That purchases about **1,053 shares** before commissions. Using the most recent seven weekly payouts (Oct 22–Dec 3, 2026, totaling **$1.1263/share**):
-
-| Calculation | Amount |
-|---|---:|
-| Initial investment | $10,000 |
-| Illustrative purchase price (Dec 4, 2026 close) | $9.50 |
-| Shares | ~1,053 |
-| Seven-week cash at $1.1263/share | ~$1,186 |
-| Average weekly cash | ~$169 |
-
-This is an illustrative calculation, not a reader testimonial. It holds the share count constant, ignores reinvestment and taxes, and does not estimate the ending market value. Notice also why tracking NAV alongside cash matters: between August 19 ($19.04) and December 4 ($9.50), CONY's share price fell ~50%, so an investor who only counted weekly distributions without tracking ending account value would miss the principal decline. Our [Dividend Calculator](/calculator/) can model income, but total return still requires price data.
-
-## Where CONY Fits—and Where It Does Not
-
-CONY may suit an experienced investor who understands options, accepts COIN-linked volatility, and treats the position as a limited satellite allocation. It is not a substitute for a diversified income portfolio or a bond coupon. Compare its concentration with [NVDY's distribution history](/articles/nvdy-dividend-history/) and the diversified approach in [JEPQ's history](/articles/jepq-dividend-history/).
-
-Before using the fund, decide whether you want current cash or long-term participation in COIN. A covered-call structure can lag badly during a sharp rally. Review broader [dividend strategies](/strategy/) and compare more conventional choices in our [dividend stock research](/stocks/).
-
-## Questions Investors Ask About CONY
-
-### How often does CONY pay distributions?
-
-CONY currently pays weekly. It paid monthly earlier in its life. The schedule and amount are not guaranteed.
-
-### What is CONY's current distribution rate?
-
-YieldMax reported 65.43% as of December 2, 2026. That annualizes one recent distribution and is not the fund's total return or a promised annual yield.
-
-### Why is the SEC yield much lower?
-
-The 4.74% 30-day SEC yield excludes option income, while the distribution rate includes it. The measures answer different questions.
-
-### Are CONY payments dividends?
-
-They are ETF distributions generated from option activity, investment income, gains and potentially return of capital—not ordinary dividends paid by Coinbase.
-
-### Did CONY have a reverse split?
-
-Yes. An SEC-filed supplement states that CONY implemented a reverse split after trading closed on December 1, 2025. Use split-adjusted history when comparing payments.
-
-### Is return of capital free money?
-
-No. ROC can reduce your tax basis and may reflect capital being returned. Final classification appears on Form 1099-DIV.
-
-### Is CONY suitable for long-term compounding?
-
-It can generate cash, but its high fee, capped upside, concentrated COIN risk and variable distributions make it structurally different from a diversified dividend-growth fund.
-
-## The Number to Track Next
-
-Do not judge CONY by its next weekly payment. Track total return over a full market cycle, the percentage classified as ROC, changes in NAV, and how far the fund lags or leads COIN. The dividend history is useful only when those pieces stay attached.
-
-*Henry Zhou personally verified the fund data against issuer disclosures and SEC filings before publication.*
-
-*Last updated: 2026-12-07. This article is for informational and educational purposes only and does not constitute financial advice. Distributions are not guaranteed, and past performance does not predict future results. CONY is a high-risk, single-issuer option-income strategy. Consult a qualified financial and tax adviser before investing.*
+*Distributions can change or stop. Investors can lose principal. This is educational information only and does not constitute investment advice. See our [editorial standards](/editorial-standards/).*
